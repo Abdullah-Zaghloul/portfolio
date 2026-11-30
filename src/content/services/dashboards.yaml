@@ -1,7 +1,15 @@
 order: 2
+icon: chart-column
 title:
   ar: لوحات المتابعة والتقارير والأتمتة
   en: Dashboards, reporting and automation
 text:
   ar: أرقامك في صفحة واحدة تحدّث نفسها، والخطوات المتكررة حولها تتم تلقائيًا.
   en: Your numbers on one page that updates itself, with the repetitive steps around it handled automatically.
+points:
+  - ar: أرقامك في صفحة واحدة
+    en: Your numbers on one page
+  - ar: تحدّث نفسها
+    en: It updates itself
+  - ar: الخطوات المتكررة تتم تلقائيًا
+    en: Repetitive steps run automatically

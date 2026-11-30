@@ -37,6 +37,13 @@ project.stack: { ar: التقنيات, en: Stack }
 project.link: { ar: زيارة الموقع, en: Visit the site }
 project.related: { ar: مشروع مرتبط, en: Related project }
 project.visual: { ar: صورة المشروع قريبًا, en: Project visual coming soon }
+project.mockup: { ar: رسم توضيحي ببيانات وهمية, en: Illustration with fictional data }
+
+# Tools strip above the projects: picking a tool lights up the projects built with it.
+# {n} is replaced with the number of projects.
+tools.title: { ar: بالأدوات التي أعمل بها, en: Built with these tools }
+tools.hint: { ar: اختر أداة لتعرف أي المشاريع بُنيت بها, en: Pick a tool to see which projects were built with it }
+tools.status: { ar: "المشاريع المضاءة: {n}", en: "Projects lit up: {n}" }
 
 # Experience
 experience.title: { ar: الخبرة, en: Experience }

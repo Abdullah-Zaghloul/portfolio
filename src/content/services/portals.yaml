@@ -1,7 +1,21 @@
 order: 1
+icon: layout-dashboard
 title:
   ar: أنظمة وبوابات الإدارة
   en: Management systems and portals
 text:
   ar: بوابة ويب لفريقك فيها الأدوار والصلاحيات، والسجلات، وسير العمل، والمدفوعات، والتقارير، بالعربية والإنجليزية.
   en: A web portal for your team, with roles and permissions, records, workflows, payments and reports, in Arabic and English.
+points:
+  - ar: الأدوار والصلاحيات
+    en: Roles and permissions
+  - ar: السجلات
+    en: Records
+  - ar: سير العمل
+    en: Workflows
+  - ar: المدفوعات
+    en: Payments
+  - ar: التقارير
+    en: Reports
+  - ar: بالعربية والإنجليزية
+    en: In Arabic and English

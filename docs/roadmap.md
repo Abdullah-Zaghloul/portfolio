@@ -71,15 +71,27 @@ Content revision before design (2026-11-30), from Abdullah's notes on the live s
 - [x] Academy project rewritten as the full operations platform; bookshop order system added as a featured project
 - [x] All site copy moved into YAML (`src/content/copy/copy.yaml`, D12); the tab title is the name and the role
 
+Design decisions (2026-11-30), all on `rebuild` and not yet committed:
+- **Fonts:** Familjen Grotesk + Noto Kufi Arabic (D13). Noto Kufi is a local, cut-down file in `src/assets/fonts/`.
+- **Palette:** a deep emerald-teal ground and one lemon-yellow signal color, with a brighter green only for "live" things (D14). Abdullah approved Emerald and asked for nothing national or religious, and for an identity independent of the projects, so the green is cooler and the yellow cleaner than first drafted, with cool white text. The other palettes and the preview switcher are deleted.
+- **Identity idea "signal":** the dot in the logo, the section titles, the timeline nodes and the cursor after the contact title are the same signal. Glass cards carried over from the Veracode reference. Every color is written once with `light-dark()` in `src/styles/global.css`.
+- **Motion:** only CSS and SVG, nothing continuous runs off screen, and reduced motion shows one still frame. The hero is a living scene that never stops (`HeroScene.astro`: a system core with tools orbiting it, three modules for what I build, signals running to the core, a tilt that follows the pointer), the headline rises in word by word, and the two mockups loop without stopping (`BookshopLive`, `AcademyLive`, sharing `FlowStage.astro` and `src/scripts/live.ts`; data in `src/content/mockups/`). Sections rise in as they scroll into view, icons draw themselves, and the experience timeline fills as you scroll. Still to do: the weekly dashboard mockup.
+- **Sections designed:** services (icon tiles and point chips), projects (tools strip, icon tiles for what was built, tool icons), experience (a timeline without dates, metric badges), about (statement, portrait placeholder with a turning ring, four principles with icons, education with the two logos), contact (a closing banner), footer. Every list is points, tiles or chips.
+- **Logos:** the university's shield is drawn in code (`src/assets/logos/alexandria-university.svg`), the department mark is a trace of the supplied image (`sim.svg`). Both are plain SVG files loaded lazily.
+- **CV:** the old PDF was deleted from `public/`. A "Download CV" button is built in Contact and About and stays hidden until `cv` in `site.yaml` has files.
+- WhatsApp number changed to +201041737390 (`src/content/settings/site.yaml`).
+- Measured on a production build: JS about 2.8 KB gzipped, Lighthouse mobile 100/100/100/100 in both languages, LCP 1.0 s (English) and 1.3 s (Arabic), CLS 0 in both.
+- Not checked on a real phone, only on a 390 px emulated one. Motion is not final: phase 5 (scroll-linked sequences, GSAP, polish) hasn't started.
+
 Design:
-- [ ] Agree on an identity direction: palette, type, logo mark, tone. Start from what worked in the Veracode reference and make it Abdullah's own. Replace the temporary font: show 2 or 3 Arabic and Latin pairings on the real hero (avoid the overused Cairo and Tajawal).
-- [ ] Define design tokens and component styles
-- [ ] Prototype the hero and one featured project, with its illustrated mockup, for approval before the rest. The aim: calm and clear overall, with a few striking moments.
-- [ ] Illustrated mockups drawn in code with fictional data: academy platform, warehouse screen receiving orders, weekly dashboard
-- [ ] Tool icons on project cards, and the interactive tools strip ([content.md](content.md#4-services-srccontentservices))
-- [ ] Every list designed as points or cards, never a plain paragraph (experience, education, projects)
-- [ ] Design each section with the real content
-- [ ] Review on mobile and desktop, in both languages and both themes
+- [x] Agree on an identity direction: palette, type, logo mark, tone. Start from what worked in the Veracode reference and make it Abdullah's own. Replace the temporary font: show 2 or 3 Arabic and Latin pairings on the real hero (avoid the overused Cairo and Tajawal).
+- [x] Define design tokens and component styles
+- [x] Prototype the hero and one featured project, with its illustrated mockup, for approval before the rest. The aim: calm and clear overall, with a few striking moments.
+- [ ] Illustrated mockups drawn in code with fictional data: academy platform ✅, warehouse screen receiving orders ✅, weekly dashboard (still to do)
+- [x] Tool icons on project cards, and the interactive tools strip ([content.md](content.md#4-services-srccontentservices))
+- [x] Every list designed as points or cards, never a plain paragraph (experience, education, projects)
+- [x] Design each section with the real content
+- [ ] Review on mobile and desktop, in both languages and both themes (done on desktop and a 390 px emulated phone, in both languages and themes; a real phone and Abdullah's own review remain)
 
 **Exit:** the user approves the design.
 

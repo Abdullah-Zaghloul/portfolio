@@ -46,11 +46,9 @@ const ogImage = new URL(asset("og.png"), site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
     <link rel="sitemap" href={asset("sitemap-index.xml")} />
-    <Font
-      cssVariable="--font-plex"
-      // The headline is the largest paint, so its weight loads first.
-      preload={[{ subset: locale === "ar" ? "arabic" : "latin", weight: 700 }]}
-    />
+    {/* Only the page's own script is preloaded, in both weights, so no text swaps fonts late and shifts the layout. */}
+    <Font cssVariable="--f-kufi" preload={locale === "ar" ? [{ weight: 400 }, { weight: 700 }] : false} />
+    <Font cssVariable="--f-familjen" preload={locale === "en" ? [{ subset: "latin", weight: 400 }, { subset: "latin", weight: 700 }] : false} />
     <script is:inline>
       // Runs before paint so a stored theme never flashes. With no stored choice, CSS follows the system.
       try {

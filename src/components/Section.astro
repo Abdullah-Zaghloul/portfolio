@@ -7,9 +7,52 @@ interface Props {
 const { id, title } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class="border-t border-line py-16 md:py-24">
-  <div class="mx-auto max-w-5xl px-4">
-    <h2 id={`${id}-title`} class="mb-10 text-2xl font-bold md:text-3xl">{title}</h2>
+<section id={id} aria-labelledby={`${id}-title`} class="border-t border-line py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-4">
+    <header class="mb-12 flex items-center gap-4 md:mb-16" data-reveal>
+      <span class="mark size-3.5 shrink-0 rounded-full bg-signal" aria-hidden="true"></span>
+      <h2 id={`${id}-title`} class="text-3xl md:text-4xl">{title}</h2>
+      <span class="rule h-px flex-1 bg-line-strong" aria-hidden="true"></span>
+    </header>
     <slot />
   </div>
 </section>
+
+<style>
+  /* The line after the title fades out towards the end of the row, in either direction. */
+  .rule {
+    mask-image: linear-gradient(to right, #000, transparent);
+  }
+  :global([dir="rtl"]) .rule {
+    mask-image: linear-gradient(to left, #000, transparent);
+  }
+  /* The dot sends out a ring when its section arrives, like the logo in the header. */
+  :global(:root.js-reveal) [data-in] .mark {
+    animation: mark-ring 1.4s ease-out 0.3s 2;
+  }
+  @keyframes mark-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 70%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 14px transparent;
+    }
+  }
+</style>
+
+<script>
+  // Turns on the reveal: elements marked data-reveal rise in as they scroll into view.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-reveal");
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.setAttribute("data-in", "");
+          seen.unobserve(entry.target);
+        }),
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => seen.observe(el));
+  }
+</script>

@@ -7,13 +7,17 @@ interface Props {
   name: `lucide:${string}` | `brand:${string}`;
   size?: number;
   class?: string;
+  // The icon draws itself when it scrolls into view (see global.css). Only for outline icons.
+  draw?: boolean;
 }
 
-const { name, size = 20, class: className } = Astro.props;
+const { name, size = 20, class: className, draw = false } = Astro.props;
 const [set, id] = name.split(":") as [string, string];
 const source = set === "brand" ? simpleIcons : lucide;
 const icon = (source.icons as Record<string, { body: string }>)[id];
 if (!icon) throw new Error(`Unknown icon: ${name}`);
+// pathLength lets every stroke animate from 0 to 1 whatever its real length is.
+const body = draw ? icon.body.replace(/<(path|circle|rect|line|polyline|ellipse)\b/g, '<$1 pathLength="1"') : icon.body;
 ---
 
 <svg
@@ -22,8 +26,8 @@ if (!icon) throw new Error(`Unknown icon: ${name}`);
   width={size}
   height={size}
   fill={set === "brand" ? "currentColor" : undefined}
-  class={className}
+  class:list={[className, draw && "draw"]}
   aria-hidden="true"
   focusable="false"
-  set:html={icon.body}
+  set:html={body}
 />

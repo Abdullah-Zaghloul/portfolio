@@ -3,7 +3,6 @@ import type { CollectionEntry } from "astro:content";
 import { getTranslations, type Locale } from "../i18n/ui";
 import { asset } from "../lib/url";
 import Icon from "./Icon.astro";
-import Section from "./Section.astro";
 
 interface Props {
   locale: Locale;
@@ -24,37 +23,102 @@ const links = [
 ];
 ---
 
-<Section id="contact" title={t("contact.title")}>
-  <p class="max-w-xl text-lg text-muted">{t("contact.text")}</p>
-  <div class="mt-8 flex flex-wrap gap-3">
-    <a
-      href={`https://wa.me/${contact.whatsapp}`}
-      target="_blank"
-      rel="noopener"
-      class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-accent-text"
-    >
-      <Icon name="brand:whatsapp" />
-      {t("hero.cta")}
-    </a>
-    {
-      cv && (
-        <a href={asset(cv)} download class="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 font-semibold hover:bg-surface">
-          <Icon name="lucide:download" />
-          {t("cv")}
-        </a>
-      )
-    }
-  </div>
-  <ul class="mt-8 flex flex-wrap gap-6">
-    {
-      links.map((l) => (
-        <li>
-          <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-muted hover:text-text">
-            <Icon name={l.icon} />
-            {l.label}
+<!-- The closing banner: one big statement and one big button. -->
+<section id="contact" aria-labelledby="contact-title" class="border-t border-line py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-4">
+    <div class="banner glass relative overflow-hidden bg-surface/50 px-6 py-16 text-center md:px-16 md:py-24" data-reveal>
+      <span class="orb orb-a" aria-hidden="true"></span>
+      <span class="orb orb-b" aria-hidden="true"></span>
+
+      <div class="relative">
+        <h2 id="contact-title" class="mx-auto max-w-3xl text-4xl leading-tight text-balance md:text-6xl md:leading-tight">
+          {t("contact.title")}<span class="cursor" aria-hidden="true"></span>
+        </h2>
+        <p class="mx-auto mt-6 max-w-xl text-lg text-muted md:text-xl">{t("contact.text")}</p>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" class="btn btn-primary shine px-8 py-4 text-lg">
+            <Icon name="brand:whatsapp" size={22} />
+            {t("hero.cta")}
           </a>
-        </li>
-      ))
+          {
+            cv && (
+              <a href={asset(cv)} download class="btn btn-ghost px-6 py-4">
+                <Icon name="lucide:download" />
+                {t("cv")}
+              </a>
+            )
+          }
+        </div>
+
+        <ul class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener" class="btn btn-ghost py-2.5 font-semibold text-muted hover:text-text">
+                  <Icon name={l.icon} />
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Two soft lights drifting behind the text. */
+  .orb {
+    position: absolute;
+    width: 36rem;
+    max-width: 90%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orb-a {
+    inset-block-start: -55%;
+    inset-inline-start: -12%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--signal) 20%, transparent), transparent);
+    animation: drift-a 14s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    inset-block-end: -60%;
+    inset-inline-end: -10%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    animation: drift-b 17s ease-in-out infinite alternate;
+  }
+  @keyframes drift-a {
+    to {
+      transform: translate(14%, 18%) scale(1.15);
     }
-  </ul>
-</Section>
+  }
+  @keyframes drift-b {
+    to {
+      transform: translate(-16%, -14%) scale(1.1);
+    }
+  }
+
+  /* The signal dot after the title, ringing like a cursor waiting for the next word. */
+  .cursor {
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-inline-start: 0.22em;
+    border-radius: 50%;
+    background: var(--signal);
+    animation: cursor 1.8s ease-out infinite;
+  }
+  @keyframes cursor {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 70%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.35em transparent;
+    }
+  }
+
+</style>

@@ -1,6 +1,9 @@
 ---
-import { getEntry, type CollectionEntry } from "astro:content";
+import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { toolFor } from "../lib/tools";
 import { getTranslations, type Locale } from "../i18n/ui";
+import AcademyLive from "./AcademyLive.astro";
+import BookshopLive from "./BookshopLive.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -14,88 +17,135 @@ const t = await getTranslations(locale);
 const related = data.related ? await getEntry(data.related) : undefined;
 // Placeholder quotes help with layout in development and never ship (docs/content.md, section 6).
 const testimonial = data.testimonial && !(data.testimonial.placeholder && import.meta.env.PROD) ? data.testimonial : undefined;
+// A project has an illustrated mockup when src/content/mockups/ has an entry with its id.
+const mockup = (await getCollection("mockups")).find((m) => m.id === project.id);
+const stack = data.stack.map(toolFor);
+const toolIds = [...new Set(stack.map((s) => s.id))].join(" ");
+const wide = data.featured;
 ---
 
 <article
   id={`project-${project.id}`}
-  class:list={["rounded-xl border border-line bg-surface p-6 md:p-8", data.featured && "md:col-span-2"]}
+  data-project
+  data-tools={toolIds}
+  class:list={["glass bg-surface/50 p-6 md:p-8", wide && "md:col-span-2"]}
 >
   {
-    data.featured && (
-      <div class="mb-6 flex aspect-video items-center justify-center rounded-lg border border-dashed border-line text-sm text-muted">
-        {t("project.visual")}
+    wide && (
+      <div class="mb-8">
+        {mockup?.data.kind === "bookshop" ? (
+          <BookshopLive locale={locale} id={project.id} caption={t("project.mockup")} />
+        ) : mockup?.data.kind === "academy" ? (
+          <AcademyLive locale={locale} id={project.id} caption={t("project.mockup")} />
+        ) : (
+          <div class="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-line text-sm text-muted">
+            {t("project.visual")}
+          </div>
+        )}
       </div>
     )
   }
-  <h3 class="text-xl font-bold">{data.title[locale]}</h3>
-  <p class="mt-2 text-muted">{data.summary[locale]}</p>
 
-  <dl class="mt-6 space-y-6">
-    {
-      data.problem && (
-        <div>
-          <dt class="text-sm font-semibold">{t("project.problem")}</dt>
-          <dd class="mt-1 text-muted">{data.problem[locale]}</dd>
-        </div>
-      )
-    }
+  <div class:list={[wide && "grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12"]}>
     <div>
-      <dt class="text-sm font-semibold">{t("project.built")}</dt>
-      <dd class="mt-2">
-        <ul class="grid gap-2">
-          {
-            data.built.map((b) => (
-              <li class="flex gap-3">
-                <Icon name="lucide:check" size={20} class="mt-0.5 shrink-0 text-accent" />
-                <span>{b[locale]}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </dd>
-    </div>
-    {
-      data.result && (
-        <div>
-          <dt class="text-sm font-semibold">{t("project.result")}</dt>
-          <dd class="mt-1 text-muted">{data.result[locale]}</dd>
-        </div>
-      )
-    }
-    <div>
-      <dt class="text-sm font-semibold">{t("project.stack")}</dt>
-      <dd class="mt-2">
-        <ul class="flex flex-wrap gap-2" dir="ltr">
-          {data.stack.map((s) => <li class="rounded border border-line px-2 py-0.5 text-sm">{s}</li>)}
-        </ul>
-      </dd>
-    </div>
-  </dl>
+      <h3 class:list={["font-bold text-balance", wide ? "text-2xl md:text-3xl" : "text-xl"]}>{data.title[locale]}</h3>
+      <p class="mt-3 text-lg text-muted">{data.summary[locale]}</p>
 
-  {
-    testimonial && (
-      <figure class="mt-6 border-s-2 border-accent ps-4">
-        <blockquote class="text-lg">{testimonial.quote[locale]}</blockquote>
-        <figcaption class="mt-2 text-sm text-muted">{testimonial.credit[locale]}</figcaption>
-      </figure>
-    )
-  }
+      {
+        data.problem && (
+          <div class="mt-6 border-s-2 border-line-strong ps-4">
+            <p class="text-sm font-bold">{t("project.problem")}</p>
+            <p class="mt-1 text-muted">{data.problem[locale]}</p>
+          </div>
+        )
+      }
+      {
+        data.result && (
+          <div class="mt-6 border-s-2 border-live ps-4">
+            <p class="text-sm font-bold">{t("project.result")}</p>
+            <p class="mt-1">{data.result[locale]}</p>
+          </div>
+        )
+      }
+    </div>
 
-  <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+    <div class:list={[!wide && "mt-6"]}>
+      <p class="mb-3 text-sm font-bold">{t("project.built")}</p>
+      <ul class:list={["grid gap-3", wide && "sm:grid-cols-2"]}>
+        {
+          data.built.map((b) => (
+            <li
+              class:list={[
+                "flex items-start gap-3",
+                wide && "rounded-xl border border-line bg-bg/40 p-4 [&:last-child:nth-child(odd)]:sm:col-span-2",
+              ]}
+            >
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent/12 text-accent">
+                <Icon name={`lucide:${b.icon ?? "check"}`} size={18} />
+              </span>
+              <span class="pt-1">{b[locale]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-8 border-t border-line pt-6">
+    <p class="sr-only">{t("project.stack")}</p>
+    <ul class="flex flex-wrap gap-2" dir="ltr">
+      {
+        stack.map((s) => (
+          <li class="chip text-muted data-hit:border-signal data-hit:bg-signal data-hit:text-on-signal" data-tool={s.id}>
+            <Icon name={s.icon} size={16} />
+            {s.label}
+          </li>
+        ))
+      }
+    </ul>
+
     {
-      data.link && (
-        <a href={data.link} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-accent">
-          {t("project.link")}
-          <Icon name="lucide:arrow-up-right" size={16} class="rtl:-scale-x-100" />
-        </a>
+      testimonial && (
+        <figure class="mt-6 border-s-2 border-accent ps-4">
+          <blockquote class="text-lg">{testimonial.quote[locale]}</blockquote>
+          <figcaption class="mt-2 text-sm text-muted">{testimonial.credit[locale]}</figcaption>
+        </figure>
       )
     }
-    {
-      related && (
-        <a href={`#project-${related.id}`} class="text-accent">
-          {t("project.related")}: {related.data.title[locale]}
-        </a>
-      )
-    }
+
+    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold empty:hidden">
+      {
+        data.link && (
+          <a href={data.link} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-accent">
+            {t("project.link")}
+            <Icon name="lucide:arrow-up-right" size={16} class="rtl:-scale-x-100" />
+          </a>
+        )
+      }
+      {
+        related && (
+          <a href={`#project-${related.id}`} class="text-accent">
+            {t("project.related")}: {related.data.title[locale]}
+          </a>
+        )
+      }
+    </div>
   </div>
 </article>
+
+<style is:global>
+  /* The tools strip lights up the projects built with the picked tool and dims the rest. */
+  [data-project] {
+    transition:
+      opacity 0.35s,
+      box-shadow 0.35s;
+  }
+  [data-project][data-dim] {
+    opacity: 0.35;
+  }
+  [data-project][data-lit] {
+    box-shadow:
+      0 0 0 1px var(--signal),
+      0 0 48px -12px var(--signal);
+  }
+</style>

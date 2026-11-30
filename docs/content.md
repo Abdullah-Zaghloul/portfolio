@@ -80,7 +80,8 @@ For each project: a one-line summary, the problem, what was built (as short poin
 
 ## 8. CV
 
-- `public/CV_Abdullah_Zaghloul.pdf` is out of date and not linked. Rewrite it in English and Arabic in the pre-launch session, after the final wording review. Education and the graduation year stay on the CV.
+- **Where it goes:** a "Download CV" button next to the WhatsApp button in Contact, and a quiet link under the education block in About. Both are built and hidden until `cv` in `site.yaml` has files. Not in the hero or the header: the hero's one action is WhatsApp, for clients. One PDF per language, chosen by the page's language.
+- The old `public/CV_Abdullah_Zaghloul.pdf` was deleted on 2026-11-30 (it was out of date and still reachable by its URL). Write the new CV in English and Arabic in the pre-launch session, after the final wording review. Education and the graduation year stay on the CV.
 
 ## 9. Site copy
 

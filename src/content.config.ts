@@ -40,9 +40,10 @@ const home = defineCollection({
     headline: localized,
     subline: localized,
     about: localized,
-    education: localized,
+    // Education: the university and the department each have a logo in src/assets/logos/ (see About.astro).
+    education: z.object({ university: localized, faculty: localized, major: localized }),
     graduation: z.number().int(),
-    principles: z.array(z.object({ title: localized, text: localized })),
+    principles: z.array(z.object({ icon: z.string(), title: localized, text: localized })),
   }),
 });
 
@@ -50,8 +51,12 @@ const services = defineCollection({
   loader: yaml("services"),
   schema: z.object({
     order: z.number(),
+    // A Lucide icon name.
+    icon: z.string(),
     title: localized,
     text: localized,
+    // The parts of the service, as short points. They break the sentence in `text` apart; nothing new.
+    points: z.array(localized).min(2),
   }),
 });
 
@@ -77,8 +82,8 @@ const projects = defineCollection({
     title: localized,
     summary: localized,
     problem: localized.optional(),
-    // What was built, as short points rather than a paragraph.
-    built: z.array(localized).min(1),
+    // What was built, as short points rather than a paragraph. An optional Lucide icon name sets the point's icon.
+    built: z.array(localized.extend({ icon: z.string().optional() })).min(1),
     result: localized.optional(),
     stack: z.array(z.string()),
     link: z.url().optional(),
@@ -94,4 +99,64 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { copy, settings, home, services, experience, projects };
+const money = z.number().nonnegative();
+
+// Fictional data for the illustrated mockup of a project. The entry id is the project id, and `kind` picks the drawing.
+// Nothing here is real: names, titles and prices are made up for the drawing.
+const bookshopMock = z.object({
+  kind: z.literal("bookshop"),
+  labels: z.object({
+    shop: localized,
+    warehouse: localized,
+    live: localized,
+    total: localized,
+    today: localized,
+    confirm: localized,
+    statusNew: localized,
+    statusPreparing: localized,
+    statusReady: localized,
+    lowStock: localized,
+  }),
+  // Each order is one sale at the shop. They cycle: the shop rings one up and it lands on the warehouse screen.
+  orders: z
+    .array(z.object({ id: z.number().int(), lines: z.array(z.object({ name: localized, qty: z.number().int().positive(), price: money })).min(1) }))
+    .min(4),
+  lowStock: z.object({ name: localized, left: z.number().int() }),
+  // The day's sales before the first order shown; each sale adds to it.
+  todayBase: money,
+});
+
+const academyMock = z
+  .object({
+    kind: z.literal("academy"),
+    labels: z.object({
+      team: localized,
+      parents: localized,
+      live: localized,
+      // The three steps of enrollment, in order.
+      stages: z.tuple([localized, localized, localized]),
+      join: localized,
+    }),
+    students: z.array(z.object({ name: localized })).min(3),
+    // Each event is one thing the platform does. `stages` says where every student stands afterwards (0, 1 or 2),
+    // and the title and detail are what the parent receives. The events cycle.
+    events: z
+      .array(
+        z.object({
+          stages: z.array(z.number().int().min(0).max(2)),
+          icon: z.string(),
+          title: localized,
+          detail: localized,
+          join: z.boolean().default(false),
+        }),
+      )
+      .min(4),
+  })
+  .refine((m) => m.events.every((e) => e.stages.length === m.students.length), "Every event needs one stage per student");
+
+const mockups = defineCollection({
+  loader: yaml("mockups"),
+  schema: z.discriminatedUnion("kind", [bookshopMock, academyMock]),
+});
+
+export const collections = { copy, settings, home, services, experience, projects, mockups };

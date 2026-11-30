@@ -1,0 +1,47 @@
+# Fictional data for the academy mockup. Every name, time and message is made up.
+kind: academy
+labels:
+  team: { ar: لوحة الفريق, en: Team dashboard }
+  parents: { ar: ما يصل لأولياء الأمور, en: What parents receive }
+  live: { ar: مباشر, en: Live }
+  stages:
+    - { ar: تواصل أولي, en: First contact }
+    - { ar: جلسة التقييم, en: Assessment }
+    - { ar: مسجّل, en: Enrolled }
+  join: { ar: انضم عبر Meet, en: Join on Meet }
+
+students:
+  - name: { ar: يوسف, en: Youssef }
+  - name: { ar: مريم, en: Mariam }
+  - name: { ar: عمر, en: Omar }
+  - name: { ar: ليلى, en: Layla }
+
+# Student order: Youssef, Mariam, Omar, Layla.
+events:
+  - stages: [1, 0, 2, 0]
+    icon: video
+    title: { ar: دعوة إلى جلسة التقييم, en: Invitation to the assessment session }
+    detail: { ar: يوسف · الثلاثاء 5:00 م, en: Youssef · Tuesday 5:00 PM }
+    join: true
+  - stages: [1, 1, 2, 0]
+    icon: video
+    title: { ar: دعوة إلى جلسة التقييم, en: Invitation to the assessment session }
+    detail: { ar: مريم · الأربعاء 4:30 م, en: Mariam · Wednesday 4:30 PM }
+    join: true
+  - stages: [2, 1, 2, 0]
+    icon: graduation-cap
+    title: { ar: تم تسجيل يوسف, en: Youssef is enrolled }
+    detail: { ar: الخطة الدراسية جاهزة, en: The study plan is ready }
+  - stages: [2, 1, 2, 1]
+    icon: video
+    title: { ar: دعوة إلى جلسة التقييم, en: Invitation to the assessment session }
+    detail: { ar: ليلى · الخميس 6:00 م, en: Layla · Thursday 6:00 PM }
+    join: true
+  - stages: [2, 2, 2, 1]
+    icon: graduation-cap
+    title: { ar: تم تسجيل مريم, en: Mariam is enrolled }
+    detail: { ar: الخطة الدراسية جاهزة, en: The study plan is ready }
+  - stages: [2, 2, 2, 1]
+    icon: mail
+    title: { ar: التقرير الشهري, en: Monthly report }
+    detail: { ar: وصل إلى بريد ولي الأمر, en: Sent to the parent's inbox }

@@ -1,0 +1,368 @@
+---
+// The illustrated mockup of the academy platform, drawn in code with fictional data (src/content/mockups/).
+// Left: the team's enrollment board. Right: what parents receive. While the mockup is on screen it never stops:
+// a student glides one step along the board, the counters change, a signal runs across, and the message lands in the
+// parent's feed with a burst and a "sent" tick. A monthly report draws its own little chart.
+// With reduced motion or without JavaScript, the resting state stays as it is.
+import { getEntry } from "astro:content";
+import type { Locale } from "../i18n/ui";
+import FlowStage from "./FlowStage.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  id: string;
+  caption: string;
+}
+
+const { locale, id, caption } = Astro.props;
+const mock = (await getEntry("mockups", id))!.data;
+if (mock.kind !== "academy") throw new Error(`Mockup "${id}" is not an academy mockup`);
+const { labels, students, events } = mock;
+const n = events.length;
+const rest = 3; // the newest event at rest
+const statusAt = (i: number) => (["new", "prev", "older"] as const)[(rest - i + n) % n] ?? "off";
+const countAt = (stage: number) => events[rest].stages.filter((s) => s === stage).length;
+const burst = [0, 60, 120, 180, 240, 300];
+---
+
+<FlowStage kind="academy" caption={caption} count={n} current={rest}>
+  <!-- The team's enrollment board -->
+  <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40">
+    <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
+      <Icon name="lucide:layout-dashboard" size={18} class="text-accent" />
+      {labels.team[locale]}
+    </div>
+    <div class="flex-1 p-4">
+      <ol class="stages grid grid-cols-3 gap-2 text-xs font-bold text-muted">
+        {
+          labels.stages.map((s, i) => (
+            <li class="flex items-center justify-between gap-1 border-b-2 pb-2" style={`border-color:${i === 2 ? "var(--live)" : "var(--line-strong)"}`}>
+              <span class="leading-tight">{s[locale]}</span>
+              <b class="grid min-w-5 place-items-center rounded-full bg-line px-1 text-text tabular-nums" data-stage-n={i}>{countAt(i)}</b>
+            </li>
+          ))
+        }
+      </ol>
+      <ul class="board mt-3 grid grid-cols-3 gap-2">
+        {
+          students.map((s, i) => (
+            <li data-student={i} data-stage={events[rest].stages[i]} class="student flex items-center gap-1.5 rounded-lg border border-line px-2 py-1.5 text-sm font-bold">
+              <span class="av grid size-5 shrink-0 place-items-center rounded-full bg-accent/15 text-xs text-accent">{[...s.name[locale]][0]}</span>
+              <span class="truncate">{s.name[locale]}</span>
+              <Icon name="lucide:video" size={14} class="ic ic-1 ms-auto shrink-0 text-accent" />
+              <Icon name="lucide:circle-check" size={14} class="ic ic-2 ms-auto shrink-0 text-live" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- What parents receive -->
+  <div slot="to" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-parents>
+    <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
+      <Icon name="lucide:users" size={18} class="text-accent" />
+      {labels.parents[locale]}
+      <span class="ms-auto inline-flex items-center gap-1.5 text-xs font-semibold text-live">
+        <span class="live-dot size-2 rounded-full bg-live"></span>
+        {labels.live[locale]}
+      </span>
+    </div>
+    <ol class="feed flex flex-1 flex-col gap-2 p-4">
+      {
+        events.map((e, i) => (
+          <li data-event={i} data-stages={e.stages.join(",")} data-status={statusAt(i)} class="event relative flex items-start gap-3 rounded-xl border border-line p-3">
+            <span class="icon relative grid size-9 shrink-0 place-items-center rounded-lg bg-accent/15 text-accent">
+              <Icon name={`lucide:${e.icon}`} size={18} />
+              <span class="burst" aria-hidden="true">
+                {burst.map((a) => <i style={`--a:${a}deg`} />)}
+              </span>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-bold">{e.title[locale]}</span>
+              <span class="mt-0.5 block text-sm text-muted">{e.detail[locale]}</span>
+              {e.join && (
+                <span class="meet mt-2 inline-flex items-center gap-1.5 rounded-lg bg-signal px-2.5 py-1 text-xs font-bold text-on-signal">
+                  <Icon name="lucide:video" size={14} />
+                  {labels.join[locale]}
+                </span>
+              )}
+              {e.icon === "mail" && (
+                <span class="mini mt-2 flex h-7 items-end gap-1" dir="ltr">
+                  {[45, 70, 55, 90, 65].map((h, k) => (
+                    <i style={`--h:${h}%;--k:${k}`} />
+                  ))}
+                </span>
+              )}
+            </span>
+            <Icon name="lucide:check-check" size={16} class="sent absolute end-3 top-3 text-live" />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</FlowStage>
+
+<style>
+  .stages {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* "dense" lets a student fill the first free row of its column, so nobody leaves a gap behind. */
+  .board {
+    grid-auto-flow: row dense;
+    grid-auto-rows: 2.6rem;
+    min-height: 11rem;
+    align-content: start;
+  }
+  .student {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    transition:
+      border-color 0.4s,
+      opacity 0.3s,
+      scale 0.3s;
+  }
+  /* On a narrow screen the three columns are tight, so the names get the room instead of the initials. */
+  @media (max-width: 40rem) {
+    .student .av {
+      display: none;
+    }
+  }
+  .student[data-stage="0"] {
+    grid-column: 1;
+  }
+  .student[data-stage="1"] {
+    grid-column: 2;
+  }
+  .student[data-stage="2"] {
+    grid-column: 3;
+    border-color: color-mix(in srgb, var(--live) 55%, var(--line));
+  }
+  /* A small icon on the student says what stage it is in: a Meet session, or enrolled. */
+  .student :global(.ic) {
+    display: none;
+  }
+  .student[data-stage="1"] :global(.ic-1),
+  .student[data-stage="2"] :global(.ic-2) {
+    display: block;
+  }
+  .student[data-stage="1"] :global(.ic-1) {
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  .student[data-moved] {
+    animation: moved 1.6s ease-out;
+    z-index: 1;
+  }
+  @keyframes moved {
+    0%,
+    55% {
+      border-color: var(--signal);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 35%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  /* At the end of a lap the whole board fades out and comes back in its first arrangement. */
+  :global([data-live-mock][data-reset]) .student {
+    opacity: 0;
+    scale: 0.88;
+  }
+
+  /* Three messages are visible: the newest, then two older ones fading back. Fixed height, so the page never moves. */
+  .feed {
+    min-height: 18.5rem;
+  }
+  .event {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    transition:
+      opacity 0.4s,
+      border-color 0.4s;
+  }
+  .event[data-status="off"] {
+    display: none;
+  }
+  .event[data-status="new"] {
+    order: 0;
+    border-color: var(--signal);
+  }
+  .event[data-status="prev"] {
+    order: 1;
+    opacity: 0.8;
+  }
+  .event[data-status="older"] {
+    order: 2;
+    opacity: 0.55;
+  }
+  .event[data-fresh] {
+    animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes arrive {
+    0% {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.97);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 70%, transparent);
+    }
+    60% {
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 0 10px color-mix(in srgb, var(--signal) 0%, transparent);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  [data-parents][data-hit] {
+    animation: hit 0.9s ease-out;
+  }
+  @keyframes hit {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 16px transparent;
+    }
+  }
+
+  /* A burst of sparks from the icon when a message lands, and the "sent" tick appearing after it. */
+  .burst {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .burst i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px;
+    border-radius: 50%;
+    background: var(--signal);
+    opacity: 0;
+  }
+  .event[data-fresh] .burst i {
+    animation: spark 0.9s ease-out 0.35s both;
+  }
+  @keyframes spark {
+    0% {
+      opacity: 1;
+      transform: rotate(var(--a)) translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(var(--a)) translateY(-2.1rem);
+    }
+  }
+  .event :global(.sent) {
+    opacity: 0.9;
+  }
+  .event[data-fresh] :global(.sent) {
+    animation: sent 0.5s ease-out 1s both;
+  }
+  @keyframes sent {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+  /* The Meet button breathes on the newest invitation. */
+  .event[data-status="new"] .meet {
+    animation: breathe 1.8s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% {
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 30%, transparent);
+    }
+  }
+  /* The monthly report draws its chart as it arrives. */
+  .mini i {
+    flex: 1;
+    height: var(--h);
+    border-radius: 3px;
+    background: var(--live);
+    transform-origin: bottom;
+  }
+  .event[data-fresh] .mini i {
+    animation: grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.5s + var(--k) * 0.08s);
+  }
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+</style>
+
+<script>
+  import { countTo, flip, later, liveLoop } from "../scripts/live";
+
+  const root = document.querySelector<HTMLElement>('[data-live-mock="academy"]');
+
+  if (root) {
+    const n = Number(root.dataset.count);
+    let current = Number(root.dataset.current);
+    const students = root.querySelectorAll<HTMLElement>("[data-student]");
+    const events = root.querySelectorAll<HTMLElement>("[data-event]");
+    const counters = root.querySelectorAll<HTMLElement>("[data-stage-n]");
+    const parents = root.querySelector<HTMLElement>("[data-parents]")!;
+
+    const place = (stages: string[], animate: boolean) =>
+      students.forEach((s, i) => {
+        if (animate) s.toggleAttribute("data-moved", s.dataset.stage !== stages[i]);
+        s.dataset.stage = stages[i];
+      });
+    const recount = () => counters.forEach((c, i) => countTo(c, [...students].filter((s) => s.dataset.stage === String(i)).length, 500));
+    const feed = () =>
+      events.forEach((e, i) => {
+        const status = (["new", "prev", "older"] as const)[(current - i + n) % n] ?? "off";
+        e.dataset.status = status;
+        e.toggleAttribute("data-fresh", status === "new");
+      });
+    counters.forEach((c) => (c.dataset.v = c.textContent ?? "0"));
+
+    // One step: the team moves a student along, the signal runs across, and the message lands with the parent.
+    liveLoop(
+      root,
+      () => {
+        const next = (current + 1) % n;
+        const stages = events[next].dataset.stages!.split(",");
+
+        if (next === 0) {
+          // A new lap: fade the board out, set it up again, fade it back in.
+          root.toggleAttribute("data-reset", true);
+          later(350, () => {
+            place(stages, false);
+            recount();
+          });
+          later(550, () => root.toggleAttribute("data-reset", false));
+        } else {
+          later(300, () => {
+            flip(students, () => place(stages, true), 700);
+            recount();
+          });
+        }
+
+        later(1500, () => root.toggleAttribute("data-flow", true));
+        later(2350, () => {
+          root.toggleAttribute("data-flow", false);
+          parents.toggleAttribute("data-hit", false);
+          void parents.offsetWidth;
+          parents.toggleAttribute("data-hit", true);
+          current = next;
+          flip(events, feed);
+        });
+      },
+      5800,
+    );
+  }
+</script>

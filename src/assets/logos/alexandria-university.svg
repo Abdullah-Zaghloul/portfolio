@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 134" role="img" aria-label="Alexandria University">
+  <defs><clipPath id="in"><path d="M9 9H91V78C91 101 70 115 50 122C30 115 9 101 9 78Z"/></clipPath></defs>
+  <path d="M3 3H97V79C97 107 73 124 50 132C27 124 3 107 3 79Z" fill="#2b4f8a"/>
+  <path d="M6.2 6.2H93.8V79C93.8 105 71 120.500 50 128.600C29 120.500 6.200 105 6.200 79Z" fill="#fff"/>
+  <g clip-path="url(#in)">
+    <rect width="100" height="134" fill="#87cdf0"/>
+    <path d="M9 9H91V78C91 101 70 115 50 122C30 115 9 101 9 78Z" fill="none" stroke="#2b4f8a" stroke-width="1.6"/>
+    <rect y="74" width="100" height="64" fill="#4da9e7"/>
+    <!-- rays from the lantern -->
+    <g stroke="#2b4f8a" stroke-width=".55" stroke-linecap="round" opacity=".7">
+      <path d="M48 22 8 13M48 23.500 6 20M48 25 9 28M48.500 26.500 14 35M49 27.500 22 41M52 22 92 13M52 23.500 94 20M52 25 91 28M51.500 26.500 86 35M51 27.500 78 41"/>
+    </g>
+    <!-- waves -->
+    <g stroke="#2b4f8a" stroke-width="1.5" stroke-linecap="round" opacity=".85">
+      <path d="M12 80h9M28 80h9M44 80h9M60 80h9M76 80h9"/>
+      <path d="M8 86.500h9M23 86.500h9M39 86.500h9M55 86.500h9M71 86.500h9M86 86.500h6"/>
+      <path d="M12 93h9M28 93h9M44 93h9M60 93h9M76 93h9"/>
+      <path d="M10 99.500h9M26 99.500h9M42 99.500h9M58 99.500h9M74 99.500h9"/>
+      <path d="M17 106h9M33 106h9M49 106h9M65 106h9"/>
+      <path d="M26 112.500h9M42 112.500h9M58 112.500h9"/>
+      <path d="M40 119h9M54 119h6"/>
+    </g>
+    <!-- the lighthouse -->
+    <g fill="#d9952f" stroke="#2b4f8a" stroke-width=".8" stroke-linejoin="round">
+      <rect x="14" y="64" width="72" height="10"/>
+      <rect x="12" y="60" width="9" height="14"/><rect x="10.800" y="57.500" width="11.400" height="2.800"/>
+      <rect x="79" y="60" width="9" height="14"/><rect x="77.800" y="57.500" width="11.400" height="2.800"/>
+      <path d="M43 46H57L62 74H38Z"/>
+      <rect x="40.500" y="42.800" width="19" height="3.200"/>
+      <rect x="45" y="33.500" width="10" height="9.300"/>
+      <rect x="43.500" y="31" width="13" height="2.800"/>
+      <rect x="46.800" y="24" width="6.400" height="7"/>
+      <path d="M46 24 50 19 54 24Z"/>
+      <rect x="49.300" y="15.500" width="1.400" height="3.600" stroke="none" fill="#2b4f8a"/>
+    </g>
+    <g fill="#2b4f8a">
+      <rect x="48.800" y="36.500" width="2.400" height="4"/>
+      <rect x="48.800" y="52" width="2.400" height="3.400"/><rect x="48.800" y="59" width="2.400" height="3.400"/>
+      <rect x="47.800" y="66.500" width="4.400" height="7.500" rx="2.200"/>
+      <rect x="16" y="67" width="2.400" height="2.800"/><rect x="21.500" y="67" width="2.400" height="2.800"/><rect x="27" y="67" width="2.400" height="2.800"/><rect x="32.500" y="67" width="2.400" height="2.800"/>
+      <rect x="64.600" y="67" width="2.400" height="2.800"/><rect x="70.100" y="67" width="2.400" height="2.800"/><rect x="75.600" y="67" width="2.400" height="2.800"/>
+      <rect x="82" y="67" width="2.400" height="2.800"/><rect x="14.300" y="63" width="2.400" height="2.800"/><rect x="81.300" y="63" width="2.400" height="2.800"/>
+    </g>
+  </g>
+</svg>

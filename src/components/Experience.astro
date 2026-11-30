@@ -14,37 +14,129 @@ const roles = (await getCollection("experience")).sort((a, b) => a.data.order - 
 ---
 
 <Section id="experience" title={t("experience.title")}>
-  <ol class="grid gap-6">
+  <!-- A timeline without dates: the line fills with the signal color as you scroll down it. -->
+  <ol class="timeline relative grid gap-8">
     {
-      roles.map(({ data }) => (
-        <li class="rounded-xl border border-line bg-surface p-6 md:p-8">
-          <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-            <div>
-              <h3 class="text-lg font-semibold" dir="auto" lang={locale === "ar" && /[a-z]/i.test(data.role.ar) ? "en" : undefined}>
-                {data.role[locale]}
-              </h3>
-              <p class="text-muted">{data.org[locale]}</p>
-            </div>
-            <span class="rounded-full border border-line px-3 py-1 text-sm text-muted">
-              {t(data.type === "remote" ? "experience.remote" : "experience.project")}
-            </span>
-          </div>
-          <p class="mt-4">{data.summary[locale]}</p>
-          <ul class="mt-6 grid gap-3">
-            {data.points.map((p) => (
-              <li class="flex gap-3">
-                <Icon name="lucide:check" size={20} class="mt-0.5 shrink-0 text-accent" />
-                <span class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span>{p.text[locale]}</span>
-                  {p.metric && (
-                    <span class="rounded-md bg-accent/15 px-2 py-0.5 text-sm font-semibold whitespace-nowrap">{p.metric[locale]}</span>
-                  )}
+      roles.map(({ data }, i) => (
+        <li class="role relative" data-reveal style={`--d:${i}`}>
+          <span class="node" aria-hidden="true"></span>
+          <div class="glass bg-surface/50 p-6 md:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+              <div class="flex items-start gap-4">
+                <span class="grid size-12 shrink-0 place-items-center rounded-2xl border border-line-strong text-accent">
+                  <Icon name={data.type === "remote" ? "lucide:laptop" : "lucide:briefcase"} size={24} />
                 </span>
-              </li>
-            ))}
-          </ul>
+                <div>
+                  <h3 class="text-xl leading-snug" dir="auto" lang={locale === "ar" && /[a-z]/i.test(data.role.ar) ? "en" : undefined}>
+                    {data.role[locale]}
+                  </h3>
+                  <p class="mt-1 text-muted">{data.org[locale]}</p>
+                </div>
+              </div>
+              <span class="chip text-muted">
+                <span class="size-2 rounded-full bg-live" aria-hidden="true"></span>
+                {t(data.type === "remote" ? "experience.remote" : "experience.project")}
+              </span>
+            </div>
+
+            <p class="mt-6 max-w-3xl text-lg">{data.summary[locale]}</p>
+
+            <ul class="mt-6 grid gap-3">
+              {
+                data.points.map((p) => (
+                  <li class="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-bg/40 p-4">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-live/15 text-live">
+                      <Icon name="lucide:check" size={18} />
+                    </span>
+                    <span class="min-w-[12rem] flex-1">{p.text[locale]}</span>
+                    {p.metric && (
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1 text-sm font-bold whitespace-nowrap text-on-signal">
+                        <Icon name="lucide:timer" size={14} />
+                        {p.metric[locale]}
+                      </span>
+                    )}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
         </li>
       ))
     }
   </ol>
 </Section>
+
+<style>
+  .timeline {
+    --pad: 2rem;
+    --at: 0.6rem; /* where the line sits, measured from the start edge */
+    padding-inline-start: var(--pad);
+  }
+  @media (min-width: 48rem) {
+    .timeline {
+      --pad: 3.75rem;
+      --at: 1.2rem;
+    }
+  }
+  .timeline::before,
+  .timeline::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--at) - 1px);
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 2px;
+    border-radius: 2px;
+  }
+  .timeline::before {
+    background: var(--line-strong);
+  }
+  .timeline::after {
+    display: none;
+    background: var(--signal);
+    box-shadow: 0 0 12px var(--signal);
+    transform-origin: top;
+  }
+  /* Where the browser can link animation to scrolling, the line fills as the list passes through the screen. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline::after {
+        display: block;
+        animation: fill linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 65%;
+      }
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  .node {
+    position: absolute;
+    top: 2.1rem;
+    inset-inline-start: calc(var(--at) - var(--pad) - 0.6rem);
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--signal);
+    z-index: 1;
+  }
+  :global(:root.js-reveal) [data-in] .node {
+    animation: node-ring 1.6s ease-out 0.4s 2;
+  }
+  @keyframes node-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 65%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 14px transparent;
+    }
+  }
+</style>

@@ -1,47 +1,114 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import simLogo from "../assets/logos/sim.svg";
+import universityLogo from "../assets/logos/alexandria-university.svg";
 import { getTranslations, type Locale } from "../i18n/ui";
+import { asset } from "../lib/url";
+import Icon from "./Icon.astro";
 import Section from "./Section.astro";
 
 interface Props {
   locale: Locale;
   home: CollectionEntry<"home">["data"];
   name: string;
+  // Path under public/ of the CV for this language, if there is one.
+  cv?: string;
 }
 
-const { locale, home, name } = Astro.props;
+const { locale, home, name, cv } = Astro.props;
 const t = await getTranslations(locale);
-// Placeholder until the real photo arrives (docs/roadmap.md, "Before launch").
+const { education } = home;
+// A placeholder until the real photo arrives (docs/roadmap.md, "Before launch"): the initials inside a turning ring.
 const initials = name
   .split(" ")
   .map((w) => w[0])
   .join(locale === "ar" ? " " : "");
+const schools = [
+  { logo: universityLogo, title: education.university, text: education.faculty, bare: false },
+  // The department mark is already a rounded square of its own, so it needs no white tile.
+  { logo: simLogo, title: education.major, text: undefined, bare: true },
+];
 ---
 
 <Section id="about" title={t("about.title")}>
-  <div class="grid gap-10 md:grid-cols-[1fr_16rem]">
-    <div>
-      <p class="text-lg leading-relaxed">{home.about[locale]}</p>
-      <h3 class="mt-10 mb-4 font-semibold">{t("about.principles")}</h3>
-      <ol class="grid gap-4 sm:grid-cols-2">
-        {
-          home.principles.map((p) => (
-            <li class="rounded-xl border border-line bg-surface p-5">
-              <p class="font-semibold">{p.title[locale]}</p>
-              <p class="mt-1 text-muted">{p.text[locale]}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <h3 class="mt-10 mb-2 font-semibold">{t("about.education")}</h3>
-      <p class="text-muted">{home.education[locale]}</p>
-      <p class="mt-1 text-sm text-muted">{t("about.graduation")}: {home.graduation}</p>
-    </div>
-    <div
-      class="order-first flex aspect-square w-40 items-center justify-center rounded-2xl border border-line bg-surface text-4xl font-bold text-muted md:order-none md:w-full"
-      aria-hidden="true"
-    >
-      {initials}
+  <div class="grid items-center gap-12 lg:grid-cols-[1fr_19rem] lg:gap-16">
+    <p class="text-xl leading-relaxed text-balance md:text-2xl md:leading-relaxed" data-reveal>{home.about[locale]}</p>
+
+    <div class="portrait glass relative mx-auto grid aspect-square w-full max-w-72 place-items-center overflow-hidden bg-surface/50 lg:order-last" aria-hidden="true" data-reveal style="--d:1">
+      <span class="halo"></span>
+      <span class="relative text-5xl font-bold text-accent">{initials}</span>
     </div>
   </div>
+
+  <h3 class="mt-20 mb-6 text-2xl">{t("about.principles")}</h3>
+  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      home.principles.map((p, i) => (
+        <li class="principle glass bg-surface/50 p-6" data-reveal style={`--d:${i}`}>
+          <span class="grid size-11 place-items-center rounded-xl bg-signal/15 text-accent">
+            <Icon name={`lucide:${p.icon}`} size={22} draw />
+          </span>
+          <p class="mt-5 text-lg font-bold">{p.title[locale]}</p>
+          <p class="mt-2 text-muted">{p.text[locale]}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="mt-20 mb-6 text-2xl">{t("about.education")}</h3>
+  <ul class="grid gap-4 md:grid-cols-2">
+    {
+      schools.map((s, i) => (
+        <li class="glass flex items-center gap-5 bg-surface/50 p-5" data-reveal style={`--d:${i}`}>
+          <span class:list={["grid size-24 shrink-0 place-items-center rounded-2xl", !s.bare && "bg-white p-3"]}>
+            <img src={s.logo.src} width={s.logo.width} height={s.logo.height} alt="" loading="lazy" decoding="async" class="max-h-full w-auto max-w-full" />
+          </span>
+          <div>
+            <p class="text-lg leading-snug font-bold">{s.title[locale]}</p>
+            {s.text && <p class="mt-1 text-muted">{s.text[locale]}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
+    <p class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 font-bold">
+      <Icon name="lucide:graduation-cap" size={20} class="text-accent" />
+      {t("about.graduation")}: {home.graduation}
+    </p>
+    {
+      cv && (
+        <a href={asset(cv)} download class="inline-flex items-center gap-2 font-bold text-accent hover:underline">
+          <Icon name="lucide:download" size={18} />
+          {t("cv")}
+        </a>
+      )
+    }
+  </div>
 </Section>
+
+<style>
+  .principle {
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .principle:hover {
+    transform: translateY(-5px);
+  }
+
+  /* A slowly turning ring of signal and live colors around the initials. */
+  .halo {
+    position: absolute;
+    inset: 14%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--signal), transparent 35%, var(--live) 60%, transparent 85%, var(--signal));
+    mask-image: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    animation: turn 14s linear infinite;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

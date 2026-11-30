@@ -124,3 +124,37 @@ Choices made while building Phase 3, within D1 to D8:
 **Why.** One place and one format for all the text, editable without reading code.
 
 **Reconsider if** a visual editor is added later (for example a Git-based CMS). It would read the same YAML files.
+
+## D13 — Fonts: Familjen Grotesk and Noto Kufi Arabic
+
+**Date:** 2026-11-30. **Status:** Accepted. Replaces the temporary IBM Plex Sans Arabic of D11.
+
+**Context.** Three pairings were compared on the real hero in both languages. Abdullah chose pairing B: Familjen Grotesk (Latin) with Noto Kufi Arabic (Arabic). The other two were Alexandria with Schibsted Grotesk and Markazi Text with Newsreader.
+
+**Decision.**
+- Latin: Familjen Grotesk, weights 400 and 700, downloaded by Astro's Fontsource provider (D6, D11).
+- Arabic: Noto Kufi Arabic as **local files** in `src/assets/fonts/`, cut down to basic Arabic plus the space, digits and punctuation (about 20 KB a weight, against 44 KB for Fontsource's full Arabic subset). How to rebuild them is in that folder's README. The font is under the SIL Open Font License.
+- Each page puts its own language first in the font stack. The Arabic font has no Latin letters, so a Latin word inside Arabic text still uses Familjen.
+- No generated fallback font. Astro's Arial stand-in covers Arabic too, so it would answer before the real Arabic font.
+
+**Why.** With Fontsource's full file, the Arabic page measured a layout shift of 0.155 to 0.19 (the limit is 0.05). The cause was not the Arabic font itself: spaces and punctuation in Arabic text came from the Latin font, which loaded later and had different widths, so the text re-wrapped. Covering those characters in the Arabic font removed the shift (CLS 0), and the smaller files keep the preload cheap.
+
+**Reconsider if** the site needs Persian or Urdu letters (widen the subset), or if the Arabic body text is ever set in a different face.
+
+## D14 — Palette: emerald-teal and lemon yellow
+
+**Date:** 2026-11-30. **Status:** Accepted (Abdullah chose Emerald and set one condition: nothing national or religious, and an identity independent of the projects).
+
+**Context.** Abdullah's direction is green with yellow. Four complete palettes were compared on the real page in both themes: Emerald (forest green with gold), Sea (teal-black with saffron), Nile (olive green, ivory text, gold) and Marine (navy with amber).
+
+**Decision.** Emerald, adjusted for his condition. The ground is a deep emerald-teal (`#051b17` in dark), the single action color is a clean lemon yellow (`#ffd21f`), a brighter green (`#34e5b1`) is used only for "live" things (availability, a sale arriving, an order ready), and text is cool white. Light theme: a pale green-white ground, a deep green for text-sized accents because yellow is unreadable on white, and yellow stays as the fill of buttons.
+
+**Why.**
+- It is the clearest version of green with yellow: the green is the ground, not a faint tint.
+- Green with gold or cream reads as national or religious in the Gulf, and the academy project's own colors may look the same. A cooler green, a lemon yellow instead of gold, and cool white text keep the portfolio's identity its own.
+- Sea hid the green, Nile's ivory headline sat too close to the button color, and Marine lost the green and is the common tech combination.
+- Contrast was checked for text in both themes (AA): body text 16:1 or better in dark, muted text 7:1 or better.
+
+**Mechanics.** Every color is written once as `light-dark(light, dark)` in `src/styles/global.css`, so there is no second block for the dark theme. The theme is set by `color-scheme` (system by default, `data-theme` overrides it).
+
+**Reconsider if** the yellow feels too sharp against the green in real use, or the palette needs a neutral variant for the second audience (companies hiring).

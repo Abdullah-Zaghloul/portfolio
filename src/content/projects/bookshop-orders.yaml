@@ -12,12 +12,17 @@ problem:
 built:
   - ar: الطلب يظهر على شاشة المخزن لحظة البيع، مع تنبيه صوتي.
     en: Each order appears on the warehouse screen the moment it's sold, with a sound alert.
+    icon: bell-ring
   - ar: مخزون يتحدّث مع كل بيع، ومرتجعات، وتنبيه حين يقل كتاب.
     en: Stock that updates with every sale, returns, and an alert when a book runs low.
+    icon: boxes
   - ar: تقفيلة يومية للدرج، وتقارير مبيعات وأرباح بالأيام والشهور.
     en: A daily cash closing, and sales and profit reports by day and month.
+    icon: calculator
   - ar: يعمل على أجهزة المكتبة دون اشتراكات شهرية، ويُحدَّث عن بُعد.
     en: Runs on the shop's own computers with no monthly subscription, and updates remotely.
+    icon: monitor
   - ar: واجهة عربية بخط كبير وخطوات قليلة.
     en: An Arabic interface with large type and few steps.
+    icon: languages
 stack: [TypeScript, Node.js, Express, SQLite, Socket.IO, React, Tailwind CSS, Cloudflare]

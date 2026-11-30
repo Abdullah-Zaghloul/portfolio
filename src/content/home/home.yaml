@@ -11,33 +11,44 @@ about:
   en: "I build the systems businesses run on every day, from the first session about how the work is done to the system the team opens each morning. An international Quran academy runs its whole operation on a platform I built, from enrolling students to reports for parents, and I built a bookshop a system that links every sale to its warehouse as it happens."
 
 education:
-  ar: صناعة البرمجيات والوسائط المتعددة، كلية العلوم، جامعة الإسكندرية
-  en: Software Industry & Multimedia, Faculty of Science, Alexandria University
+  university:
+    ar: جامعة الإسكندرية
+    en: Alexandria University
+  faculty:
+    ar: كلية العلوم
+    en: Faculty of Science
+  major:
+    ar: صناعة البرمجيات والوسائط المتعددة
+    en: Software Industry & Multimedia
 
 # Expected graduation year.
 graduation: 2027
 
 # "How I work": each point is a fact from a real project, not a general promise.
 principles:
-  - title:
+  - icon: timer
+    title:
       ar: نظام يعمل خلال أسابيع.
       en: A working system in weeks.
     text:
       ar: بدأ فريق الأكاديمية العمل على منصته بعد نحو أربعة أسابيع من أول اجتماع للمتطلبات.
       en: The academy's team started working in its platform about four weeks after the first requirements meeting.
-  - title:
+  - icon: refresh-cw
+    title:
       ar: لا يتوقف عند التسليم.
       en: It doesn't stop at delivery.
     text:
       ar: تصل منصة الأكاديمية تحديثات منتظمة منذ إطلاقها، مبنية على ملاحظات من يستخدمها.
       en: The academy's platform has had regular updates since launch, based on feedback from the people who use it.
-  - title:
+  - icon: plug-zap
+    title:
       ar: يتصل بأدواتك.
       en: It works with your tools.
     text:
       ar: تُجهَّز الحلقات في Google Meet وCalendar وتُرسَل الإيميلات من المنصة وحدها، دون نسخ أو لصق.
       en: Sessions are set up in Google Meet and Calendar, and emails go out from the platform on their own, with no copying and pasting.
-  - title:
+  - icon: infinity
+    title:
       ar: يبقى يعمل من بعدي.
       en: It keeps running after I leave.
     text:

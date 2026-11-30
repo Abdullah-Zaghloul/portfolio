@@ -1,7 +1,15 @@
 order: 3
+icon: globe
 title:
   ar: مواقع المؤسسات
   en: Websites for organizations
 text:
   ar: مواقع سريعة بلغتين، تنقل الزائر من الإعلان إلى رسالة واتساب.
   en: Fast bilingual websites that take a visitor from an ad to a WhatsApp message.
+points:
+  - ar: بلغتين
+    en: Two languages
+  - ar: سريعة
+    en: Fast
+  - ar: من الإعلان إلى رسالة واتساب
+    en: From the ad to a WhatsApp message

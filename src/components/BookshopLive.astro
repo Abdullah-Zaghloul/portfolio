@@ -1,0 +1,445 @@
+---
+// The illustrated mockup of the bookshop system, drawn in code with fictional data (src/content/mockups/).
+// The page loads in its resting state: a sale at the register and three orders on the warehouse screen.
+// While it is on screen, it plays one sale after another, without stopping:
+//   the items are scanned one by one, the total counts up, today's sales grow, the button is pressed,
+//   a signal runs to the warehouse, the order lands with an alert, and the older orders move along
+//   (preparing fills a progress bar, ready turns green).
+// With reduced motion or without JavaScript, the resting state stays as it is.
+import { getEntry } from "astro:content";
+import type { Locale } from "../i18n/ui";
+import FlowStage from "./FlowStage.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  id: string;
+  caption: string;
+}
+
+const { locale, id, caption } = Astro.props;
+const mock = (await getEntry("mockups", id))!.data;
+if (mock.kind !== "bookshop") throw new Error(`Mockup "${id}" is not a bookshop mockup`);
+const { labels, orders, lowStock, todayBase } = mock;
+const l = (key: keyof typeof labels) => labels[key][locale];
+const sum = (o: (typeof orders)[number]) => o.lines.reduce((s, x) => s + x.qty * x.price, 0);
+const n = orders.length;
+const rest = 2; // the newest order at rest
+const statusAt = (i: number) => (["new", "preparing", "ready"] as const)[(rest - i + n) % n] ?? "off";
+// Today's sales at rest: the base plus every order up to the newest one shown.
+const todayAt = (upTo: number) => todayBase + orders.slice(0, upTo + 1).reduce((s, o) => s + sum(o), 0);
+const fmt = (v: number) => v.toLocaleString("en");
+---
+
+<FlowStage kind="bookshop" caption={caption} count={n} current={rest}>
+  <!-- The shop's register -->
+  <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40">
+    <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
+      <Icon name="lucide:store" size={18} class="text-accent" />
+      {l("shop")}
+      <span class="ms-auto text-xs font-normal text-muted">
+        {l("today")}
+        <b class="font-bold text-text tabular-nums" data-today data-v={todayAt(rest)} data-base={todayBase}>{fmt(todayAt(rest))}</b>
+      </span>
+    </div>
+    <div class="flex flex-1 flex-col justify-between gap-4 p-4">
+      <div class="cart-area">
+        <span class="beam"></span>
+        {
+          orders.map((o, i) => (
+            <div data-cart={i} data-on={i === rest ? "" : undefined} class="cart">
+              <ul class="grid gap-2 text-sm">
+                {o.lines.map((x) => (
+                  <li class="line flex items-baseline justify-between gap-3">
+                    <span>{x.name[locale]}</span>
+                    <span class="shrink-0 text-muted tabular-nums" dir="ltr">
+                      {x.qty} × {x.price}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-4 flex items-baseline justify-between border-t border-line pt-3">
+                <span class="text-sm text-muted">{l("total")}</span>
+                <span class="text-2xl font-bold tabular-nums" data-total data-v={sum(o)}>{fmt(sum(o))}</span>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div data-confirm class="btn btn-primary w-full select-none">
+        <Icon name="lucide:circle-check" size={18} />
+        {l("confirm")}
+      </div>
+    </div>
+  </div>
+
+  <!-- The warehouse screen -->
+  <div slot="to" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-warehouse>
+    <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
+      <Icon name="lucide:warehouse" size={18} class="text-accent" />
+      {l("warehouse")}
+      <span class="ms-auto inline-flex items-center gap-1.5 text-xs font-semibold text-live">
+        <span class="live-dot size-2 rounded-full bg-live"></span>
+        {l("live")}
+      </span>
+    </div>
+    <ol class="board flex flex-1 flex-col gap-2 p-4">
+      {
+        orders.map((o, i) => (
+          <li data-order={i} data-status={statusAt(i)} class="order rounded-xl border border-line p-3">
+            <div class="flex items-center gap-2">
+              <span class="font-bold tabular-nums" dir="ltr">#{o.id}</span>
+              <span class="s s-new">
+                <Icon name="lucide:bell-ring" size={14} class="bell" />
+                {l("statusNew")}
+              </span>
+              <span class="s s-preparing">{l("statusPreparing")}</span>
+              <span class="s s-ready">
+                <Icon name="lucide:check" size={14} />
+                {l("statusReady")}
+              </span>
+              <span class="ms-auto text-sm text-muted tabular-nums">{fmt(sum(o))}</span>
+            </div>
+            <p class="mt-1 truncate text-sm text-muted">{o.lines.map((x) => `${x.qty} × ${x.name[locale]}`).join(locale === "ar" ? "، " : ", ")}</p>
+            <span class="progress"><i></i></span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="flex items-center gap-2 border-t border-line px-4 py-2.5 text-xs text-muted">
+      <Icon name="lucide:triangle-alert" size={14} class="warn text-accent" />
+      {l("lowStock")}: {lowStock.name[locale]} ({lowStock.left})
+    </div>
+  </div>
+</FlowStage>
+
+<style>
+  /* Fixed heights, so cycling through orders never moves the page. */
+  .cart-area {
+    position: relative;
+    min-height: 8.5rem;
+  }
+  .cart:not([data-on]) {
+    display: none;
+  }
+  .board {
+    min-height: 16.5rem;
+  }
+
+  /* Scanning: each line slides in with a flash, while a beam sweeps down the cart. */
+  .line {
+    transition:
+      opacity 0.35s,
+      transform 0.35s;
+  }
+  .line[data-pending] {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 0.75rem));
+  }
+  :global([dir="rtl"]) .line[data-pending] {
+    --dir: -1;
+  }
+  .line[data-scanned] {
+    animation: scanned 0.7s ease-out;
+  }
+  @keyframes scanned {
+    0% {
+      background: color-mix(in srgb, var(--signal) 35%, transparent);
+    }
+    100% {
+      background: transparent;
+    }
+  }
+  .beam {
+    position: absolute;
+    inset-inline: -0.5rem;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--signal), transparent);
+    box-shadow: 0 0 12px 1px var(--signal);
+    opacity: 0;
+  }
+  :global([data-live-mock][data-scanning]) .beam {
+    animation: sweep 1.3s ease-in-out;
+  }
+  @keyframes sweep {
+    0% {
+      opacity: 0;
+      top: 0;
+    }
+    10%,
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      top: 100%;
+    }
+  }
+
+  .order {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    transition:
+      background-color 0.4s,
+      border-color 0.4s;
+  }
+  .order[data-status="off"] {
+    display: none;
+  }
+  .order[data-status="new"] {
+    order: 0;
+    border-color: var(--signal);
+  }
+  .order[data-status="preparing"] {
+    order: 1;
+  }
+  .order[data-status="ready"] {
+    order: 2;
+  }
+
+  /* A thin progress bar along the bottom of each order: it fills while the order is being prepared. */
+  .progress {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    background: transparent;
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    width: 6%;
+    background: var(--signal);
+    transition: width 0s;
+  }
+  .order[data-status="preparing"] .progress i {
+    width: 88%;
+    transition: width 5s linear;
+  }
+  .order[data-status="ready"] .progress i {
+    width: 100%;
+    background: var(--live);
+    transition: width 0.4s ease-out;
+  }
+
+  .s {
+    display: none;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .order[data-status="new"] .s-new {
+    display: inline-flex;
+    background: var(--signal);
+    color: var(--on-signal);
+    animation: alert 1.6s ease-out infinite;
+  }
+  /* The alert: the chip sends out rings and the bell shakes, as the warehouse's sound alert would. */
+  @keyframes alert {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 70%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 9px transparent;
+    }
+  }
+  .order[data-status="new"] :global(.bell) {
+    transform-origin: 50% 10%;
+    animation: ring 1.6s ease-in-out infinite;
+  }
+  @keyframes ring {
+    0%,
+    40%,
+    100% {
+      transform: none;
+    }
+    8%,
+    24% {
+      transform: rotate(18deg);
+    }
+    16%,
+    32% {
+      transform: rotate(-18deg);
+    }
+  }
+  .order[data-status="preparing"] .s-preparing {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+  }
+  .order[data-status="ready"] .s-ready {
+    display: inline-flex;
+    color: var(--live);
+    background: color-mix(in srgb, var(--live) 14%, transparent);
+    animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.6);
+    }
+  }
+
+  :global(.warn) {
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  /* The new order arrives with a quick pop and a ring: the moment the screen alerts the warehouse. */
+  .order[data-fresh] {
+    animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes arrive {
+    0% {
+      opacity: 0;
+      transform: translateY(-14px) scale(0.97);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 70%, transparent);
+    }
+    60% {
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 0 10px color-mix(in srgb, var(--signal) 0%, transparent);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+  /* The whole warehouse panel flashes as the signal reaches it. */
+  [data-warehouse][data-hit] {
+    animation: hit 0.9s ease-out;
+  }
+  @keyframes hit {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 16px transparent;
+    }
+  }
+
+  [data-confirm] {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.15s,
+      filter 0.15s;
+  }
+  :global([data-live-mock][data-press]) [data-confirm] {
+    transform: scale(0.96);
+    filter: brightness(0.88);
+  }
+  [data-confirm]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.55);
+    opacity: 0;
+    transform: scale(0);
+  }
+  :global([data-live-mock][data-press]) [data-confirm]::after {
+    animation: ripple 0.7s ease-out;
+  }
+  @keyframes ripple {
+    0% {
+      opacity: 0.8;
+      transform: scale(0);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(12);
+    }
+  }
+</style>
+
+<script>
+  import { countTo, flip, later, liveLoop } from "../scripts/live";
+
+  const root = document.querySelector<HTMLElement>('[data-live-mock="bookshop"]');
+
+  if (root) {
+    const n = Number(root.dataset.count);
+    let current = Number(root.dataset.current);
+    const carts = [...root.querySelectorAll<HTMLElement>("[data-cart]")];
+    const cards = root.querySelectorAll<HTMLElement>("[data-order]");
+    const panel = root.querySelector<HTMLElement>("[data-warehouse]")!;
+    const today = root.querySelector<HTMLElement>("[data-today]")!;
+    const totals = root.querySelectorAll<HTMLElement>("[data-total]");
+    // Today's sales if every order up to the newest were rung up.
+    let sold = Number(today.dataset.v);
+
+    liveLoop(
+      root,
+      () => {
+        const next = (current + 1) % n;
+        const cart = carts[next];
+        const lines = cart.querySelectorAll<HTMLElement>(".line");
+        const total = totals[next];
+        const amount = Number(total.dataset.v);
+
+        // 1. Show the new cart empty, then scan its items in one by one while the total counts up.
+        carts.forEach((c, i) => c.toggleAttribute("data-on", i === next));
+        lines.forEach((li) => li.toggleAttribute("data-pending", true));
+        total.textContent = "0";
+        total.dataset.v = "0";
+        root.toggleAttribute("data-scanning", true);
+        lines.forEach((li, i) =>
+          later(250 + i * 450, () => {
+            li.toggleAttribute("data-pending", false);
+            li.toggleAttribute("data-scanned", true);
+          }),
+        );
+        later(250 + lines.length * 450, () => {
+          countTo(total, amount, 600);
+          root.toggleAttribute("data-scanning", false);
+        });
+
+        // 2. Press the button, and today's sales grow.
+        later(1900, () => root.toggleAttribute("data-press", true));
+        later(2150, () => {
+          sold = next === 0 ? Number(today.dataset.base) + amount : sold + amount;
+          countTo(today, sold, 700);
+        });
+
+        // 3. The signal runs to the warehouse.
+        later(2300, () => {
+          root.toggleAttribute("data-press", false);
+          root.toggleAttribute("data-flow", true);
+          lines.forEach((li) => li.toggleAttribute("data-scanned", false));
+        });
+
+        // 4. It lands: the panel flashes, the new order drops in, and the older ones slide down and move on.
+        later(3150, () => {
+          root.toggleAttribute("data-flow", false);
+          panel.toggleAttribute("data-hit", false);
+          void panel.offsetWidth;
+          panel.toggleAttribute("data-hit", true);
+          current = next;
+          flip(cards, () =>
+            cards.forEach((card, i) => {
+              const status = (["new", "preparing", "ready"] as const)[(current - i + n) % n] ?? "off";
+              card.dataset.status = status;
+              card.toggleAttribute("data-fresh", status === "new");
+            }),
+          );
+        });
+      },
+      5600,
+    );
+  }
+</script>

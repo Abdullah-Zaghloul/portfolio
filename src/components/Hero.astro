@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getTranslations, type Locale } from "../i18n/ui";
+import HeroScene from "./HeroScene.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -12,28 +13,107 @@ interface Props {
 const { locale, home, settings } = Astro.props;
 const t = await getTranslations(locale);
 const { available, note } = settings.availability;
+// The headline rises in word by word. Each word stays a plain inline word, so Arabic letters still join.
+const words = home.headline[locale].split(" ");
 ---
 
-<section id="top" class="mx-auto max-w-5xl px-4 py-20 md:py-32">
-  <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-muted">
-    <span class:list={["size-2 rounded-full", available ? "bg-green-500" : "bg-amber-500"]} aria-hidden="true"></span>
-    {t(available ? "availability.on" : "availability.off")}
-    {note?.[locale] && <span>· {note[locale]}</span>}
-  </p>
-  <h1 class="max-w-3xl text-4xl leading-tight font-bold text-balance md:text-6xl">{home.headline[locale]}</h1>
-  <p class="mt-6 max-w-2xl text-lg text-muted md:text-xl">{home.subline[locale]}</p>
-  <div class="mt-10 flex flex-wrap gap-3">
-    <a
-      href={`https://wa.me/${settings.contact.whatsapp}`}
-      target="_blank"
-      rel="noopener"
-      class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-accent-text"
-    >
-      <Icon name="brand:whatsapp" />
-      {t("hero.cta")}
-    </a>
-    <a href="#work" class="inline-flex items-center rounded-lg border border-line px-5 py-3 font-semibold hover:bg-surface">
-      {t("hero.secondary")}
-    </a>
+<section id="top" class="hero relative overflow-hidden">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pt-16 pb-24 md:pt-24 md:pb-32 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-12">
+    <div>
+      <p class="avail mb-10 inline-flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-full px-5 py-3 text-base font-bold md:text-lg" style={`--tone:var(${available ? "--live" : "--signal"})`}>
+        <span class="avail-dot" aria-hidden="true"></span>
+        {t(available ? "availability.on" : "availability.off")}
+        {note?.[locale] && <span class="font-normal text-muted">{note[locale]}</span>}
+      </p>
+      <h1 class="max-w-4xl text-[clamp(2.3rem,6.4vw,4.75rem)] leading-[1.08] text-balance rtl:text-[clamp(2.1rem,4.6vw,3.5rem)] rtl:leading-[1.4]">
+        {words.map((word, i) => <><span class="w" style={`--i:${i}`}>{word}</span>{i < words.length - 1 && " "}</>)}
+      </h1>
+      <p class="rise mt-8 max-w-2xl text-lg text-muted md:text-xl" style="--i:5">{home.subline[locale]}</p>
+      <div class="rise mt-10 flex flex-wrap gap-3" style="--i:7">
+        <a href={`https://wa.me/${settings.contact.whatsapp}`} target="_blank" rel="noopener" class="btn btn-primary shine">
+          <Icon name="brand:whatsapp" />
+          {t("hero.cta")}
+        </a>
+        <a href="#work" class="btn btn-ghost">{t("hero.secondary")}</a>
+      </div>
+    </div>
+
+    <div class="lg:-me-12">
+      <HeroScene />
+    </div>
   </div>
 </section>
+
+<style>
+  .w {
+    display: inline-block;
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.05s + var(--i) * 0.09s);
+  }
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.05s + var(--i) * 0.09s);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.5em);
+    }
+  }
+
+
+  /* One quiet wash of color behind the headline, drifting slowly. */
+  .hero-glow {
+    animation: drift 18s ease-in-out infinite alternate;
+    position: absolute;
+    inset-block-start: -40%;
+    inset-inline-end: -10%;
+    width: 70rem;
+    max-width: 100%;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    pointer-events: none;
+  }
+  @keyframes drift {
+    to {
+      transform: translate(-6%, 8%) scale(1.08);
+    }
+  }
+
+  /* The availability badge: tinted with its own tone (green when available, saffron when not), with a dot that sends out rings. */
+  .avail {
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--tone) 55%, transparent);
+    box-shadow: 0 0 36px -10px color-mix(in srgb, var(--tone) 60%, transparent);
+  }
+  .avail-dot {
+    position: relative;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 999px;
+    background: var(--tone);
+  }
+  .avail-dot::before,
+  .avail-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--tone);
+    animation: ring 2.6s ease-out infinite;
+  }
+  .avail-dot::after {
+    animation-delay: 1.3s;
+  }
+  @keyframes ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(3.2);
+      opacity: 0;
+    }
+  }
+</style>
