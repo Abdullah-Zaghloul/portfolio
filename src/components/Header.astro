@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { otherLocale, sections, getTranslations, type Locale } from "../i18n/ui";
 import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 
 interface Props {
   locale: Locale;
@@ -20,7 +21,7 @@ const links = sections.map((id) => ({ id, label: t(`nav.${id}`) }));
 <header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
   <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
     <a href={getRelativeLocaleUrl(locale)} class="inline-flex items-center gap-2.5 font-bold">
-      <span class="logo-mark size-3 rounded-full bg-signal" aria-hidden="true"></span>
+      <Logo size={32} />
       {name}
     </a>
 
@@ -78,18 +79,6 @@ const links = sections.map((id) => ({ id, label: t(`nav.${id}`) }));
     transform: scaleX(1);
   }
 
-  /* The mark is the identity's one signal: a dot that sends out a ring when the page opens. */
-  .logo-mark {
-    animation: ring 1.6s ease-out 0.3s 2;
-  }
-  @keyframes ring {
-    0% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 70%, transparent);
-    }
-    100% {
-      box-shadow: 0 0 0 12px transparent;
-    }
-  }
   /* Show the icon for the theme the button switches to. */
   :global([data-theme="dark"]) .light-icon { display: none; }
   :global([data-theme="dark"]) .dark-icon { display: block; }

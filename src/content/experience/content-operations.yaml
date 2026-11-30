@@ -4,25 +4,28 @@ role:
   ar: Content Operations & Growth Specialist
   en: Content Operations & Growth Specialist
 org:
-  ar: شركة استشارات مهنية
-  en: A professional consulting firm
+  ar: ترتيب، شركة استشارات مهنية
+  en: Tarteeb, a professional consulting firm
 type: remote
 summary:
   ar: أدرت تشغيل المحتوى ونسّقت بين المونتاج والتصميم والنشر، على لينكدإن والحملات البريدية ويوتيوب والبث المباشر وورش العمل.
   en: Ran content operations, coordinating editing, design and publishing across LinkedIn, email campaigns, YouTube, live streams and workshops.
+# What I bring to a role, not a list of tasks. `metrics` are the real time savings, each with what it was about.
 points:
-  - text:
-      ar: حوّلت تقرير الأداء الأسبوعي إلى لوحة متابعة تحدّث نفسها، وما زالت تعمل حتى اليوم.
-      en: Turned the weekly performance report into a dashboard that updates itself, and it still runs today.
-    metric:
-      ar: ساعة كل أسبوع
-      en: 1 hour saved weekly
-  - text:
-      ar: أتمتُّ رفع الفيديوهات من Google Drive إلى يوتيوب.
-      en: Automated video uploads from Google Drive to YouTube.
-    metric:
-      ar: ساعة لكل فيديو
-      en: 1 hour saved per video
-  - text:
-      ar: أعددت تقارير أداء مجدولة تحدّث سجل الأداء التاريخي للمنصات تلقائيًا.
-      en: Set up scheduled performance reports that keep the platforms' performance history up to date.
+  - icon: list-checks
+    text:
+      ar: أتابع تفاصيل العمل الصغيرة بدقة، فتمر الحملات والفيديوهات من المونتاج إلى النشر دون أن يضيع شيء بينها.
+      en: I follow the small details of the work, so campaigns and videos move from editing to publishing without anything slipping through.
+  - icon: zap
+    text:
+      ar: أرحّب بالنظام المؤتمت الذي يقلل الجهد اليدوي بشكل كبير، وأبنيه كلما وجدت مهمة تتكرر.
+      en: I welcome automated systems that cut manual effort sharply, and I build one whenever a task keeps repeating.
+    metrics:
+      - ar: "التقرير الأسبوعي: وفّر ساعة كل أسبوع"
+        en: "Weekly report: saves 1 hour every week"
+      - ar: "رفع الفيديو: وفّر ساعة لكل فيديو"
+        en: "Video upload: saves 1 hour per video"
+  - icon: mouse-pointer-click
+    text:
+      ar: أفكر فيمن سيستخدم العمل كل يوم، وفي أن يمضي يوم الفريق بسلاسة وبلا عقبات.
+      en: I think about the people who use the work every day, and about keeping the team's day smooth and free of obstacles.

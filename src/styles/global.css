@@ -1,10 +1,9 @@
 @import "tailwindcss";
 
 /*
-  Identity tokens (phase 4 prototype). The names stay the same as in phase 3; only the values changed.
-  Idea: "signal". A dark green-black ground, one warm signal color for actions, and a live green that only ever
-  means "something just happened". Every color is written once as light-dark(light value, dark value), so there is
-  no second block for the dark theme. The theme is chosen by color-scheme (system by default, data-theme overrides).
+  Identity tokens. Idea: "signal". A deep ink-blue ground, one bright blue for actions, and a cyan that only ever
+  means "something is live right now". Every color is written once as light-dark(light value, dark value), so there
+  is no second block for the dark theme. The theme is chosen by color-scheme (system by default, data-theme overrides).
 */
 
 @theme {
@@ -40,23 +39,31 @@
   --font-body: var(--f-kufi), var(--f-familjen), system-ui, sans-serif;
 }
 
-/* The palette (D14): a deep emerald-teal ground and one clean lemon-yellow signal color. Cool neutral text, no cream or
-   gold, so it carries no national or religious association and stays independent of any project's own colors. */
+/* The palette (D14). The whole palette comes from two hue numbers, so changing the site's color means changing
+   --hue (the blue) and, if wanted, --hue-live (the "live" accent). Hue is the angle on the color wheel:
+   25 red, 70 amber, 145 green, 200 cyan, 258 blue, 300 purple. Nothing else in the code names a color. */
 :root {
-  --bg: light-dark(#eef6f3, #051b17);
-  --surface: light-dark(#ffffff, #0b2a23);
-  --text: light-dark(#06140f, #ebf6f2);
-  --muted: light-dark(#3f5b52, #9ab8ae);
-  --line: light-dark(#d2e2dc, #16392f);
-  --line-strong: light-dark(#a6c0b6, #28594a);
-  --signal: #ffd21f;
-  --on-signal: #06140f;
-  /* Text-sized accent: on white a deep green, because the signal color is unreadable there. */
-  --accent: light-dark(#0a6048, var(--signal));
-  --accent-text: light-dark(#ffffff, #06140f);
-  --live: light-dark(#087a58, #34e5b1);
-  --glow: light-dark(rgb(10 96 72 / 0.12), rgb(52 229 177 / 0.15));
-  --stage-base: light-dark(#e1eee8, #09241d);
+  --hue: 258;
+  --hue-live: 205;
+
+  --bg: light-dark(oklch(0.975 0.012 var(--hue)), oklch(0.165 0.05 var(--hue)));
+  --surface: light-dark(#fff, oklch(0.215 0.055 var(--hue)));
+  --text: light-dark(oklch(0.2 0.05 var(--hue)), oklch(0.96 0.012 var(--hue)));
+  --muted: light-dark(oklch(0.45 0.045 var(--hue)), oklch(0.76 0.04 var(--hue)));
+  --line: light-dark(oklch(0.91 0.02 var(--hue)), oklch(0.29 0.06 var(--hue)));
+  --line-strong: light-dark(oklch(0.8 0.035 var(--hue)), oklch(0.42 0.08 var(--hue)));
+  /* The action color: buttons, marks, highlights. Deep on white, bright on the dark ground. */
+  --signal: light-dark(oklch(0.55 0.2 var(--hue)), oklch(0.78 0.13 var(--hue)));
+  --on-signal: light-dark(#fff, oklch(0.18 0.05 var(--hue)));
+  /* Text-sized accent: on white a deeper blue than the button, so small text stays readable. */
+  --accent: light-dark(oklch(0.46 0.19 var(--hue)), var(--signal));
+  --accent-text: var(--on-signal);
+  --live: light-dark(oklch(0.58 0.12 var(--hue-live)), oklch(0.82 0.12 var(--hue-live)));
+  --glow: light-dark(oklch(0.55 0.2 var(--hue) / 0.12), oklch(0.7 0.15 var(--hue) / 0.2));
+  /* The logo mark is the same in both themes: an ink square with a bright route. */
+  --mark-bg: oklch(0.18 0.05 var(--hue));
+  --mark-fg: oklch(0.78 0.13 var(--hue));
+  --stage-base: light-dark(oklch(0.94 0.02 var(--hue)), oklch(0.2 0.055 var(--hue)));
 }
 
 /* Gradients built from the colors above. */

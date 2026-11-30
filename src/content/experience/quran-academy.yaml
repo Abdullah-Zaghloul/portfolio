@@ -3,19 +3,22 @@ role:
   ar: مطوّر أنظمة
   en: Systems Developer
 org:
-  ar: أكاديمية دولية لتحفيظ القرآن الكريم عبر الإنترنت
-  en: An international online Quran academy
+  ar: أكاديمية قلائد، أكاديمية دولية لتحفيظ القرآن الكريم عبر الإنترنت
+  en: Qalaid Academy, an international online Quran academy
 type: project
 summary:
   ar: أبني وأطوّر المنصة التي تدير عليها الأكاديمية عملها، وموقعها العام.
   en: I build and develop the platform the academy runs on, and its public website.
 points:
-  - text:
-      ar: بنيت منصة تشغيل يعمل عليها فريق الأكاديمية ومعلموها وأولياء الأمور.
-      en: Built an operations platform used by the academy's staff, its teachers and the parents.
-  - text:
-      ar: ربطت المنصة بـ Google Meet وCalendar والإيميل، فتُجهَّز الحلقات وتُرسَل الدعوات والتقارير تلقائيًا.
-      en: Connected it to Google Meet, Calendar and email, so sessions are scheduled and invitations and reports go out automatically.
-  - text:
-      ar: بنيت موقع الأكاديمية بلغتين، وهو صفحة الهبوط لإعلاناتها.
-      en: Built the academy's bilingual website, which is also the landing page for its ads.
+  - icon: list-checks
+    text:
+      ar: أبدأ بفهم تفاصيل طريقة عمل الفريق خطوة بخطوة، فيُبنى النظام على ما يحدث فعلًا لا على ما يُفترض.
+      en: I start by understanding how the team works, step by step, so the system is built on what really happens, not on what is assumed.
+  - icon: zap
+    text:
+      ar: أربط النظام بأدوات الفريق، فتُجهَّز الحلقات في Google Meet وCalendar وتُرسَل الدعوات والتقارير تلقائيًا بدل العمل اليدوي.
+      en: I connect the system to the team's tools, so sessions are set up in Google Meet and Calendar and invitations and reports go out automatically instead of by hand.
+  - icon: mouse-pointer-click
+    text:
+      ar: أصمم لكل مستخدم حسب دوره وبالعربية والإنجليزية، حتى تمر مهامه اليومية على المنصة بسلاسة.
+      en: I design for each user by their role, in Arabic and English, so their daily tasks on the platform run smoothly.

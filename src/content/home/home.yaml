@@ -6,9 +6,43 @@ subline:
   ar: بوابات إدارة، ولوحات متابعة تحدّث نفسها، وأتمتة، مصممة على طريقة عمل فريقك الفعلية.
   en: Management portals, dashboards that update themselves, and automation, designed around how your team actually works.
 
+# The picture beside the headline: a screen of a working system. The numbers are made up for the drawing, and a caption
+# under it says so. The two time savings in `tasks` are real (see the experience section). Icons are Lucide names.
+scene:
+  board: { ar: اليوم, en: Today }
+  live: { ar: مباشر, en: Live }
+  stats:
+    - icon: package
+      label: { ar: طلبات, en: Orders }
+      value: 128
+    - icon: video
+      label: { ar: حلقات, en: Sessions }
+      value: 24
+    - icon: mail-check
+      label: { ar: تقارير, en: Reports }
+      value: 42
+  auto: { ar: يعمل من تلقاء نفسه, en: Runs by itself }
+  tasks:
+    - icon: chart-column
+      label: { ar: التقرير الأسبوعي, en: Weekly report }
+      result: { ar: ساعة أسبوعيًا, en: 1 hr a week }
+    - icon: upload
+      label: { ar: رفع الفيديو, en: Video upload }
+      result: { ar: ساعة لكل فيديو, en: 1 hr per video }
+    - icon: send
+      label: { ar: دعوات الحلقات, en: Session invitations }
+      result: { ar: تلقائيًا, en: Automatic }
+  toasts:
+    - icon: bell-ring
+      title: { ar: طلب جديد, en: New order }
+      text: { ar: وصل إلى شاشة المخزن, en: Reached the warehouse screen }
+    - icon: mail-check
+      title: { ar: أُرسل التقرير, en: Report sent }
+      text: { ar: إلى بريد ولي الأمر, en: To the parent's inbox }
+
 about:
-  ar: "أبني الأنظمة التي تعمل عليها الأعمال كل يوم، من أول جلسة لفهم طريقة العمل حتى النظام الذي يفتحه الفريق كل صباح. تدير اليوم أكاديمية دولية لتحفيظ القرآن عملها كله على منصة بنيتها، من تسجيل الطلاب حتى تقارير أولياء الأمور، وبنيت لمكتبة كتب نظامًا يربط البيع فيها بمخزنها لحظة بلحظة."
-  en: "I build the systems businesses run on every day, from the first session about how the work is done to the system the team opens each morning. An international Quran academy runs its whole operation on a platform I built, from enrolling students to reports for parents, and I built a bookshop a system that links every sale to its warehouse as it happens."
+  ar: "أبني الأنظمة التي تعمل عليها الأعمال كل يوم، من أول جلسة لفهم طريقة العمل حتى النظام الذي يفتحه الفريق كل صباح. تدير أكاديمية قلائد الدولية لتحفيظ القرآن عملها كله على منصة بنيتها، من تسجيل الطلاب حتى تقارير أولياء الأمور، وبنيت لمكتبة الصفا نظامًا يربط البيع فيها بمخزنها لحظة بلحظة."
+  en: "I build the systems businesses run on every day, from the first session about how the work is done to the system the team opens each morning. Qalaid Academy, an international Quran academy, runs its whole operation on a platform I built, from enrolling students to reports for parents, and I built Al-Safa Bookshop a system that links every sale to its warehouse as it happens."
 
 education:
   university:
@@ -20,8 +54,12 @@ education:
   major:
     ar: صناعة البرمجيات والوسائط المتعددة
     en: Software Industry & Multimedia
+  # Says whose department it is, under the department's name.
+  majorNote:
+    ar: قسمي في كلية العلوم
+    en: My department, in the Faculty of Science
 
-# Expected graduation year.
+# Graduation year, written as a finished fact ("Class of 2027").
 graduation: 2027
 
 # "How I work": each point is a fact from a real project, not a general promise.
@@ -52,5 +90,5 @@ principles:
       ar: يبقى يعمل من بعدي.
       en: It keeps running after I leave.
     text:
-      ar: لوحة الأداء التي بنيتها في شركة الاستشارات ما زالت تجهّز أرقامها كل أسبوع بعد انتهاء عملي معهم.
-      en: The performance dashboard I built at the consulting firm still prepares its numbers every week after my time there ended.
+      ar: لوحة الأداء التي بنيتها في ترتيب ما زالت تجهّز أرقامها كل أسبوع بعد انتهاء عملي معهم.
+      en: The performance dashboard I built at Tarteeb still prepares its numbers every week after my time there ended.

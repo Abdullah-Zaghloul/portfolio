@@ -1,8 +1,8 @@
 order: 2
 featured: true
 title:
-  ar: نظام بيع وطلبات لمكتبة كتب ومخزنها
-  en: Sales and order system for a bookshop and its warehouse
+  ar: نظام بيع وطلبات لمكتبة الصفا ومخزنها
+  en: Sales and order system for Al-Safa Bookshop and its warehouse
 summary:
   ar: يسجّل موظف المكتبة البيع، فيظهر الطلب فورًا على شاشة المخزن ليُجهَّز ويصل إلى الزبون.
   en: Staff record a sale in the shop, and the order appears instantly on the warehouse screen to be prepared and handed to the customer.

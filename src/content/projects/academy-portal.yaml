@@ -1,8 +1,8 @@
 order: 1
 featured: true
 title:
-  ar: منصة تشغيل متكاملة لأكاديمية قرآن عبر الإنترنت
-  en: An operations platform for an online Quran academy
+  ar: منصة تشغيل متكاملة لأكاديمية قلائد
+  en: An operations platform for Qalaid Academy
 summary:
   ar: منصة واحدة تدير عليها الأكاديمية عملها كله، من أول تواصل مع ولي الأمر حتى تقرير الشهر في بريده.
   en: One platform the academy runs its whole operation on, from the first contact with a parent to the monthly report in their inbox.
@@ -31,5 +31,5 @@ testimonial:
     ar: "[نص مؤقت] حوّل عبدالله متطلباتنا إلى نظام يعمل عليه فريقنا كله، وكان واضحًا معنا في كل خطوة."
     en: "[Placeholder] Abdullah turned our requirements into a system our whole team works in, and he was clear with us at every step."
   credit:
-    ar: مؤسس أكاديمية دولية لتحفيظ القرآن الكريم
-    en: Founder, an international Quran academy
+    ar: مؤسس أكاديمية قلائد
+    en: Founder, Qalaid Academy

@@ -35,6 +35,8 @@ export const copyKeys = [
   "about.title",
   "about.principles",
   "about.education",
+  "about.university",
+  "about.department",
   "about.graduation",
   "contact.title",
   "contact.text",

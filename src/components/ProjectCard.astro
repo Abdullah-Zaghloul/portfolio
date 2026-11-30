@@ -113,19 +113,22 @@ const wide = data.featured;
       )
     }
 
-    <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold empty:hidden">
+    <div class="mt-6 grid justify-items-start gap-4 empty:hidden">
       {
         data.link && (
-          <a href={data.link} target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-accent">
+          <a href={data.link} target="_blank" rel="noopener" class="btn btn-primary shine px-6 py-3.5 text-lg">
+            <Icon name="lucide:globe" size={20} />
             {t("project.link")}
-            <Icon name="lucide:arrow-up-right" size={16} class="rtl:-scale-x-100" />
+            <span class="font-normal opacity-75" dir="ltr">{new URL(data.link).host}</span>
+            <Icon name="lucide:arrow-up-right" size={18} class="rtl:-scale-x-100" />
           </a>
         )
       }
       {
         related && (
-          <a href={`#project-${related.id}`} class="text-accent">
-            {t("project.related")}: {related.data.title[locale]}
+          <a href={`#project-${related.id}`} class="inline-flex items-center gap-2 text-sm text-muted hover:text-text">
+            <Icon name="lucide:link-2" size={16} />
+            {t("project.related")}: <span class="font-bold underline-offset-4 hover:underline">{related.data.title[locale]}</span>
           </a>
         )
       }

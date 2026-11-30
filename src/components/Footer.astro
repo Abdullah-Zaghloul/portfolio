@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { sections, getTranslations, type Locale } from "../i18n/ui";
 import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 
 interface Props {
   locale: Locale;
@@ -16,7 +17,7 @@ const links = sections.map((id) => ({ id, label: t(`nav.${id}`) }));
 <footer class="border-t border-line">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-6 px-4 py-10">
     <a href={getRelativeLocaleUrl(locale)} class="inline-flex items-center gap-2.5 font-bold">
-      <span class="size-3 rounded-full bg-signal" aria-hidden="true"></span>
+      <Logo size={28} />
       {name}
     </a>
 

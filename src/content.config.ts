@@ -41,8 +41,18 @@ const home = defineCollection({
     subline: localized,
     about: localized,
     // Education: the university and the department each have a logo in src/assets/logos/ (see About.astro).
-    education: z.object({ university: localized, faculty: localized, major: localized }),
+    education: z.object({ university: localized, faculty: localized, major: localized, majorNote: localized }),
+    // The graduation year, shown as "Class of 2027".
     graduation: z.number().int(),
+    // The hero's picture of a working system (HeroScene.astro). Icons are Lucide names.
+    scene: z.object({
+      board: localized,
+      live: localized,
+      stats: z.array(z.object({ icon: z.string(), label: localized, value: z.number().int() })).length(3),
+      auto: localized,
+      tasks: z.array(z.object({ icon: z.string(), label: localized, result: localized })).length(3),
+      toasts: z.array(z.object({ icon: z.string(), title: localized, text: localized })).length(2),
+    }),
     principles: z.array(z.object({ icon: z.string(), title: localized, text: localized })),
   }),
 });
@@ -69,8 +79,8 @@ const experience = defineCollection({
     type: z.enum(["remote", "project"]),
     // One line on what the role was. Dates are left out on purpose: this is a portfolio, not a CV.
     summary: localized,
-    // Achievements. An optional metric shows as a highlighted badge next to the point.
-    points: z.array(z.object({ text: localized, metric: localized.optional() })),
+    // What I bring to the role. Optional metrics (real time savings) show as highlighted badges under the point.
+    points: z.array(z.object({ icon: z.string(), text: localized, metrics: z.array(localized).default([]) })),
   }),
 });
 

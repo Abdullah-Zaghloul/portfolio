@@ -54,7 +54,7 @@ Temporary in this phase: the font, the colors, the OG image (`public/og.png`, En
 One review session with Abdullah after the build and right before the site is shared publicly: final wording, then the real assets in place of the placeholders.
 
 - [ ] Review the wording of every section and the site copy, in both languages, on the built site
-- [ ] Rewrite the CV in English and Arabic from the final wording (with the expected graduation year, 2027)
+- [ ] Rewrite the CV in English and Arabic from the final wording (with the graduation year, 2027, written as "Class of 2027")
 - [ ] Bookshop system: confirm it has been delivered, and whether a result line can say it's in use
 
 - [ ] Profile photo for About
@@ -65,15 +65,26 @@ One review session with Abdullah after the build and right before the site is sh
 
 Content revision before design (2026-11-30), from Abdullah's notes on the live site:
 - [x] Remove the GitHub link and the footer's source link; external links open in a new tab; email opens Gmail with no address shown
-- [x] Availability on; expected graduation year (2027) in About
+- [x] Availability on; graduation year (2027) in About
 - [x] Rewrite About and "How I work" around Abdullah and real project facts; drop internal details from every project
 - [x] Experience without dates, as achievements with metric badges; the consulting role ended on 2026-11-30
 - [x] Academy project rewritten as the full operations platform; bookshop order system added as a featured project
 - [x] All site copy moved into YAML (`src/content/copy/copy.yaml`, D12); the tab title is the name and the role
 
-Design decisions (2026-11-30), all on `rebuild` and not yet committed:
+Revision after Abdullah's review (2026-11-30), on `rebuild`:
+- **Colors:** the green and yellow are gone (they felt tied to the academy). The palette is now ink blue with a cyan "live" accent, generated from two hue numbers in `global.css` (D14, rewritten).
+- **Hero:** the circular orbit is replaced by a working screen with sample data and real time savings (D15). The WhatsApp button's gloss stays (he liked it).
+- **Logo:** the yellow dot is replaced by a mark, a Z drawn as a route with two nodes (`Logo.astro`), also the favicon (`public/favicon.svg`). Four options were drawn and the route one is in place; Abdullah picks the final one. The OG image was redrawn in the new palette, in both languages.
+- **Projects:** the "Visit the live site" link is a primary button with the domain; the related-project link sits under it in plain text.
+- **Experience:** points describe how I work (detail, automation, the user's daily flow) instead of one project; the real time savings are badges that say what they refer to. Company names are shown: Tarteeb, Qalaid Academy, and Al-Safa Bookshop in the projects.
+- **About:** education shows the university, then "My department" inside the Faculty of Science, joined by a line. Graduation reads "Class of 2027".
+- **Contact wording:** "Start a chat on WhatsApp" and "Send an email".
+- Waiting for Abdullah's photo for About (the placeholder is still there).
+- After the site is done: update his profiles on LinkedIn, Khamsat, Baaeed, Bayt, Tanqeeb, Abu Work and Mostaql, working through the browser together.
+
+Design decisions (2026-11-30), first pass (the palette and the hero circle below are superseded by the revision above):
 - **Fonts:** Familjen Grotesk + Noto Kufi Arabic (D13). Noto Kufi is a local, cut-down file in `src/assets/fonts/`.
-- **Palette:** a deep emerald-teal ground and one lemon-yellow signal color, with a brighter green only for "live" things (D14). Abdullah approved Emerald and asked for nothing national or religious, and for an identity independent of the projects, so the green is cooler and the yellow cleaner than first drafted, with cool white text. The other palettes and the preview switcher are deleted.
+- **Palette:** was emerald and lemon yellow; replaced by ink blue (D14).
 - **Identity idea "signal":** the dot in the logo, the section titles, the timeline nodes and the cursor after the contact title are the same signal. Glass cards carried over from the Veracode reference. Every color is written once with `light-dark()` in `src/styles/global.css`.
 - **Motion:** only CSS and SVG, nothing continuous runs off screen, and reduced motion shows one still frame. The hero is a living scene that never stops (`HeroScene.astro`: a system core with tools orbiting it, three modules for what I build, signals running to the core, a tilt that follows the pointer), the headline rises in word by word, and the two mockups loop without stopping (`BookshopLive`, `AcademyLive`, sharing `FlowStage.astro` and `src/scripts/live.ts`; data in `src/content/mockups/`). Sections rise in as they scroll into view, icons draw themselves, and the experience timeline fills as you scroll. Still to do: the weekly dashboard mockup.
 - **Sections designed:** services (icon tiles and point chips), projects (tools strip, icon tiles for what was built, tool icons), experience (a timeline without dates, metric badges), about (statement, portrait placeholder with a turning ring, four principles with icons, education with the two logos), contact (a closing banner), footer. Every list is points, tiles or chips.

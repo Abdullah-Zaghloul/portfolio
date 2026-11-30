@@ -1,575 +1,486 @@
 ---
-// The hero's picture: a living drawing of an internal system, with no text and no numbers.
-// The core is the system. Around it orbit the tools it connects to, and three modules stand for the three things I
-// build: a portal with roles, a dashboard that keeps updating, and a website. Signals travel from each module to the
-// core all the time. Everything is CSS and SVG. One small script tilts the scene with the pointer and pauses it
-// when it is off screen. With reduced motion the scene shows one still frame.
+// The hero's picture: what a system does for a team, shown as a working screen instead of an abstract drawing.
+// Three layers float over each other. The board counts the day's work and grows a chart, the card below ticks off
+// the tasks that now run by themselves (with the time they save), and notifications arrive from the system.
+// All text and numbers come from `scene` in src/content/home/home.yaml, and all colors from the tokens in
+// src/styles/global.css. Everything is CSS: no script except one that tilts the scene with the pointer and pauses it
+// off screen. With reduced motion the scene shows one still frame, in its finished state.
+import type { CollectionEntry } from "astro:content";
+import type { Locale } from "../i18n/ui";
 import Icon from "./Icon.astro";
 
-const tools = [
-  { icon: "brand:whatsapp", angle: 0 },
-  { icon: "brand:googlesheets", angle: 90 },
-  { icon: "brand:googlecalendar", angle: 180 },
-  { icon: "brand:googlemeet", angle: 270 },
-] as const;
+interface Props {
+  locale: Locale;
+  scene: CollectionEntry<"home">["data"]["scene"];
+  caption: string;
+}
 
-// Each bar swings between two heights at its own pace, so the chart never repeats in step.
-const bars = [
-  { a: 30, b: 82, d: 2.2 },
-  { a: 55, b: 40, d: 2.9 },
-  { a: 38, b: 90, d: 1.9 },
-  { a: 70, b: 48, d: 3.3 },
-  { a: 45, b: 86, d: 2.5 },
-  { a: 62, b: 94, d: 3.1 },
-];
-const rows = [0, 1, 2];
-const specks = [
-  { x: 8, s: 0.35, t: 9, w: 0 },
-  { x: 22, s: 0.25, t: 12, w: 3 },
-  { x: 38, s: 0.4, t: 10, w: 6 },
-  { x: 55, s: 0.3, t: 13, w: 1.5 },
-  { x: 70, s: 0.45, t: 9.5, w: 4.5 },
-  { x: 84, s: 0.28, t: 11.5, w: 7.5 },
-  { x: 94, s: 0.35, t: 12.5, w: 2.5 },
-];
+const { locale, scene, caption } = Astro.props;
+
+// Heights in percent. Each bar grows in turn, then the line draws over them.
+const bars = [34, 52, 44, 68, 58, 82, 100];
 ---
 
 <div class="scene-wrap" data-hero-scene aria-hidden="true">
   <div class="tilt">
     <div class="scene">
-      <div class="specks">
-        {specks.map((k) => <span style={`--x:${k.x}%;--s:${k.s}em;--t:${k.t}s;--w:${k.w}s`}></span>)}
-      </div>
-
-      <svg class="rings" viewBox="0 0 300 300" fill="none">
-        <circle class="ring-a" cx="150" cy="150" r="108" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="3 7"></circle>
-        <circle class="ring-b" cx="150" cy="150" r="80" stroke="var(--line-strong)" stroke-width="1" stroke-dasharray="1 5" opacity="0.8"></circle>
-        <circle cx="150" cy="150" r="136" stroke="var(--line)" stroke-width="1"></circle>
-      </svg>
-
-      <div class="orbit">
-        {
-          tools.map((t) => (
-            <span class="sat" style={`--a:${t.angle}deg`}>
-              <span class="sat-body glass">
-                <Icon name={t.icon} size={20} class="size-[1.9em]" />
-              </span>
-            </span>
-          ))
-        }
-      </div>
-
-      <svg class="links" viewBox="0 0 300 300" fill="none">
-        <path class="flow" d="M100 72C118 96 130 112 142 130" stroke="var(--signal)" stroke-width="1.5" stroke-linecap="round"></path>
-        <path class="flow" d="M200 102C186 112 168 124 160 134" stroke="var(--signal)" stroke-width="1.5" stroke-linecap="round"></path>
-        <path class="flow" d="M150 212V176" stroke="var(--signal)" stroke-width="1.5" stroke-linecap="round"></path>
-        <circle class="sig" r="3.5">
-          <animateMotion dur="2.6s" repeatCount="indefinite" path="M100 72C118 96 130 112 142 130" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1"></animateMotion>
-        </circle>
-        <circle class="sig" r="3.5">
-          <animateMotion dur="3.1s" begin="0.9s" repeatCount="indefinite" path="M200 102C186 112 168 124 160 134" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1"></animateMotion>
-        </circle>
-        <circle class="sig" r="3.5">
-          <animateMotion dur="2.2s" begin="1.6s" repeatCount="indefinite" path="M150 212V176" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1"></animateMotion>
-        </circle>
-      </svg>
-
-      <div class="core">
-        <span class="ping"></span>
-        <span class="ping late"></span>
-        <span class="core-body glass"><span class="core-dot"></span></span>
-      </div>
-
-      <!-- A portal: people with roles, and whoever is active lights up -->
-      <div class="mod portal glass">
+      <!-- The board: today's numbers and a growing chart -->
+      <div class="card board glass">
         <div class="float" style="--d:7s">
           <div class="head">
-            <span class="av"></span>
-            <span class="skl" style="width:42%"></span>
+            <span class="live-dot dot"></span>
+            <span class="title">{scene.board[locale]}</span>
+            <span class="tag">{scene.live[locale]}</span>
+          </div>
+          <div class="stats">
+            {
+              scene.stats.map((s) => (
+                <div class="stat">
+                  <span class="lbl">
+                    <Icon name={`lucide:${s.icon}`} size={14} class="size-[1.1em]" />
+                    {s.label[locale]}
+                  </span>
+                  <span class="num" style={`--to:${s.value}`}></span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="chart">
+            <div class="bars">
+              {bars.map((h, i) => <span class="bar" style={`--h:${h}%;--i:${i}`}></span>)}
+            </div>
+            <svg viewBox="0 0 243 46" class="spark" fill="none">
+              <path pathLength="1" d="M2 40C32 38 52 26 82 29S138 14 168 17S222 7 241 4" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tasks that run by themselves, and the time each one gives back -->
+      <div class="card tasks glass">
+        <div class="float" style="--d:8s">
+          <div class="head">
+            <Icon name="lucide:workflow" size={16} class="size-[1.2em] text-accent" />
+            <span class="title">{scene.auto[locale]}</span>
           </div>
           {
-            rows.map((i) => (
-              <div class="row" style={`--i:${i}`}>
-                <span class="av sm"></span>
-                <span class="skl" style={`width:${[52, 38, 46][i]}%`}></span>
-                <span class="chip-s"></span>
+            scene.tasks.map((task, i) => (
+              <div class="task" style={`--i:${i}`}>
+                <span class="t-ico">
+                  <Icon name={`lucide:${task.icon}`} size={16} class="size-[1.2em]" />
+                </span>
+                <span class="t-main">
+                  <span class="t-name">{task.label[locale]}</span>
+                  <span class="prog">
+                    <i />
+                  </span>
+                </span>
+                <span class="t-done">
+                  <Icon name="lucide:check" size={14} class="size-[1.1em]" />
+                  {task.result[locale]}
+                </span>
               </div>
             ))
           }
         </div>
       </div>
 
-      <!-- A dashboard: bars that keep moving and a line that keeps drawing -->
-      <div class="mod dash glass">
-        <div class="float" style="--d:8s">
-          <div class="head">
-            <span class="skl" style="width:38%"></span>
-            <span class="live-dot ms-auto size-[0.7em] rounded-full bg-live"></span>
+      <!-- Notifications arriving from the system, one after the other in the same place -->
+      {
+        scene.toasts.map((n, i) => (
+          <div class:list={["card toast glass", i === 1 && "second"]} style={`--w:${i * 4.5}s`}>
+            <span class="n-ico">
+              <Icon name={`lucide:${n.icon}`} size={18} class="size-[1.4em]" />
+            </span>
+            <span class="n-text">
+              <span class="n-title">{n.title[locale]}</span>
+              <span class="n-sub">{n.text[locale]}</span>
+            </span>
           </div>
-          <div class="chart">
-            <div class="bars">
-              {bars.map((b) => <span class="bar" style={`--a:${b.a}%;--b:${b.b}%;--d:${b.d}s`}></span>)}
-            </div>
-            <svg viewBox="0 0 100 40" preserveAspectRatio="none" class="spark" fill="none">
-              <path pathLength="1" d="M0 32C12 30 18 22 30 24S52 12 64 14S86 6 100 3" stroke="var(--signal)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- A website: a page that loads, and a message that arrives -->
-      <div class="mod site glass">
-        <div class="float" style="--d:6.5s">
-          <div class="head">
-            <span class="url"></span>
-          </div>
-          <div class="hero-block"></div>
-          <span class="skl" style="width:70%"></span>
-          <span class="skl" style="width:48%;margin-top:0.5em"></span>
-          <span class="cta"></span>
-          <span class="bubble">
-            <Icon name="brand:whatsapp" size={16} class="size-[1.5em]" />
-          </span>
-        </div>
-      </div>
+        ))
+      }
     </div>
   </div>
+  <p class="cap">{caption}</p>
 </div>
 
 <style>
+  @property --n {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
   .scene-wrap {
     container-type: inline-size;
     width: 100%;
     max-width: 38rem;
     margin-inline: auto;
+    /* One loop for every animation, so the counters, chart, tasks and notifications stay in step. */
+    --loop: 9s;
   }
   .tilt {
     transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transform-style: preserve-3d;
     transition: transform 0.4s ease-out;
   }
-  /* The scene is 30em square, and 1em is a thirtieth of the width it is given, so it scales with its column. */
+  /* The scene is 30em wide and 35em tall, and 1em is a thirtieth of the width it is given, so it scales with its column. */
   .scene {
     position: relative;
     width: 100cqw;
-    height: 100cqw;
+    height: calc(100cqw * 35 / 30);
+    line-height: 1.3;
     font-size: calc(100cqw / 30);
     transform-style: preserve-3d;
   }
-  /* A soft spotlight behind the core, and a second, wider one that breathes. */
-  .scene::before,
-  .scene::after {
+  /* A soft light behind the cards that breathes. */
+  .scene::before {
     content: "";
     position: absolute;
-    inset: 8%;
+    inset: -6% -10%;
     border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--signal) 20%, transparent), transparent);
-    pointer-events: none;
-    animation: breathe 6s ease-in-out infinite alternate;
-  }
-  .scene::after {
-    inset: -8%;
     background: radial-gradient(closest-side, var(--glow), transparent);
-    animation-duration: 9s;
+    pointer-events: none;
+    animation: breathe 7s ease-in-out infinite alternate;
   }
   @keyframes breathe {
     from {
-      opacity: 0.5;
-      transform: scale(0.92);
+      opacity: 0.55;
+      transform: scale(0.94);
     }
     to {
       opacity: 1;
-      transform: scale(1.06);
-    }
-  }
-  /* Specks of light drifting up through the scene. */
-  .specks span {
-    position: absolute;
-    left: var(--x);
-    bottom: -2%;
-    width: var(--s);
-    height: var(--s);
-    border-radius: 50%;
-    background: var(--signal);
-    opacity: 0;
-    animation: speck var(--t) linear infinite;
-    animation-delay: var(--w);
-  }
-  @keyframes speck {
-    0% {
-      transform: translateY(0);
-      opacity: 0;
-    }
-    15%,
-    70% {
-      opacity: 0.7;
-    }
-    100% {
-      transform: translateY(-34em);
-      opacity: 0;
+      transform: scale(1.05);
     }
   }
   :global([data-hero-scene][data-paused] *) {
     animation-play-state: paused !important;
   }
-
-  .rings,
-  .links {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .rings circle {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .ring-a {
-    animation: spin 90s linear infinite;
-  }
-  .ring-b {
-    animation: spin 60s linear infinite reverse;
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
+  .cap {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
   }
 
-  /* Tools orbiting the system. Each stays upright while the ring turns. */
-  .orbit {
-    position: absolute;
-    inset: 0;
-    animation: spin 48s linear infinite;
-  }
-  .sat {
-    position: absolute;
-    inset-inline-start: 50%;
-    top: 50%;
-    width: 0;
-    height: 0;
-    transform: rotate(var(--a)) translateY(-10.8em);
-  }
-  .sat-body {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: grid;
-    place-items: center;
-    width: 3.4em;
-    height: 3.4em;
-    margin: -1.7em 0 0 -1.7em;
-    border-radius: 50%;
-    background-color: color-mix(in srgb, var(--surface) 70%, transparent);
-    animation: unspin 48s linear infinite;
-  }
-  @keyframes unspin {
-    from {
-      transform: rotate(calc(-1 * var(--a)));
-    }
-    to {
-      transform: rotate(calc(-1 * var(--a) - 360deg));
-    }
-  }
-
-  /* Signals: a dashed line that flows towards the core, and a bright point that rides it. */
-  .flow {
-    stroke-dasharray: 3 6;
-    opacity: 0.55;
-    animation: flow 1.1s linear infinite;
-  }
-  @keyframes flow {
-    to {
-      stroke-dashoffset: -9;
-    }
-  }
-  .sig {
-    fill: var(--signal);
-    filter: drop-shadow(0 0 4px var(--signal));
-  }
-
-  .core {
-    transform: translateZ(1.2em);
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 6.4em;
-    height: 6.4em;
-    margin: -3.2em 0 0 -3.2em;
-  }
-  .core-body {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background-color: color-mix(in srgb, var(--surface) 80%, transparent);
-  }
-  .core-dot {
-    width: 1.9em;
-    height: 1.9em;
-    border-radius: 50%;
-    background: var(--signal);
-    box-shadow: 0 0 2.4em 0.3em color-mix(in srgb, var(--signal) 55%, transparent);
-    animation: beat 2.4s ease-in-out infinite;
-  }
-  @keyframes beat {
-    50% {
-      transform: scale(1.18);
-    }
-  }
-  .ping {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 1.5px solid var(--signal);
-    opacity: 0;
-    animation: ping 3.6s ease-out infinite;
-  }
-  .ping.late {
-    animation-delay: 1.8s;
-  }
-  @keyframes ping {
-    0% {
-      transform: scale(1);
-      opacity: 0.6;
-    }
-    100% {
-      transform: scale(2.6);
-      opacity: 0;
-    }
-  }
-
-  /* The three modules */
-  .mod {
-    transform: translateZ(2.2em);
+  .card {
     position: absolute;
     border-radius: 1.2em;
-    background-color: color-mix(in srgb, var(--surface) 62%, transparent);
+    padding: 1.1em;
+    background-color: color-mix(in srgb, var(--surface) 72%, transparent);
     backdrop-filter: blur(0.5em);
-    padding: 1em;
+  }
+  .board {
+    inset-inline-start: 0;
+    top: 4.4em;
+    width: 26.5em;
+    transform: translateZ(1em);
+  }
+  .tasks {
+    inset-inline-end: 0;
+    top: 20.6em;
+    width: 26.5em;
+    transform: translateZ(2em);
   }
   .float {
     animation: float var(--d) ease-in-out infinite alternate;
   }
   @keyframes float {
     from {
-      transform: translateY(-0.25em);
+      transform: translateY(-0.2em);
     }
     to {
-      transform: translateY(0.35em);
+      transform: translateY(0.3em);
     }
-  }
-  .portal {
-    left: 0;
-    top: 0;
-    width: 11.4em;
-  }
-  .dash {
-    right: 0;
-    top: 2.2em;
-    width: 11.4em;
-  }
-  .site {
-    left: 9.3em;
-    top: 21em;
-    width: 11.4em;
   }
   .head {
     display: flex;
     align-items: center;
-    gap: 0.5em;
-    margin-bottom: 0.8em;
+    gap: 0.6em;
+    margin-bottom: 0.9em;
   }
-  .skl {
-    display: block;
-    height: 0.55em;
-    border-radius: 999px;
-    background: var(--line-strong);
+  .title {
+    font-weight: 700;
+    font-size: 1em;
   }
-  .av {
-    width: 1.5em;
-    height: 1.5em;
+  .dot {
+    width: 0.7em;
+    height: 0.7em;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--live) 55%, var(--line-strong));
-    flex: none;
+    background: var(--live);
   }
-  .av.sm {
-    width: 1.2em;
-    height: 1.2em;
-    background: var(--line-strong);
+  .tag {
+    margin-inline-start: auto;
+    padding: 0.1em 0.7em;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--live);
+    background: color-mix(in srgb, var(--live) 14%, transparent);
   }
 
-  /* Portal: the highlight walks down the rows */
-  .row {
+  /* Counters: the number counts up from zero each loop. */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6em;
+  }
+  .stat {
+    display: grid;
+    gap: 0.25em;
+    padding: 0.7em 0.8em;
+    border-radius: 0.8em;
+    background: color-mix(in srgb, var(--line) 45%, transparent);
+  }
+  .lbl {
     display: flex;
     align-items: center;
-    gap: 0.55em;
-    padding: 0.4em 0.45em;
-    margin-inline: -0.45em;
-    border-radius: 0.6em;
-    animation: lit 3.6s ease-in-out infinite;
-    animation-delay: calc(var(--i) * 1.2s);
+    gap: 0.4em;
+    font-size: 0.8em;
+    color: var(--muted);
+    white-space: nowrap;
   }
-  .chip-s {
-    margin-inline-start: auto;
-    width: 1.7em;
-    height: 0.9em;
-    border-radius: 999px;
-    background: var(--line-strong);
-    animation: chipon 3.6s ease-in-out infinite;
-    animation-delay: calc(var(--i) * 1.2s);
+  .lbl :global(svg) {
+    flex: none;
+    color: var(--accent);
   }
-  @keyframes lit {
-    0%,
+  .num {
+    --n: var(--to);
+    counter-reset: n var(--n);
+    font-size: 1.7em;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    animation: count var(--loop) ease-out infinite;
+  }
+  .num::before {
+    content: counter(n);
+  }
+  @keyframes count {
+    0% {
+      --n: 0;
+    }
+    28%,
+    92% {
+      --n: var(--to);
+    }
     100% {
-      background: transparent;
-    }
-    8%,
-    30% {
-      background: color-mix(in srgb, var(--signal) 16%, transparent);
-    }
-    40% {
-      background: transparent;
-    }
-  }
-  @keyframes chipon {
-    0%,
-    40%,
-    100% {
-      background: var(--line-strong);
-    }
-    8%,
-    30% {
-      background: var(--live);
+      --n: 0;
     }
   }
 
-  /* Dashboard */
+  /* Chart */
   .chart {
     position: relative;
     height: 4.6em;
+    margin-top: 1.1em;
+    direction: ltr;
   }
   .bars {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: flex-end;
-    gap: 0.4em;
+    gap: 0.5em;
   }
   .bar {
     flex: 1;
-    border-radius: 0.3em;
-    background: var(--line-strong);
-    height: var(--a);
-    animation: bar var(--d) ease-in-out infinite alternate;
+    height: var(--h);
+    border-radius: 0.35em 0.35em 0.15em 0.15em;
+    background: linear-gradient(to top, color-mix(in srgb, var(--signal) 22%, transparent), color-mix(in srgb, var(--signal) 62%, transparent));
+    transform-origin: bottom;
+    animation: grow var(--loop) cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation-delay: calc(var(--i) * 0.09s);
   }
-  @keyframes bar {
-    to {
-      height: var(--b);
+  @keyframes grow {
+    0% {
+      transform: scaleY(0.06);
+    }
+    20%,
+    92% {
+      transform: none;
+    }
+    100% {
+      transform: scaleY(0.06);
     }
   }
   .spark {
     position: absolute;
-    inset: -0.2em 0 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     overflow: visible;
   }
   .spark path {
     stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: draw 4.5s ease-in-out infinite;
+    animation: draw var(--loop) ease-in-out infinite;
   }
   @keyframes draw {
-    0% {
+    0%,
+    10% {
       stroke-dashoffset: 1;
     }
-    45%,
-    80% {
+    38%,
+    92% {
       stroke-dashoffset: 0;
     }
     100% {
-      stroke-dashoffset: -1;
+      stroke-dashoffset: 1;
     }
   }
 
-  /* Website */
-  .url {
+  /* Tasks: each one fills, then ticks and shows what it gave back. */
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-top: 0.7em;
+  }
+  .t-ico {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.3em;
+    height: 2.3em;
+    border-radius: 0.7em;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--signal) 14%, transparent);
+  }
+  .t-main {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.45em;
+  }
+  .t-name {
+    font-size: 0.9em;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .prog {
     display: block;
-    width: 100%;
-    height: 0.9em;
+    height: 0.4em;
     border-radius: 999px;
     background: var(--line);
+    overflow: hidden;
   }
-  .hero-block {
-    height: 3em;
-    margin-bottom: 0.7em;
-    border-radius: 0.5em;
-    background: linear-gradient(100deg, var(--line) 30%, color-mix(in srgb, var(--live) 35%, var(--line)) 50%, var(--line) 70%) 0 0 / 250% 100%;
-    animation: shimmer 2.6s linear infinite;
-  }
-  @keyframes shimmer {
-    to {
-      background-position: -150% 0;
-    }
-  }
-  .cta {
+  .prog i {
     display: block;
-    width: 4.2em;
-    height: 1.3em;
-    margin-top: 0.7em;
-    border-radius: 0.5em;
+    height: 100%;
+    border-radius: inherit;
     background: var(--signal);
-    animation: press 3.2s ease-in-out infinite;
+    transform-origin: left;
+    animation: fill var(--loop) cubic-bezier(0.4, 0, 0.2, 1) infinite both;
+    animation-delay: calc(var(--i) * 1.3s);
   }
-  @keyframes press {
+  :global(:root:lang(ar)) .prog i {
+    transform-origin: right;
+  }
+  .t-done {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.25em 0.75em;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--live);
+    background: color-mix(in srgb, var(--live) 14%, transparent);
+    animation: done var(--loop) ease-out infinite both;
+    animation-delay: calc(var(--i) * 1.3s);
+  }
+  @keyframes fill {
     0%,
-    70%,
-    100% {
+    6% {
+      transform: scaleX(0);
+    }
+    24%,
+    92% {
       transform: none;
     }
-    80% {
-      transform: scale(0.9);
-    }
-    90% {
-      transform: scale(1.05);
+    100% {
+      transform: scaleX(0);
     }
   }
-  .site .float {
-    position: relative;
+  @keyframes done {
+    0%,
+    24% {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    30%,
+    92% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
   }
-  .bubble {
-    position: absolute;
-    inset-inline-end: -0.6em;
-    bottom: -0.5em;
+
+  /* Notifications */
+  .toast {
+    inset-inline-end: 0;
+    top: 0;
+    width: 15.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.8em 1em;
+    transform: translateZ(3.4em);
+    box-shadow: 0 1em 2.5em -1em color-mix(in srgb, var(--signal) 55%, transparent);
+    animation: toast var(--loop) cubic-bezier(0.2, 0.9, 0.3, 1) infinite both;
+    animation-delay: var(--w);
+  }
+  .n-ico {
+    flex: none;
     display: grid;
     place-items: center;
     width: 2.6em;
     height: 2.6em;
-    border-radius: 50%;
-    background: var(--live);
+    border-radius: 0.8em;
     color: var(--on-signal);
-    animation: pop 3.2s cubic-bezier(0.2, 0.9, 0.3, 1.3) infinite;
+    background: var(--signal);
   }
-  @keyframes pop {
-    0%,
-    72% {
-      transform: scale(0);
+  .n-text {
+    display: grid;
+    min-width: 0;
+  }
+  .n-title {
+    font-weight: 700;
+    font-size: 0.95em;
+  }
+  .n-sub {
+    font-size: 0.8em;
+    color: var(--muted);
+  }
+  @keyframes toast {
+    0% {
+      opacity: 0;
+      transform: translateZ(3.4em) translateX(1.5em) scale(0.95);
     }
-    82%,
-    94% {
-      transform: scale(1);
+    7%,
+    34% {
+      opacity: 1;
+      transform: translateZ(3.4em);
     }
+    42%,
     100% {
-      transform: scale(0);
+      opacity: 0;
+      transform: translateZ(3.4em) translateX(-0.8em);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sig,
-    .specks {
+    .scene *,
+    .scene::before {
+      animation: none !important;
+    }
+    .toast.second {
       display: none;
     }
     .tilt {
@@ -585,8 +496,6 @@ const specks = [
     // Pause every animation while the scene is off screen.
     new IntersectionObserver(([entry]) => {
       scene.toggleAttribute("data-paused", !entry.isIntersecting);
-      // The travelling signals are SVG animations, which CSS cannot pause.
-      scene.querySelectorAll("svg").forEach((svg) => (entry.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()));
     }).observe(scene);
 
     // Tilt the scene a little towards the pointer. Only with a real pointer and when motion is welcome.

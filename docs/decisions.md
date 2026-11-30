@@ -141,20 +141,28 @@ Choices made while building Phase 3, within D1 to D8:
 
 **Reconsider if** the site needs Persian or Urdu letters (widen the subset), or if the Arabic body text is ever set in a different face.
 
-## D14 — Palette: emerald-teal and lemon yellow
+## D14 — Palette: ink blue, one hue number
 
-**Date:** 2026-11-30. **Status:** Accepted (Abdullah chose Emerald and set one condition: nothing national or religious, and an identity independent of the projects).
+**Date:** 2026-11-30 (revised the same day). **Status:** Accepted. Replaces the first D14 (emerald-teal and lemon yellow).
 
-**Context.** Abdullah's direction is green with yellow. Four complete palettes were compared on the real page in both themes: Emerald (forest green with gold), Sea (teal-black with saffron), Nile (olive green, ivory text, gold) and Marine (navy with amber).
+**Context.** The first palette was emerald-teal with lemon yellow. Abdullah reviewed it and asked for the green and yellow to go: they felt tied to one project (the academy), and he wants an identity of his own. He likes blue.
 
-**Decision.** Emerald, adjusted for his condition. The ground is a deep emerald-teal (`#051b17` in dark), the single action color is a clean lemon yellow (`#ffd21f`), a brighter green (`#34e5b1`) is used only for "live" things (availability, a sale arriving, an order ready), and text is cool white. Light theme: a pale green-white ground, a deep green for text-sized accents because yellow is unreadable on white, and yellow stays as the fill of buttons.
+**Decision.**
+- Ground: a deep ink blue in dark, a pale blue-white in light. One action color, a bright blue (a deeper blue on light, so white text on buttons keeps its contrast). A cyan used only for things that are live right now (availability, "live" tags, results). Text is cool white or ink.
+- The whole palette is generated from two numbers in `src/styles/global.css`: `--hue` (258, blue) and `--hue-live` (205, cyan). Colors are written with `oklch()` from those numbers, so changing the site's color means changing one number. No component names a color; they use the tokens (`--signal`, `--live`, `--bg`, ...).
+- The dark and light values of each token are written once with `light-dark()`.
+- The logo mark (`Logo.astro`, `public/favicon.svg`) is the one exception to light/dark: an ink square with a bright route in both themes, tokens `--mark-bg` and `--mark-fg`.
 
-**Why.**
-- It is the clearest version of green with yellow: the green is the ground, not a faint tint.
-- Green with gold or cream reads as national or religious in the Gulf, and the academy project's own colors may look the same. A cooler green, a lemon yellow instead of gold, and cool white text keep the portfolio's identity its own.
-- Sea hid the green, Nile's ivory headline sat too close to the button color, and Marine lost the green and is the common tech combination.
-- Contrast was checked for text in both themes (AA): body text 16:1 or better in dark, muted text 7:1 or better.
+**Why.** Blue is Abdullah's own choice and has no tie to a client. A single hue number keeps the palette coherent and makes a future change (or a variant for the second audience) a one-line edit. `oklch` keeps perceived brightness even across hues, so contrast holds when the hue moves.
 
-**Mechanics.** Every color is written once as `light-dark(light, dark)` in `src/styles/global.css`, so there is no second block for the dark theme. The theme is set by `color-scheme` (system by default, `data-theme` overrides it).
+**Reconsider if** the blue reads as generic tech next to the other portfolios Abdullah is compared with; try another hue first (the contrast is designed to hold).
 
-**Reconsider if** the yellow feels too sharp against the green in real use, or the palette needs a neutral variant for the second audience (companies hiring).
+## D15 — The hero shows what a system does
+
+**Date:** 2026-11-30. **Status:** Accepted.
+
+**Context.** The first hero was a circular orbit of tool icons around a core. Abdullah did not like the circle (it resembled the academy's own site) and found it too abstract: it said nothing about what his systems are for.
+
+**Decision.** A working screen instead: a board that counts the day's work and grows a chart, a card of tasks that run by themselves with the time each one saves (the two time savings are real: 1 hour a week for the weekly report, 1 hour per video), and notifications arriving from the system. All text and numbers are in `scene` in `src/content/home/home.yaml`. The numbers are sample data and a caption under the picture says so. It stays CSS-only, with a pointer tilt, and shows a finished still frame under reduced motion.
+
+**Reconsider if** the picture crowds the headline on phones, or if real numbers become available to replace the sample ones.

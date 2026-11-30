@@ -17,7 +17,7 @@ All text is a working draft. Abdullah reviews the final wording on the built sit
 
 - **No client names.** Don't name the consulting firm, its founder, the academy or the bookshop anywhere on the site. Describe them generically. A link to a live project is fine, so a visitor can open it. This repo is public, so the names stay out of these docs too.
 - **Don't mention AI** as part of how the work is done.
-- **Education only in About.** The university, the major and the expected graduation year (2027) appear in the About section and on the CV, nowhere else. The city is not stated. (The year was added on 2026-11-30.)
+- **Education only in About.** The university, the department and the graduation year (2027, shown as "Class of 2027") appear in the About section and on the CV, nowhere else. The city is not stated. (The year was added on 2026-11-30.)
 - **No dates on experience or projects.** This is a portfolio, not a CV: durations don't help the reader. (2026-11-30)
 - **No GitHub link.** The client work is private and the public GitHub account holds only old coursework. The footer's "source code" link is gone too. The link can come back from one line in `site.yaml`. (2026-11-30)
 - **Removed from the old site:** AI voiceover, YouTube scriptwriting and the @dravexa0 channel, sports-facilities management, and the four old projects.

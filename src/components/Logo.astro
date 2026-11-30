@@ -1,0 +1,55 @@
+---
+// The mark: a Z drawn as a path with a node at each end, a signal travelling a route. It is the same drawing as
+// public/favicon.svg, colored with the site's tokens (--mark-bg, --mark-fg, --live in src/styles/global.css).
+interface Props {
+  size?: number;
+}
+const { size = 32 } = Astro.props;
+---
+
+<svg class="logo" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false">
+  <rect width="32" height="32" rx="8" class="bg"></rect>
+  <path d="M8.5 9.5h15l-15 13h15" class="route"></path>
+  <circle cx="8.5" cy="9.5" r="2.6" class="from"></circle>
+  <circle cx="23.5" cy="22.5" r="2.6" class="to"></circle>
+  <circle cx="23.5" cy="22.5" r="2.6" class="ping"></circle>
+</svg>
+
+<style>
+  .bg {
+    fill: var(--mark-bg);
+    stroke: var(--line-strong);
+    stroke-width: 1;
+  }
+  .route {
+    fill: none;
+    stroke: var(--mark-fg);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .from {
+    fill: var(--mark-fg);
+  }
+  .to,
+  .ping {
+    fill: var(--live);
+  }
+  /* The end node sends out a ring when the page opens, twice, like a signal arriving. */
+  .ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: arrive 1.6s ease-out 0.4s 2;
+  }
+  @keyframes arrive {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+</style>

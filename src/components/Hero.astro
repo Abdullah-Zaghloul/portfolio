@@ -21,7 +21,7 @@ const words = home.headline[locale].split(" ");
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pt-16 pb-24 md:pt-24 md:pb-32 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-12">
     <div>
-      <p class="avail mb-10 inline-flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-full px-5 py-3 text-base font-bold md:text-lg" style={`--tone:var(${available ? "--live" : "--signal"})`}>
+      <p class="avail mb-10 inline-flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-full px-5 py-3 text-base font-bold md:text-lg" style={`--tone:var(${available ? "--live" : "--muted"})`}>
         <span class="avail-dot" aria-hidden="true"></span>
         {t(available ? "availability.on" : "availability.off")}
         {note?.[locale] && <span class="font-normal text-muted">{note[locale]}</span>}
@@ -40,7 +40,7 @@ const words = home.headline[locale].split(" ");
     </div>
 
     <div class="lg:-me-12">
-      <HeroScene />
+      <HeroScene locale={locale} scene={home.scene} caption={t("project.mockup")} />
     </div>
   </div>
 </section>
@@ -81,7 +81,7 @@ const words = home.headline[locale].split(" ");
     }
   }
 
-  /* The availability badge: tinted with its own tone (green when available, saffron when not), with a dot that sends out rings. */
+  /* The availability badge: tinted with its own tone (the live color when available, muted when not), with a dot that sends out rings. */
   .avail {
     background: color-mix(in srgb, var(--tone) 12%, transparent);
     border: 1.5px solid color-mix(in srgb, var(--tone) 55%, transparent);
