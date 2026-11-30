@@ -94,8 +94,8 @@ const path = [
 <style>
   .principle {
     transition:
-      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-      opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform 0.35s var(--ease-out),
+      opacity 0.8s var(--ease-out);
   }
   .principle:hover {
     transform: translateY(-5px);
@@ -195,7 +195,7 @@ const path = [
   .step > * {
     transition:
       opacity 0.7s ease calc(0.3s + var(--i) * 0.35s),
-      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.35s);
+      transform 0.7s var(--ease-out) calc(0.3s + var(--i) * 0.35s);
   }
   .step::before,
   .step::after {
@@ -250,7 +250,7 @@ const path = [
   .disc :global(img) {
     transform: scale(1.14);
     transform-origin: 50% 28%;
-    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.9s var(--ease-out);
   }
   .portrait:hover .disc :global(img) {
     transform: scale(1.2);

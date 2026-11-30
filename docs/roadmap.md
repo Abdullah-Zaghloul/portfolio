@@ -2,7 +2,7 @@
 
 Work goes in this order: content first, then the technical rebuild, then identity and visual polish. Each phase ends with its exit criteria met and this file updated.
 
-**Current phase: 4 — Identity and design.** Updated 2026-11-30.
+**Current phase: Before launch** (phases 1 to 5 are done; phase 6 waits for a domain). Updated 2026-11-30.
 
 ---
 
@@ -59,9 +59,9 @@ One review session with Abdullah after the build and right before the site is sh
 
 - [x] Profile photo for About (2026-11-30, see phase 4). Its background was cut out automatically, so check the edges at the review.
 - [ ] Founder's testimonial text for project 1 (remove `placeholder: true`)
-- [ ] Portal screenshots, redrawn as a mockup with fictional data
+- [x] Portal screenshots, redrawn as a mockup with fictional data (the academy, bookshop and weekly dashboard mockups, phase 4)
 
-## Phase 4 — Identity and design
+## Phase 4 — Identity and design ✅
 
 Content revision before design (2026-11-30), from Abdullah's notes on the live site:
 - [x] Remove the GitHub link and the footer's source link; external links open in a new tab; email opens Gmail with no address shown
@@ -109,7 +109,7 @@ Design decisions (2026-11-30), first pass (the palette and the hero circle below
 - **CV:** the old PDF was deleted from `public/`. A "Download CV" button is built in Contact and About and stays hidden until `cv` in `site.yaml` has files.
 - WhatsApp number changed to +201041737390 (`src/content/settings/site.yaml`).
 - Measured on a production build: JS about 2.8 KB gzipped, Lighthouse mobile 100/100/100/100 in both languages, LCP 1.0 s (English) and 1.3 s (Arabic), CLS 0 in both.
-- Not checked on a real phone, only on a 390 px emulated one. Motion is not final: phase 5 (scroll-linked sequences, GSAP, polish) hasn't started.
+- Not checked on a real phone, only on a 390 px emulated one. Motion work for phase 5 is in the Phase 5 section below.
 
 Design:
 - [x] Agree on an identity direction: palette, type, logo mark, tone. Start from what worked in the Veracode reference and make it Abdullah's own. Replace the temporary font: show 2 or 3 Arabic and Latin pairings on the real hero (avoid the overused Cairo and Tajawal).
@@ -119,17 +119,19 @@ Design:
 - [x] Tool icons on project cards, and the interactive tools strip ([content.md](content.md#4-services-srccontentservices))
 - [x] Every list designed as points or cards, never a plain paragraph (experience, education, projects)
 - [x] Design each section with the real content
-- [ ] Review on mobile and desktop, in both languages and both themes (done on desktop and a 390 px emulated phone, in both languages and themes; a real phone and Abdullah's own review remain)
+- [x] Review on mobile and desktop, in both languages and both themes (desktop, a 390 px emulated phone, and Abdullah's own review on 2026-11-30)
 
-**Exit:** the user approves the design.
+**Exit:** met on 2026-11-30. Abdullah reviewed the design and approved it.
 
-## Phase 5 — Motion
+## Phase 5 — Motion ✅
 
-- [ ] Write the motion principles: which moments animate, timing, easing
-- [ ] Build the hero moment and the scroll-linked sequences with GSAP
-- [ ] Add reduced-motion fallbacks and test performance on a mid-range phone
+- [x] Write the motion principles: which moments animate, timing, easing ([motion.md](motion.md); Abdullah agreed the moments and CSS first on 2026-11-30)
+- [x] Projects fold on a phone: tap-to-open cards with a clear "tap" button, plus easing tokens in `global.css` (2026-11-30, CSS only, see [motion.md](motion.md))
+- [x] Section title rule drawn by the scroll, and the Contact closing moment (2026-11-30, CSS only)
+- [x] Hero to Services hand-off: a thread drawn by the scroll into the first title's dot (2026-11-30, CSS only). All four proposed moments are built and GSAP was not needed, so no new dependency
+- [x] Reduced-motion fallbacks (one still frame, nothing broken) and a performance check on Abdullah's real phone (2026-11-30: smooth)
 
-**Exit:** animations feel smooth at 60 fps on mobile and the JS budget still holds.
+**Exit:** met on 2026-11-30. Animations are smooth on a real phone, and the only JavaScript added in this phase is the small script that folds the projects on a phone.
 
 ## Phase 6 — Launch on Cloudflare
 

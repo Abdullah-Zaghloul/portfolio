@@ -46,6 +46,10 @@
   --hue: 258;
   --hue-live: 205;
 
+  /* Motion (docs/motion.md): one curve for things that arrive, one for things that travel. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-travel: cubic-bezier(0.5, 0, 0.3, 1);
+
   --bg: light-dark(oklch(0.975 0.012 var(--hue)), oklch(0.165 0.05 var(--hue)));
   --surface: light-dark(#fff, oklch(0.215 0.055 var(--hue)));
   --text: light-dark(oklch(0.2 0.05 var(--hue)), oklch(0.96 0.012 var(--hue)));
@@ -125,8 +129,8 @@
 }
 [data-reveal] {
   transition:
-    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
   transition-delay: calc(var(--d, 0) * 90ms);
 }
 /* Outline icons draw themselves once, right after their card appears. */

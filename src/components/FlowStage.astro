@@ -84,7 +84,7 @@ const { kind, count, current, cols } = Astro.props;
     scale: 0.45;
   }
   :global([data-live-mock][data-flow]) .link-dot {
-    animation: travel-y 0.8s cubic-bezier(0.5, 0, 0.3, 1) var(--lag, 0s) both;
+    animation: travel-y 0.8s var(--ease-travel) var(--lag, 0s) both;
   }
   @keyframes travel-y {
     0% {

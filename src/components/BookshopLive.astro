@@ -296,7 +296,7 @@ const fmt = (v: number) => v.toLocaleString("en");
 
   /* The new order arrives with a quick pop and a ring: the moment the screen alerts the warehouse. */
   .order[data-fresh] {
-    animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: arrive 0.8s var(--ease-out);
   }
   @keyframes arrive {
     0% {

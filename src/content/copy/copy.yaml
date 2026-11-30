@@ -37,6 +37,8 @@ project.stack: { ar: التقنيات, en: Stack }
 project.link: { ar: زيارة الموقع المباشر, en: Visit the live site }
 project.related: { ar: مشروع مرتبط, en: Related project }
 project.visual: { ar: صورة المشروع قريبًا, en: Project visual coming soon }
+project.open: { ar: اضغط لاستعراض المشروع, en: Tap to explore the project }
+project.close: { ar: إخفاء المشروع, en: Hide the project }
 
 # Tools strip above the projects: picking a tool lights up the projects built with it.
 # {n} is replaced with the number of projects.

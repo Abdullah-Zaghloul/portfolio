@@ -235,7 +235,7 @@ const sheetRows = [rest - 4, rest - 3, rest - 2, rest - 1, rest];
 
   /* A new row lands at the bottom of the sheet and settles. */
   .row[data-fresh] {
-    animation: row-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: row-in 0.9s var(--ease-out);
   }
   @keyframes row-in {
     0% {
@@ -341,7 +341,7 @@ const sheetRows = [rest - 4, rest - 3, rest - 2, rest - 1, rest];
     overflow: hidden;
     border-radius: 4px 4px 0 0;
     transform-origin: bottom;
-    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.8s var(--ease-out);
   }
   .stack i {
     flex: var(--v) 1 0;
@@ -388,7 +388,7 @@ const sheetRows = [rest - 4, rest - 3, rest - 2, rest - 1, rest];
     top: calc(var(--plot) * (1 - var(--avg)));
     border-top: 2px dashed var(--accent);
     opacity: 0.85;
-    transition: top 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: top 0.8s var(--ease-out);
     pointer-events: none;
   }
   .dot {

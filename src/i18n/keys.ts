@@ -25,6 +25,8 @@ export const copyKeys = [
   "project.link",
   "project.related",
   "project.visual",
+  "project.open",
+  "project.close",
   "tools.title",
   "tools.hint",
   "tools.status",

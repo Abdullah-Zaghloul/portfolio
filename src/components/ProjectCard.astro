@@ -31,6 +31,18 @@ const wide = data.featured;
   data-tools={toolIds}
   class:list={["glass bg-surface/50 p-6 md:p-8", wide && "md:col-span-2"]}
 >
+  <h3 class="fold-head font-bold text-balance">
+    <button type="button" aria-expanded="false" aria-controls={`body-${project.id}`} data-fold-toggle data-open-label={t("project.open")} data-close-label={t("project.close")}>
+      <span class="text-xl">{data.title[locale]}</span>
+      <span class="mt-2 block text-base font-normal text-muted">{data.summary[locale]}</span>
+      <span class="fold-cta mt-4" aria-hidden="true">
+        <span data-fold-label>{t("project.open")}</span>
+        <Icon name="lucide:chevron-down" size={20} class="fold-chevron" />
+      </span>
+    </button>
+  </h3>
+
+  <div id={`body-${project.id}`} class="fold-body">
   {
     wide && (
       <div class="mb-8">
@@ -51,8 +63,10 @@ const wide = data.featured;
 
   <div class:list={[wide && "grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12"]}>
     <div>
-      <h3 class:list={["font-bold text-balance", wide ? "text-2xl md:text-3xl" : "text-xl"]}>{data.title[locale]}</h3>
-      <p class="mt-3 text-lg text-muted">{data.summary[locale]}</p>
+      <div class="orig-head">
+        <h3 class:list={["font-bold text-balance", wide ? "text-2xl md:text-3xl" : "text-xl"]}>{data.title[locale]}</h3>
+        <p class="mt-3 text-lg text-muted">{data.summary[locale]}</p>
+      </div>
 
       {
         data.problem && (
@@ -137,11 +151,13 @@ const wide = data.featured;
       }
     </div>
   </div>
+  </div>
 </article>
 
 <style is:global>
   /* The tools strip lights up the projects built with the picked tool and dims the rest. */
   [data-project] {
+    scroll-margin-top: 5rem;
     transition:
       opacity 0.35s,
       box-shadow 0.35s;
@@ -155,3 +171,129 @@ const wide = data.featured;
       0 0 48px -12px var(--signal);
   }
 </style>
+
+<style is:global>
+  /* On a phone the projects fold: a head with the title, the summary and a clear "tap" button, and the rest opens on tap.
+     Only a script turns this on (html.js-fold), so without JavaScript, and from the tablet size up, everything is shown. */
+  .fold-head {
+    display: none;
+  }
+  @media (max-width: 767.98px) {
+    :root.js-fold .fold-head {
+      display: block;
+    }
+    :root.js-fold .orig-head {
+      display: none;
+    }
+    :root.js-fold [data-project]:not([data-open]) .fold-body {
+      display: none;
+    }
+    :root.js-fold [data-project][data-open] .fold-body {
+      margin-top: 1.5rem;
+      animation: unfold 0.7s var(--ease-out) both;
+    }
+    .fold-head button {
+      display: block;
+      width: 100%;
+      text-align: start;
+      cursor: pointer;
+    }
+    /* The tap button: filled with the signal color, with a ring that breathes and an arrow that nudges downwards. */
+    .fold-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1.1rem;
+      border-radius: 0.9rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-signal);
+      background: var(--signal);
+      animation: tap-ring 2.4s ease-out infinite;
+    }
+    .fold-chevron {
+      flex-shrink: 0;
+      animation: nudge 1.6s ease-in-out infinite;
+    }
+    [data-project][data-open] .fold-cta {
+      color: var(--text);
+      background: transparent;
+      border: 1.5px solid var(--line-strong);
+      animation: none;
+    }
+    [data-project][data-open] .fold-chevron {
+      animation: none;
+      transform: rotate(180deg);
+    }
+    .fold-head button:active .fold-cta {
+      filter: brightness(1.1);
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+  @keyframes tap-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 55%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+  }
+  @keyframes nudge {
+    50% {
+      transform: translateY(4px);
+    }
+  }
+</style>
+
+<script>
+  // Folding of the projects on a phone (the styles above only apply below 768 px).
+  // The first project starts open, and opening one closes the others, so the page stays short.
+  const root = document.documentElement;
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
+  if (cards.length) {
+    root.classList.add("js-fold");
+
+    const set = (card: HTMLElement, open: boolean) => {
+      const button = card.querySelector<HTMLButtonElement>("[data-fold-toggle]")!;
+      card.toggleAttribute("data-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.querySelector("[data-fold-label]")!.textContent = (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "";
+    };
+
+    // Opening a project brings it to the top of the screen, so its picture is in full view and starts moving.
+    // Closing one keeps the part of the page the visitor is looking at where it was.
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const show = (card: HTMLElement, open: boolean) => {
+      const head = card.querySelector<HTMLElement>(".fold-head")!;
+      const before = head.getBoundingClientRect().top;
+      if (open) cards.forEach((c) => c !== card && set(c, false));
+      set(card, open);
+      if (open) card.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+      else scrollBy(0, head.getBoundingClientRect().top - before);
+    };
+
+    cards.forEach((card, i) => {
+      set(card, i === 0);
+      card.querySelector("[data-fold-toggle]")!.addEventListener("click", () => show(card, !card.hasAttribute("data-open")));
+    });
+
+    // A link to a project (the "related project" link, or a shared URL) opens it first.
+    const openFromHash = () => {
+      const card = cards.find((c) => c.id === location.hash.slice(1));
+      if (card && !card.hasAttribute("data-open")) {
+        cards.forEach((c) => c !== card && set(c, false));
+        set(card, true);
+        card.scrollIntoView();
+      }
+    };
+    addEventListener("hashchange", openFromHash);
+    openFromHash();
+  }
+</script>

@@ -201,7 +201,7 @@ const burst = [0, 60, 120, 180, 240, 300];
     opacity: 0.55;
   }
   .event[data-fresh] {
-    animation: arrive 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: arrive 0.8s var(--ease-out);
   }
   @keyframes arrive {
     0% {
@@ -292,7 +292,7 @@ const burst = [0, 60, 120, 180, 240, 300];
     transform-origin: bottom;
   }
   .event[data-fresh] .mini i {
-    animation: grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: grow 0.6s var(--ease-out) both;
     animation-delay: calc(0.5s + var(--k) * 0.08s);
   }
   @keyframes grow {

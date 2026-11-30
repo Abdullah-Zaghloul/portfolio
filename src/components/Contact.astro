@@ -37,7 +37,7 @@ const links = [
         <p class="mx-auto mt-6 max-w-xl text-lg text-muted md:text-xl">{t("contact.text")}</p>
 
         <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" class="btn btn-primary shine px-8 py-4 text-lg">
+          <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" class="cta btn btn-primary shine px-8 py-4 text-lg">
             <Icon name="brand:whatsapp" size={22} />
             {t("hero.cta")}
           </a>
@@ -121,4 +121,20 @@ const links = [
     }
   }
 
+  /* Reaching the end: the lights and the cursor only run once the banner has come into view,
+     and the button sends out the signal ring twice, the same one the page used to say "something is live". */
+  :global(:root.js-reveal) .banner:not([data-in]) :is(.orb, .cursor) {
+    animation-play-state: paused;
+  }
+  :global(:root.js-reveal) [data-in] .cta {
+    animation: cta-ring 1.6s ease-out 0.9s 2;
+  }
+  @keyframes cta-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 65%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 18px transparent;
+    }
+  }
 </style>

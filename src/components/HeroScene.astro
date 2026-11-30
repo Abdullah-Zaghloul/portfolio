@@ -355,7 +355,7 @@ const wires = [
   .rows .new {
     background: var(--signal);
     transform-origin: left;
-    animation: hs-entry var(--loop) cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation: hs-entry var(--loop) var(--ease-out) infinite both;
   }
   :global(:root:lang(ar)) .rows .new,
   :global(:root:lang(ar)) .track i {
@@ -470,7 +470,7 @@ const wires = [
     border-radius: 0.3em 0.3em 0.12em 0.12em;
     background: linear-gradient(to top, color-mix(in srgb, var(--signal) 20%, transparent), color-mix(in srgb, var(--signal) 62%, transparent));
     transform-origin: bottom;
-    animation: hs-grow var(--loop) cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+    animation: hs-grow var(--loop) var(--ease-out) infinite both;
     animation-delay: calc(var(--i) * 0.08s);
   }
   @keyframes hs-grow {
