@@ -21,7 +21,6 @@ Status: planning. The identity and visual design below are still open. See [road
 
 - **Clients first:** business owners and organizations that need a system for their work, such as an academy or a clinic. Mostly in the Gulf, often on mobile and often in Arabic.
 - **Companies hiring second:** they may offer a remote role, and they're more often on desktop and in English.
-- Fellow developers who open the source on GitHub.
 
 ## Requirements
 
@@ -30,7 +29,7 @@ Status: planning. The identity and visual design below are still open. See [road
 - **Site settings in one file.** Availability (on or off, with an optional note per language), contact links, the CV and the main call to action change there without touching code.
 - **Light and dark themes.** It follows the system setting and remembers a manual choice.
 - **Downloadable CV** in both languages if available.
-- **Easy contact.** WhatsApp is the main call to action. Email, LinkedIn and GitHub are one tap away.
+- **Easy contact.** WhatsApp is the main call to action. Email (opens a Gmail message, the address isn't shown) and LinkedIn are one tap away and open in a new tab. No GitHub link: the client work is private and the public GitHub has nothing to show (decided 2026-11-30).
 - **SEO and sharing.** Real HTML at load, page titles and descriptions per language, Open Graph image, sitemap.
 
 ## Quality bar

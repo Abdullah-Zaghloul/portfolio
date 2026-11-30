@@ -112,3 +112,15 @@ Choices made while building Phase 3, within D1 to D8:
 - **One 404 page in both languages**, because GitHub Pages serves a single `404.html`.
 
 **Measured** (Lighthouse mobile, 2026-10-28): Arabic page 99–100 Performance, 100 in the other three, LCP 1.7 s, CLS 0.001. Home page JavaScript is under 1 KB.
+
+## D12 — All site copy in YAML
+
+**Date:** 2026-11-30. **Status:** Accepted. Replaces the "Site copy in `src/i18n/ui.ts`" point of D11.
+
+**Context.** Abdullah wants every piece of text on the site to be easy to change. Editorial content was already in YAML, but navigation, buttons, labels and the tab title were in a TypeScript dictionary.
+
+**Decision.** Site copy lives in `src/content/copy/copy.yaml`, in the same `ar`/`en` format as the rest of `src/content/`. A strict schema built from the key list in `src/i18n/keys.ts` fails the build on a missing, misspelled or extra key, so the old dictionary's type safety is kept. Components read it with `await getTranslations(locale)`.
+
+**Why.** One place and one format for all the text, editable without reading code.
+
+**Reconsider if** a visual editor is added later (for example a Git-based CMS). It would read the same YAML files.

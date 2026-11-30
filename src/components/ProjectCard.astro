@@ -1,6 +1,6 @@
 ---
 import { getEntry, type CollectionEntry } from "astro:content";
-import { useTranslations, type Locale } from "../i18n/ui";
+import { getTranslations, type Locale } from "../i18n/ui";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -10,16 +10,10 @@ interface Props {
 
 const { locale, project } = Astro.props;
 const { data } = project;
-const t = useTranslations(locale);
+const t = await getTranslations(locale);
 const related = data.related ? await getEntry(data.related) : undefined;
 // Placeholder quotes help with layout in development and never ship (docs/content.md, section 6).
 const testimonial = data.testimonial && !(data.testimonial.placeholder && import.meta.env.PROD) ? data.testimonial : undefined;
-
-const details = [
-  { label: t("project.problem"), text: data.problem?.[locale] },
-  { label: t("project.built"), text: data.built[locale] },
-  { label: t("project.result"), text: data.result?.[locale] },
-].filter((d) => d.text);
 ---
 
 <article
@@ -36,14 +30,37 @@ const details = [
   <h3 class="text-xl font-bold">{data.title[locale]}</h3>
   <p class="mt-2 text-muted">{data.summary[locale]}</p>
 
-  <dl class="mt-6 space-y-4">
+  <dl class="mt-6 space-y-6">
     {
-      details.map((d) => (
+      data.problem && (
         <div>
-          <dt class="text-sm font-semibold">{d.label}</dt>
-          <dd class="mt-1 text-muted">{d.text}</dd>
+          <dt class="text-sm font-semibold">{t("project.problem")}</dt>
+          <dd class="mt-1 text-muted">{data.problem[locale]}</dd>
         </div>
-      ))
+      )
+    }
+    <div>
+      <dt class="text-sm font-semibold">{t("project.built")}</dt>
+      <dd class="mt-2">
+        <ul class="grid gap-2">
+          {
+            data.built.map((b) => (
+              <li class="flex gap-3">
+                <Icon name="lucide:check" size={20} class="mt-0.5 shrink-0 text-accent" />
+                <span>{b[locale]}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </dd>
+    </div>
+    {
+      data.result && (
+        <div>
+          <dt class="text-sm font-semibold">{t("project.result")}</dt>
+          <dd class="mt-1 text-muted">{data.result[locale]}</dd>
+        </div>
+      )
     }
     <div>
       <dt class="text-sm font-semibold">{t("project.stack")}</dt>

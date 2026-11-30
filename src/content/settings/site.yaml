@@ -5,7 +5,7 @@ name:
   en: Abdullah Zaghloul
 
 availability:
-  available: false
+  available: true
   # Optional line shown next to the status, per language.
   # note:
   #   ar: ""
@@ -15,7 +15,7 @@ contact:
   whatsapp: "201069888185"
   email: abdullah.m.z2005@gmail.com
   linkedin: https://www.linkedin.com/in/abdullah-zaghloul
-  github: https://github.com/Abdullah-Zaghloul
+  # github: https://github.com/Abdullah-Zaghloul
 
 # The CV buttons stay hidden until the new CVs are written (see docs/roadmap.md).
 cv: {}

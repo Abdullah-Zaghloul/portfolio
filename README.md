@@ -17,14 +17,16 @@ Content is separate from layout, so changing text never means touching a compone
 
 | What | Where |
 |------|-------|
-| Availability, contact links, CV files | `src/content/settings/site.yaml` |
-| Headline, About, "How I work", education | `src/content/home/home.yaml` |
+| Availability (`available: true` or `false`), contact links, CV files | `src/content/settings/site.yaml` |
+| Headline, About, "How I work", education and graduation year | `src/content/home/home.yaml` |
 | Services | `src/content/services/*.yaml` |
 | Projects | `src/content/projects/*.yaml` |
 | Experience | `src/content/experience/*.yaml` |
-| Navigation, buttons, section titles, footer | `src/i18n/ui.ts` |
+| Browser tab title, navigation, buttons, section titles, footer | `src/content/copy/copy.yaml` |
 
-Every text field has an `ar` and an `en` value. The schemas in `src/content.config.ts` check each file at build time, so a missing translation or a typo in a field name fails the build instead of shipping.
+All the text on the site is in `src/content/`, one YAML file per item. Every text field has an `ar` and an `en` value. The schemas in `src/content.config.ts` check each file at build time, so a missing translation or a typo in a field name fails the build instead of shipping.
+
+To add a new line of site copy, add its key to `src/i18n/keys.ts` and its text to `copy.yaml`.
 
 A project testimonial marked `placeholder: true` shows in development only and never in a production build.
 

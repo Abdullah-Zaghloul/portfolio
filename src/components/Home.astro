@@ -1,7 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { useTranslations, type Locale } from "../i18n/ui";
+import { getTranslations, type Locale } from "../i18n/ui";
 import About from "./About.astro";
 import Contact from "./Contact.astro";
 import Experience from "./Experience.astro";
@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const t = useTranslations(locale);
+const t = await getTranslations(locale);
 const settings = (await getEntry("settings", "site"))!.data;
 const home = (await getEntry("home", "home"))!.data;
 const name = settings.name[locale];
@@ -32,5 +32,5 @@ const name = settings.name[locale];
     <About locale={locale} home={home} name={name} />
     <Contact locale={locale} settings={settings} />
   </main>
-  <Footer locale={locale} name={name} github={settings.contact.github} />
+  <Footer locale={locale} name={name} />
 </Base>

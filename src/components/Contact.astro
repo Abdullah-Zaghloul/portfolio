@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { useTranslations, type Locale } from "../i18n/ui";
+import { getTranslations, type Locale } from "../i18n/ui";
 import { asset } from "../lib/url";
 import Icon from "./Icon.astro";
 import Section from "./Section.astro";
@@ -11,15 +11,17 @@ interface Props {
 }
 
 const { locale, settings } = Astro.props;
-const t = useTranslations(locale);
+const t = await getTranslations(locale);
 const { contact } = settings;
 const cv = settings.cv[locale];
 
+// Gmail compose in a new tab, so the address never shows as text and no desktop mail app opens.
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}`;
 const links = [
-  { href: `mailto:${contact.email}`, label: contact.email, icon: "lucide:mail" },
-  { href: contact.linkedin, label: "LinkedIn", icon: "brand:linkedin" },
-  { href: contact.github, label: "GitHub", icon: "brand:github" },
-] as const;
+  { href: gmail, label: t("contact.email"), icon: "lucide:mail" as const },
+  { href: contact.linkedin, label: "LinkedIn", icon: "brand:linkedin" as const },
+  ...(contact.github ? [{ href: contact.github, label: "GitHub", icon: "brand:github" as const }] : []),
+];
 ---
 
 <Section id="contact" title={t("contact.title")}>
@@ -27,6 +29,8 @@ const links = [
   <div class="mt-8 flex flex-wrap gap-3">
     <a
       href={`https://wa.me/${contact.whatsapp}`}
+      target="_blank"
+      rel="noopener"
       class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-accent-text"
     >
       <Icon name="brand:whatsapp" />
@@ -45,7 +49,7 @@ const links = [
     {
       links.map((l) => (
         <li>
-          <a href={l.href} class="inline-flex items-center gap-2 text-muted hover:text-text" dir="ltr">
+          <a href={l.href} target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-muted hover:text-text">
             <Icon name={l.icon} />
             {l.label}
           </a>

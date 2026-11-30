@@ -3,11 +3,19 @@ role:
   ar: مطوّر أنظمة
   en: Systems Developer
 org:
-  ar: أكاديمية لتحفيظ القرآن الكريم عبر الإنترنت
-  en: An online Quran academy
+  ar: أكاديمية دولية لتحفيظ القرآن الكريم عبر الإنترنت
+  en: An international online Quran academy
 type: project
-start: "2026-09"
-end: "2026-10"
+summary:
+  ar: أبني وأطوّر المنصة التي تدير عليها الأكاديمية عملها، وموقعها العام.
+  en: I build and develop the platform the academy runs on, and its public website.
 points:
-  - ar: بنيت بوابة الإدارة التي تعمل عليها الأكاديمية، وموقعها العام.
-    en: Built the management portal the academy runs on, and its public website.
+  - text:
+      ar: بنيت منصة تشغيل يعمل عليها فريق الأكاديمية ومعلموها وأولياء الأمور.
+      en: Built an operations platform used by the academy's staff, its teachers and the parents.
+  - text:
+      ar: ربطت المنصة بـ Google Meet وCalendar والإيميل، فتُجهَّز الحلقات وتُرسَل الدعوات والتقارير تلقائيًا.
+      en: Connected it to Google Meet, Calendar and email, so sessions are scheduled and invitations and reports go out automatically.
+  - text:
+      ar: بنيت موقع الأكاديمية بلغتين، وهو صفحة الهبوط لإعلاناتها.
+      en: Built the academy's bilingual website, which is also the landing page for its ads.

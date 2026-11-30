@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { useTranslations, type Locale } from "../i18n/ui";
+import { getTranslations, type Locale } from "../i18n/ui";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { locale, home, settings } = Astro.props;
-const t = useTranslations(locale);
+const t = await getTranslations(locale);
 const { available, note } = settings.availability;
 ---
 
@@ -25,6 +25,8 @@ const { available, note } = settings.availability;
   <div class="mt-10 flex flex-wrap gap-3">
     <a
       href={`https://wa.me/${settings.contact.whatsapp}`}
+      target="_blank"
+      rel="noopener"
       class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 font-semibold text-accent-text"
     >
       <Icon name="brand:whatsapp" />

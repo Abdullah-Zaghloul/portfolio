@@ -7,35 +7,39 @@ subline:
   en: Management portals, dashboards that update themselves, and automation, designed around how your team actually works.
 
 about:
-  ar: "أبني الأنظمة من داخل العمل نفسه. أدير عمليات المحتوى في عملي اليومي، فأنسّق بين المونتاج والتصميم والنشر على أكثر من منصة، وأرى أين يذهب وقت الفريق. وحين تتكرر مهمة، أحوّلها إلى نظام: لوحة متابعة تجهّز نفسها، أو رفع يتم وحده، أو بوابة كاملة تعمل عليها مؤسسة بأكملها."
-  en: "I build systems from inside the work. My day job is running content operations, coordinating editors, designers and publishing across several platforms, so I see where a team's hours go. When a task keeps repeating, I turn it into a system: a dashboard that prepares itself, an upload that runs on its own, or a full portal that a whole organization works in."
+  ar: "أبني الأنظمة التي تعمل عليها الأعمال كل يوم، من أول جلسة لفهم طريقة العمل حتى النظام الذي يفتحه الفريق كل صباح. تدير اليوم أكاديمية دولية لتحفيظ القرآن عملها كله على منصة بنيتها، من تسجيل الطلاب حتى تقارير أولياء الأمور، وبنيت لمكتبة كتب نظامًا يربط البيع فيها بمخزنها لحظة بلحظة."
+  en: "I build the systems businesses run on every day, from the first session about how the work is done to the system the team opens each morning. An international Quran academy runs its whole operation on a platform I built, from enrolling students to reports for parents, and I built a bookshop a system that links every sale to its warehouse as it happens."
 
 education:
   ar: صناعة البرمجيات والوسائط المتعددة، كلية العلوم، جامعة الإسكندرية
   en: Software Industry & Multimedia, Faculty of Science, Alexandria University
 
+# Expected graduation year.
+graduation: 2027
+
+# "How I work": each point is a fact from a real project, not a general promise.
 principles:
   - title:
-      ar: أفهم العمل قبل أن أبني.
-      en: Understand the work before building.
+      ar: نظام يعمل خلال أسابيع.
+      en: A working system in weeks.
     text:
-      ar: أبدأ بفهم طريقة عمل فريقك اليوم، وأين يذهب وقته.
-      en: I start by learning how your team works today and where its time goes.
+      ar: بدأ فريق الأكاديمية العمل على منصته بعد نحو أربعة أسابيع من أول اجتماع للمتطلبات.
+      en: The academy's team started working in its platform about four weeks after the first requirements meeting.
   - title:
-      ar: متطلبات مكتوبة ومتفق عليها.
-      en: Requirements agreed in writing.
+      ar: لا يتوقف عند التسليم.
+      en: It doesn't stop at delivery.
     text:
-      ar: نتفق على المطلوب كتابةً قبل أن يبدأ البناء.
-      en: We agree on what's needed, in writing, before building starts.
+      ar: تصل منصة الأكاديمية تحديثات منتظمة منذ إطلاقها، مبنية على ملاحظات من يستخدمها.
+      en: The academy's platform has had regular updates since launch, based on feedback from the people who use it.
   - title:
-      ar: نسخة تعمل أولًا، ثم نحسّنها.
-      en: A working version first, then improvements.
+      ar: يتصل بأدواتك.
+      en: It works with your tools.
     text:
-      ar: تستلم نسخة أولى تعمل في وقت قصير، ثم نطوّرها على الاستخدام الفعلي.
-      en: You get a first version that works in a short time, and we improve it based on real use.
+      ar: تُجهَّز الحلقات في Google Meet وCalendar وتُرسَل الإيميلات من المنصة وحدها، دون نسخ أو لصق.
+      en: Sessions are set up in Google Meet and Calendar, and emails go out from the platform on their own, with no copying and pasting.
   - title:
-      ar: بياناتك محمية.
-      en: Your data is protected.
+      ar: يبقى يعمل من بعدي.
+      en: It keeps running after I leave.
     text:
-      ar: صلاحيات لكل دور، ونسخ احتياطي يومي، واختبارات تلقائية.
-      en: Permissions for each role, daily backups and automated tests.
+      ar: لوحة الأداء التي بنيتها في شركة الاستشارات ما زالت تجهّز أرقامها كل أسبوع بعد انتهاء عملي معهم.
+      en: The performance dashboard I built at the consulting firm still prepares its numbers every week after my time there ended.

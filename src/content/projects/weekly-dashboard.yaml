@@ -1,4 +1,4 @@
-order: 3
+order: 4
 title:
   ar: لوحة أداء أسبوعية تحدّث نفسها
   en: Self-updating weekly performance dashboard
@@ -9,9 +9,11 @@ problem:
   ar: كان الاجتماع الأسبوعي يحتاج أرقام المنصات، وتجهيزها يدويًا يستغرق نحو ساعة.
   en: The weekly meeting needed platform numbers that took about an hour to prepare by hand.
 built:
-  ar: "سكربت ينقل بيانات التحليلات المصدَّرة من Metricool إلى Google Sheet، ولوحة من صفحة واحدة تقرأ منها: الأرقام المطلوبة، ورسوم بيانية لاتجاه النمو وحالته."
-  en: "A script moves the analytics exports from Metricool into a Google Sheet, and a one-page dashboard reads from it: the required figures, plus charts of the growth trend and its status."
+  - ar: سكربت ينقل بيانات التحليلات من Metricool إلى Google Sheet.
+    en: A script moves the analytics exports from Metricool into a Google Sheet.
+  - ar: لوحة من صفحة واحدة تعرض الأرقام المطلوبة، ورسومًا لاتجاه النمو وحالته.
+    en: A one-page dashboard shows the required figures, with charts of the growth trend and its status.
 result:
-  ar: أرقام الأسبوع جاهزة دون أي عمل يدوي.
-  en: The weekly numbers are ready with no manual work.
+  ar: أرقام الأسبوع جاهزة دون أي عمل يدوي، وما زالت تعمل حتى اليوم.
+  en: The weekly numbers are ready with no manual work, and it still runs today.
 stack: [Metricool, Google Sheets]

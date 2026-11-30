@@ -2,7 +2,7 @@
 
 Work goes in this order: content first, then the technical rebuild, then identity and visual polish. Each phase ends with its exit criteria met and this file updated.
 
-**Current phase: 4 — Identity and design.** Updated 2026-10-28.
+**Current phase: 4 — Identity and design.** Updated 2026-11-30.
 
 ---
 
@@ -22,7 +22,7 @@ Progress (2026-10-28):
 - [x] Old content reviewed and cut; new experience and projects drafted in both languages
 - [x] URL layout decided (D10: Arabic at `/`, English at `/en/`)
 - [x] Drafts in sections 1 to 5 accepted as the working copy for the build. The wording review moves to [Before launch](#before-launch-real-assets).
-- [x] About: "How I work" approved, no "Now" line, no graduation year
+- [x] About: "How I work" approved, no "Now" line, no graduation year (all revised on 2026-11-30, see phase 4)
 - [x] Site copy drafted (navigation, buttons, section titles, footer)
 
 Moved to [Before launch](#before-launch-real-assets): the wording review and the CV.
@@ -54,7 +54,8 @@ Temporary in this phase: the font, the colors, the OG image (`public/og.png`, En
 One review session with Abdullah after the build and right before the site is shared publicly: final wording, then the real assets in place of the placeholders.
 
 - [ ] Review the wording of every section and the site copy, in both languages, on the built site
-- [ ] Rewrite the CV in English and Arabic from the final wording (no graduation year)
+- [ ] Rewrite the CV in English and Arabic from the final wording (with the expected graduation year, 2027)
+- [ ] Bookshop system: confirm it has been delivered, and whether a result line can say it's in use
 
 - [ ] Profile photo for About
 - [ ] Founder's testimonial text for project 1 (remove `placeholder: true`)
@@ -62,8 +63,21 @@ One review session with Abdullah after the build and right before the site is sh
 
 ## Phase 4 — Identity and design
 
-- [ ] Agree on an identity direction: palette, type, logo mark, tone. Start from what worked in the Veracode reference and make it Abdullah's own.
+Content revision before design (2026-11-30), from Abdullah's notes on the live site:
+- [x] Remove the GitHub link and the footer's source link; external links open in a new tab; email opens Gmail with no address shown
+- [x] Availability on; expected graduation year (2027) in About
+- [x] Rewrite About and "How I work" around Abdullah and real project facts; drop internal details from every project
+- [x] Experience without dates, as achievements with metric badges; the consulting role ended on 2026-11-30
+- [x] Academy project rewritten as the full operations platform; bookshop order system added as a featured project
+- [x] All site copy moved into YAML (`src/content/copy/copy.yaml`, D12); the tab title is the name and the role
+
+Design:
+- [ ] Agree on an identity direction: palette, type, logo mark, tone. Start from what worked in the Veracode reference and make it Abdullah's own. Replace the temporary font: show 2 or 3 Arabic and Latin pairings on the real hero (avoid the overused Cairo and Tajawal).
 - [ ] Define design tokens and component styles
+- [ ] Prototype the hero and one featured project, with its illustrated mockup, for approval before the rest. The aim: calm and clear overall, with a few striking moments.
+- [ ] Illustrated mockups drawn in code with fictional data: academy platform, warehouse screen receiving orders, weekly dashboard
+- [ ] Tool icons on project cards, and the interactive tools strip ([content.md](content.md#4-services-srccontentservices))
+- [ ] Every list designed as points or cards, never a plain paragraph (experience, education, projects)
 - [ ] Design each section with the real content
 - [ ] Review on mobile and desktop, in both languages and both themes
 
@@ -79,7 +93,7 @@ One review session with Abdullah after the build and right before the site is sh
 
 ## Phase 6 — Launch on Cloudflare
 
-Do this when job hunting starts.
+Do this when Abdullah buys a domain. GitHub Pages stays until then (2026-11-30). Use a personal Cloudflare account, not a client's, and make the repo private after the move.
 
 - [ ] Buy a domain
 - [ ] Deploy with Cloudflare Workers Static Assets, connected to the GitHub repo

@@ -1,0 +1,63 @@
+# Site copy: navigation, buttons, section titles and labels.
+# Each line has an Arabic (ar) and an English (en) value. Change the text, keep the key on the left.
+# Editorial content (headline, About, projects, experience) lives in the other folders of src/content/.
+
+# Browser tab title
+meta.title:
+  ar: عبدالله زغلول | مطوّر أنظمة
+  en: Abdullah Zaghloul | Systems Developer
+
+# Header and navigation
+nav.label: { ar: التنقل الرئيسي, en: Main navigation }
+nav.services: { ar: الخدمات, en: Services }
+nav.work: { ar: الأعمال, en: Work }
+nav.experience: { ar: الخبرة, en: Experience }
+nav.about: { ar: عني, en: About }
+nav.contact: { ar: تواصل, en: Contact }
+lang.switch: { ar: English, en: العربية }
+lang.switchLabel: { ar: Read this page in English, en: اقرأ هذه الصفحة بالعربية }
+theme.toggle: { ar: تبديل المظهر, en: Switch theme }
+skip: { ar: تخطَّ إلى المحتوى, en: Skip to content }
+
+# Hero
+hero.cta: { ar: راسلني على واتساب, en: Message me on WhatsApp }
+hero.secondary: { ar: شاهد أعمالي, en: See my work }
+availability.on: { ar: متاح لمشاريع جديدة, en: Available for new projects }
+availability.off: { ar: لا أستقبل مشاريع جديدة حاليًا, en: Not taking new projects right now }
+
+# Services
+services.title: { ar: ماذا أبني, en: What I build }
+
+# Projects
+work.title: { ar: أعمال مختارة, en: Selected work }
+project.problem: { ar: المشكلة, en: Problem }
+project.built: { ar: ما بنيته, en: What I built }
+project.result: { ar: النتيجة, en: Result }
+project.stack: { ar: التقنيات, en: Stack }
+project.link: { ar: زيارة الموقع, en: Visit the site }
+project.related: { ar: مشروع مرتبط, en: Related project }
+project.visual: { ar: صورة المشروع قريبًا, en: Project visual coming soon }
+
+# Experience
+experience.title: { ar: الخبرة, en: Experience }
+experience.remote: { ar: عن بُعد, en: Remote }
+experience.project: { ar: بالمشروع, en: Project-based }
+
+# About
+about.title: { ar: عني, en: About }
+about.principles: { ar: طريقة عملي, en: How I work }
+about.education: { ar: الدراسة, en: Education }
+about.graduation: { ar: التخرج المتوقع, en: Expected graduation }
+
+# Contact
+contact.title: { ar: لنبدأ مشروعك, en: Let's start your project }
+contact.text:
+  ar: أخبرني عن عملك، وعن المهمة التي تأخذ وقت فريقك.
+  en: Tell me about your business and the task that takes up your team's time.
+contact.email: { ar: راسلني بالإيميل, en: Email me }
+cv: { ar: تحميل السيرة الذاتية, en: Download CV }
+
+# Footer and the 404 page
+footer.top: { ar: إلى الأعلى, en: Back to top }
+404.title: { ar: الصفحة غير موجودة, en: Page not found }
+404.home: { ar: العودة إلى الرئيسية, en: Back to home }

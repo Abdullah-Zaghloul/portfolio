@@ -7,13 +7,22 @@ org:
   ar: شركة استشارات مهنية
   en: A professional consulting firm
 type: remote
-start: "2026"
+summary:
+  ar: أدرت تشغيل المحتوى ونسّقت بين المونتاج والتصميم والنشر، على لينكدإن والحملات البريدية ويوتيوب والبث المباشر وورش العمل.
+  en: Ran content operations, coordinating editing, design and publishing across LinkedIn, email campaigns, YouTube, live streams and workshops.
 points:
-  - ar: أنسّق بين المونتاج والتصميم في محتوى المنصات الاجتماعية (لينكدإن أولًا)، والحملات البريدية، وقنوات يوتيوب، والبث المباشر، وورش العمل، والترويج لها.
-    en: Coordinate editors and designers on content for social platforms (LinkedIn first), email campaigns, YouTube channels, live streams and workshops, including their promotion.
-  - ar: حوّلت تقرير الأداء الأسبوعي إلى لوحة متابعة تحدّث نفسها. كان تجهيز الأرقام يستغرق نحو ساعة كل أسبوع، والآن لا يحتاج أي عمل يدوي.
-    en: Turned the weekly performance report into a dashboard that updates itself. Preparing the numbers used to take about an hour each week and now needs no manual work.
-  - ar: أتمتُّ رفع الفيديوهات من Google Drive إلى يوتيوب، وكان رفع الفيديو الواحد يدويًا يستغرق نحو ساعة.
-    en: Automated video uploads from Google Drive to YouTube. Each upload took about an hour by hand.
-  - ar: أعددت تقارير أداء مجدولة تحدّث سجل الأداء التاريخي للمنصات.
-    en: Set up scheduled performance reports that update the platforms' historical performance sheet.
+  - text:
+      ar: حوّلت تقرير الأداء الأسبوعي إلى لوحة متابعة تحدّث نفسها، وما زالت تعمل حتى اليوم.
+      en: Turned the weekly performance report into a dashboard that updates itself, and it still runs today.
+    metric:
+      ar: ساعة كل أسبوع
+      en: 1 hour saved weekly
+  - text:
+      ar: أتمتُّ رفع الفيديوهات من Google Drive إلى يوتيوب.
+      en: Automated video uploads from Google Drive to YouTube.
+    metric:
+      ar: ساعة لكل فيديو
+      en: 1 hour saved per video
+  - text:
+      ar: أعددت تقارير أداء مجدولة تحدّث سجل الأداء التاريخي للمنصات تلقائيًا.
+      en: Set up scheduled performance reports that keep the platforms' performance history up to date.
