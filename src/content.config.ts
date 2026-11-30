@@ -164,9 +164,35 @@ const academyMock = z
   })
   .refine((m) => m.events.every((e) => e.stages.length === m.students.length), "Every event needs one stage per student");
 
+// The weekly dashboard: a script reads the sources, a row lands in the sheet, and the dashboard moves one week on.
+// `series` holds one list of weekly sign-ups per source (they stack in the chart). All lists have the same length
+// and repeat after the last week, so the mockup can run for ever.
+const weeklyMock = z
+  .object({
+    kind: z.literal("weekly"),
+    labels: z.object({
+      script: localized,
+      sheet: localized,
+      dashboard: localized,
+      updates: localized,
+      signups: localized,
+      reach: localized,
+      clicks: localized,
+      vsAverage: localized,
+      chart: localized,
+      average: localized,
+    }),
+    sources: z.array(z.object({ icon: z.string(), name: localized })).length(3),
+    firstWeek: z.number().int().min(1).max(52),
+    series: z.array(z.object({ name: localized, values: z.array(money).min(14) })).length(4),
+    reach: z.array(money).min(14),
+    clicks: z.array(money).min(14),
+  })
+  .refine((m) => [...m.series.map((s) => s.values), m.reach, m.clicks].every((v) => v.length === m.reach.length), "Every list needs one number per week");
+
 const mockups = defineCollection({
   loader: yaml("mockups"),
-  schema: z.discriminatedUnion("kind", [bookshopMock, academyMock]),
+  schema: z.discriminatedUnion("kind", [bookshopMock, academyMock, weeklyMock]),
 });
 
 export const collections = { copy, settings, home, services, experience, projects, mockups };

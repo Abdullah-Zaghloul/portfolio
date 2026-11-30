@@ -1,0 +1,37 @@
+# Fictional data for the weekly dashboard mockup. Every number is made up for the drawing.
+kind: weekly
+labels:
+  script: { ar: سكربت التحديث, en: Update script }
+  sheet: { ar: Google Sheets, en: Google Sheets }
+  dashboard: { ar: لوحة الأداء الأسبوعية, en: Weekly performance }
+  updates: { ar: تتحدّث تلقائيًا, en: Updates itself }
+  signups: { ar: المنضمون, en: Sign-ups }
+  reach: { ar: الوصول, en: Reach }
+  clicks: { ar: النقرات, en: Clicks }
+  vsAverage: { ar: عن متوسط 4 أسابيع, en: vs 4-week average }
+  chart: { ar: المنضمون أسبوعيًا حسب المصدر, en: Sign-ups per week by source }
+  average: { ar: المتوسط, en: Average }
+
+# What the script reads, in the order it reads it.
+sources:
+  - icon: chart-column
+    name: { ar: Metricool, en: Metricool }
+  - icon: link
+    name: { ar: روابط التتبع, en: Link tracking }
+  - icon: mail
+    name: { ar: منصة البريد, en: Email platform }
+
+# Sign-ups per week for each source, and the reach and clicks of the same weeks. The weeks repeat after the last one.
+# The first number belongs to week `firstWeek`, so the page opens on the twelve weeks ending at week `firstWeek` + 11.
+firstWeek: 10
+series:
+  - name: { ar: لينكدإن, en: LinkedIn }
+    values: [6, 8, 12, 4, 5, 3, 4, 3, 5, 9, 14, 11, 8, 8, 11, 7, 5, 13, 11, 6, 5, 6, 15, 6]
+  - name: { ar: منصات أخرى, en: Other platforms }
+    values: [5, 8, 1, 4, 5, 8, 3, 3, 3, 2, 7, 8, 5, 2, 7, 7, 7, 5, 8, 7, 7, 6, 4, 6]
+  - name: { ar: البريد, en: Email }
+    values: [3, 3, 1, 3, 3, 0, 1, 1, 0, 3, 3, 3, 4, 2, 1, 1, 2, 4, 3, 1, 2, 1, 3, 1]
+  - name: { ar: مباشر, en: Direct }
+    values: [2, 4, 5, 4, 3, 4, 3, 1, 3, 5, 5, 3, 6, 6, 3, 7, 3, 2, 4, 6, 5, 5, 5, 4]
+reach: [11580, 13770, 14340, 17190, 9530, 10970, 16470, 13360, 8650, 13390, 17080, 18710, 10900, 17360, 16900, 12470, 13860, 17750, 12870, 15910, 14460, 9900, 13310, 12770]
+clicks: [140, 220, 161, 141, 168, 159, 129, 116, 139, 200, 195, 227, 220, 182, 207, 182, 194, 213, 218, 177, 159, 182, 226, 137]

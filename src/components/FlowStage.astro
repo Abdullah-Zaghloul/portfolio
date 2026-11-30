@@ -5,14 +5,16 @@ interface Props {
   kind: string;
   count: number;
   current: number;
+  // Column widths from md up, when the two panels need different room (a CSS grid-template-columns value).
+  cols?: string;
 }
 
-const { kind, count, current } = Astro.props;
+const { kind, count, current, cols } = Astro.props;
 ---
 
-<figure data-live-mock={kind} data-count={count} data-current={current} class="m-0">
+<figure data-live-mock={kind} data-count={count} data-current={current} class="m-0" style={cols ? `--cols:${cols}` : undefined}>
   <div class="stage rounded-3xl border border-line p-4 md:p-8" aria-hidden="true">
-    <div class="grid items-stretch gap-0 md:grid-cols-[1fr_5rem_1fr]">
+    <div class="stage-grid grid items-stretch gap-0">
       <slot name="from" />
       <div class="link">
         <span class="link-line"></span>
@@ -113,6 +115,9 @@ const { kind, count, current } = Astro.props;
     }
   }
   @media (min-width: 48rem) {
+    .stage-grid {
+      grid-template-columns: var(--cols, 1fr 5rem 1fr);
+    }
     .link {
       height: auto;
     }

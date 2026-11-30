@@ -1,4 +1,5 @@
-order: 4
+order: 3
+featured: true
 title:
   ar: لوحة أداء أسبوعية تحدّث نفسها
   en: Self-updating weekly performance dashboard

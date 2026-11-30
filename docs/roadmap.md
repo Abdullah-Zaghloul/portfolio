@@ -57,7 +57,7 @@ One review session with Abdullah after the build and right before the site is sh
 - [ ] Rewrite the CV in English and Arabic from the final wording (with the graduation year, 2027, written as "Class of 2027")
 - [ ] Bookshop system: confirm it has been delivered, and whether a result line can say it's in use
 
-- [ ] Profile photo for About
+- [x] Profile photo for About (2026-11-30, see phase 4). Its background was cut out automatically, so check the edges at the review.
 - [ ] Founder's testimonial text for project 1 (remove `placeholder: true`)
 - [ ] Portal screenshots, redrawn as a mockup with fictional data
 
@@ -92,13 +92,18 @@ Second revision after Abdullah's review (2026-11-30), on `rebuild`:
 - **Bookshop project:** removed the claims about no monthly subscription and the large-type Arabic interface; "daily cash closing" became "daily sales closing".
 - **Arabic copy:** Modern Standard Arabic only. The audience is across the Arab world, not Egyptian, so no dialect words (for example "إيميل" became "بريد إلكتروني").
 
+Third pass (2026-11-30), on `rebuild`:
+- **Profile photo:** Abdullah's photo is in About, with its background removed and framed in the circle: a tinted disc inside the turning ring, the face slightly enlarged and a gentle zoom on hover (`src/assets/photo/abdullah.webp`, optimized by Astro into four sizes). The cut-out was made locally with OpenCV GrabCut, so a small leftover near the neck is possible; a cleaner cut from a dedicated tool would replace the one file. The original HEIC (with its EXIF data) was moved out of the repo to `D:\Projects\portfolio-originals\`, because anything in `public/` is published.
+- **Weekly dashboard mockup** (`WeeklyLive.astro`, data in `src/content/mockups/weekly-dashboard.yaml`, helpers in `src/lib/weekly.ts`): all fictional, with no company, person or real figure from the dashboard Abdullah shared. A script reads three sources one after another, a new week's row lands in the sheet, a signal runs across, and the dashboard moves one week on: the week label ticks, the figures count to their new values with their change against the four-week average, the stacked chart slides one column and the new bar grows from the baseline, and the average line settles. The weeks repeat after 24, so it never ends. The project is now featured (third, before the academy website). The JS added is about 1.3 KB gzipped. On a phone every other week label hides, and the figure icons are dropped so the labels fit.
+- **Animation review:** the hero scene, the academy mockup and the new dashboard were checked frame by frame on desktop and a 390 px phone, in both languages and themes. Nothing was broken. What is left to improve belongs to phase 5 (scroll-linked sequences and the shared motion principles), not to patches here.
+
 After the site is done, profiles to update with Abdullah, working through the browser (mouse and keyboard): LinkedIn, Khamsat, Baaeed, Bayt.com, Tanqeeb.com, Abu Work and Mostaql. Use the final site wording and the same rules as the site (no client names, no invented numbers).
 
 Design decisions (2026-11-30), first pass (the palette and the hero circle below are superseded by the revision above):
 - **Fonts:** Familjen Grotesk + Noto Kufi Arabic (D13). Noto Kufi is a local, cut-down file in `src/assets/fonts/`.
 - **Palette:** was emerald and lemon yellow; replaced by ink blue (D14).
 - **Identity idea "signal":** the dot in the logo, the section titles, the timeline nodes and the cursor after the contact title are the same signal. Glass cards carried over from the Veracode reference. Every color is written once with `light-dark()` in `src/styles/global.css`.
-- **Motion:** only CSS and SVG, nothing continuous runs off screen, and reduced motion shows one still frame. The hero is a living scene that never stops (`HeroScene.astro`: a system core with tools orbiting it, three modules for what I build, signals running to the core, a tilt that follows the pointer), the headline rises in word by word, and the two mockups loop without stopping (`BookshopLive`, `AcademyLive`, sharing `FlowStage.astro` and `src/scripts/live.ts`; data in `src/content/mockups/`). Sections rise in as they scroll into view, icons draw themselves, and the experience timeline fills as you scroll. Still to do: the weekly dashboard mockup.
+- **Motion:** only CSS and SVG, nothing continuous runs off screen, and reduced motion shows one still frame. The hero is a living scene that never stops (`HeroScene.astro`: a system core with tools orbiting it, three modules for what I build, signals running to the core, a tilt that follows the pointer), the headline rises in word by word, and the two mockups loop without stopping (`BookshopLive`, `AcademyLive`, sharing `FlowStage.astro` and `src/scripts/live.ts`; data in `src/content/mockups/`). Sections rise in as they scroll into view, icons draw themselves, and the experience timeline fills as you scroll. The weekly dashboard mockup is done (third pass below).
 - **Sections designed:** services (icon tiles and point chips), projects (tools strip, icon tiles for what was built, tool icons), experience (a timeline without dates, metric badges), about (statement, portrait placeholder with a turning ring, four principles with icons, education with the two logos), contact (a closing banner), footer. Every list is points, tiles or chips.
 - **Logos:** the university's shield is drawn in code (`src/assets/logos/alexandria-university.svg`), the department mark is a trace of the supplied image (`sim.svg`). Both are plain SVG files loaded lazily.
 - **CV:** the old PDF was deleted from `public/`. A "Download CV" button is built in Contact and About and stays hidden until `cv` in `site.yaml` has files.
@@ -110,7 +115,7 @@ Design:
 - [x] Agree on an identity direction: palette, type, logo mark, tone. Start from what worked in the Veracode reference and make it Abdullah's own. Replace the temporary font: show 2 or 3 Arabic and Latin pairings on the real hero (avoid the overused Cairo and Tajawal).
 - [x] Define design tokens and component styles
 - [x] Prototype the hero and one featured project, with its illustrated mockup, for approval before the rest. The aim: calm and clear overall, with a few striking moments.
-- [ ] Illustrated mockups drawn in code with fictional data: academy platform ✅, warehouse screen receiving orders ✅, weekly dashboard (still to do)
+- [x] Illustrated mockups drawn in code with fictional data: academy platform, warehouse screen receiving orders, weekly dashboard
 - [x] Tool icons on project cards, and the interactive tools strip ([content.md](content.md#4-services-srccontentservices))
 - [x] Every list designed as points or cards, never a plain paragraph (experience, education, projects)
 - [x] Design each section with the real content

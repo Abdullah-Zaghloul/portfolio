@@ -1,0 +1,537 @@
+---
+// The illustrated mockup of the weekly dashboard, drawn in code with fictional data (src/content/mockups/).
+// Left: the script that reads the sources and adds a row to the sheet. Right: the one-page dashboard.
+// The page loads in its resting state: twelve weeks on the chart and the newest week's figures.
+// While the mockup is on screen it never stops, and it needs no one to run it:
+//   the script reads its three sources one by one, a new week's row lands in the sheet, a signal runs across,
+//   and the dashboard moves one week on: the week label ticks, the figures count to their new values, the chart slides
+//   one column along, the new bar grows from the baseline, and the average line settles to its new level.
+// With reduced motion or without JavaScript, the resting state stays as it is.
+import { getEntry } from "astro:content";
+import { against, pick, total, weekLabel } from "../lib/weekly";
+import type { Locale } from "../i18n/ui";
+import FlowStage from "./FlowStage.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  locale: Locale;
+  id: string;
+}
+
+const { locale, id } = Astro.props;
+const mock = (await getEntry("mockups", id))!.data;
+if (mock.kind !== "weekly") throw new Error(`Mockup "${id}" is not a weekly dashboard mockup`);
+const { labels, sources, series, firstWeek } = mock;
+const l = (key: keyof typeof labels) => labels[key][locale];
+const lists = series.map((s) => s.values);
+const COLS = 12; // weeks on the chart. One more column waits off the right edge for the next week.
+const rest = COLS - 1; // the newest week at rest
+const fmt = (v: number) => v.toLocaleString("en");
+const signups = (i: number) => total(lists, i);
+const reach = (i: number) => pick(mock.reach, i);
+const clicks = (i: number) => pick(mock.clicks, i);
+// The chart's top: the biggest week, rounded up to a multiple of four.
+const axis = Math.ceil(Math.max(...lists[0].map((_, i) => signups(i))) / 4) * 4;
+const columns = Array.from({ length: COLS + 1 }, (_, k) => k);
+const figures = [
+  { key: "signups", label: l("signups"), icon: "users", get: signups },
+  { key: "reach", label: l("reach"), icon: "eye", get: reach },
+  { key: "clicks", label: l("clicks"), icon: "mouse-pointer-click", get: clicks },
+];
+const average = against(signups, rest).average / axis;
+const config = JSON.stringify({ firstWeek, series: lists, reach: mock.reach, clicks: mock.clicks, axis });
+const sheetRows = [rest - 4, rest - 3, rest - 2, rest - 1, rest];
+---
+
+<FlowStage kind="weekly" count={1} current={rest} cols="minmax(15rem,0.62fr) 4rem 1.38fr">
+  <!-- The script and the sheet it fills -->
+  <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-script>
+    <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
+      <Icon name="lucide:refresh-cw" size={18} class="refresh text-accent" />
+      {l("script")}
+    </div>
+    <ol class="steps m-0 grid list-none gap-2 p-4">
+      {
+        sources.map((s, i) => (
+          <li data-step={i} data-state="done" class="step flex items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-sm font-bold">
+            <Icon name={`lucide:${s.icon}`} size={16} class="shrink-0 text-accent" />
+            <span class="truncate">{s.name[locale]}</span>
+            <span class="state ms-auto grid size-4 shrink-0 place-items-center">
+              <i class="wait"></i>
+              <i class="spin"></i>
+              <Icon name="lucide:check" size={16} class="ok text-live" />
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="sheet mx-4 mb-4 mt-auto overflow-hidden rounded-xl border border-line">
+      <div class="flex items-center gap-2 border-b border-line bg-line/40 px-3 py-2 text-xs font-bold">
+        <Icon name="lucide:table-2" size={14} class="text-live" />
+        {l("sheet")}
+      </div>
+      <div class="grid grid-cols-[2.6rem_1fr_1fr_1fr] gap-2 border-b border-line px-3 py-1.5 text-muted" dir="ltr">
+        <span></span>
+        <Icon name="lucide:users" size={13} />
+        <Icon name="lucide:eye" size={13} />
+        <Icon name="lucide:mouse-pointer-click" size={13} />
+      </div>
+      <ul class="rows m-0 list-none p-0 text-xs tabular-nums" dir="ltr">
+        {
+          sheetRows.map((i) => (
+            <li class="row grid grid-cols-[2.6rem_1fr_1fr_1fr] gap-2 border-b border-line px-3 py-1.5 last:border-b-0">
+              <b class="font-bold text-accent">{weekLabel(firstWeek, i)}</b>
+              <span>{signups(i)}</span>
+              <span>{fmt(reach(i))}</span>
+              <span>{clicks(i)}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- The one-page dashboard -->
+  <div slot="to" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-dash data-cfg={config}>
+    <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
+      <Icon name="lucide:layout-dashboard" size={18} class="text-accent" />
+      {l("dashboard")}
+      <span class="ms-auto inline-flex items-center gap-2">
+        <span class="week-now rounded-md bg-signal px-2 py-0.5 text-xs text-on-signal tabular-nums" data-week-now dir="ltr">{weekLabel(firstWeek, rest)}</span>
+        <span class="hidden items-center gap-1.5 text-xs font-semibold text-live sm:inline-flex">
+          <span class="live-dot size-2 rounded-full bg-live"></span>
+          {l("updates")}
+        </span>
+      </span>
+    </div>
+
+    <div class="flex flex-1 flex-col gap-3 p-4">
+      <ul class="m-0 grid list-none grid-cols-3 gap-2 p-0">
+        {
+          figures.map((f) => {
+            const v = f.get(rest);
+            const { percent } = against(f.get, rest);
+            return (
+              <li class="kpi rounded-xl border border-line p-3">
+                <span class="flex items-center gap-1.5 text-xs text-muted">
+                  <Icon name={`lucide:${f.icon}`} size={14} class="hidden shrink-0 sm:block" />
+                  <span class="truncate">{f.label}</span>
+                </span>
+                <b class="mt-1 block text-xl font-bold tabular-nums sm:text-2xl" data-kpi={f.key} data-v={v}>{fmt(v)}</b>
+                <span class="delta mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums" data-delta={f.key} data-dir={percent >= 0 ? "up" : "down"} dir="ltr">
+                  <Icon name="lucide:trending-up" size={13} class="d-up" />
+                  <Icon name="lucide:trending-down" size={13} class="d-down" />
+                  <span data-pct>{Math.abs(percent)}%</span>
+                </span>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <p class="m-0 -mt-1 text-xs text-muted">{l("vsAverage")}</p>
+
+      <div class="rounded-xl border border-line p-3">
+        <p class="m-0 mb-2 text-xs font-bold">{l("chart")}</p>
+        <div class="chart" dir="ltr">
+          <div class="plot">
+            <div class="track" data-track>
+              {
+                columns.map((k) => (
+                  <div class:list={["col", k === COLS && "pending"]} data-odd={k % 2 ? "" : undefined}>
+                    <div class="cell" style={`--t:${k === COLS ? 0 : (signups(k) / axis) * 100}`}>
+                      <b class="tot text-[10px] tabular-nums" data-v={k === COLS ? 0 : signups(k)}>{k === COLS ? 0 : signups(k)}</b>
+                      <div class="stack">
+                        {lists.map((list, j) => (
+                          <i style={`--v:${pick(list, k)};--c:var(--c${j})`} />
+                        ))}
+                      </div>
+                    </div>
+                    <span class="wk text-[10px] tabular-nums">{weekLabel(firstWeek, k)}</span>
+                  </div>
+                ))
+              }
+            </div>
+            <span class="avg" style={`--avg:${average}`} data-avg></span>
+          </div>
+        </div>
+        <ul class="legend m-0 mt-3 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-xs text-muted">
+          {
+            series.map((s, j) => (
+              <li class="inline-flex items-center gap-1.5">
+                <i class="dot" style={`--c:var(--c${j})`}></i>
+                {s.name[locale]}
+                <b class="font-bold text-text tabular-nums" data-leg={j} data-v={pick(lists[j], rest)}>{pick(lists[j], rest)}</b>
+              </li>
+            ))
+          }
+          <li class="inline-flex items-center gap-1.5">
+            <i class="dash"></i>
+            {l("average")}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</FlowStage>
+
+<style>
+  /* The four sources keep the same color everywhere: the bars, the legend dots. */
+  :global([data-live-mock="weekly"]) {
+    --c0: var(--signal);
+    --c1: var(--live);
+    --c2: color-mix(in srgb, var(--signal) 42%, var(--surface));
+    --c3: var(--line-strong);
+    --plot: 8.5rem;
+  }
+
+  /* The script: each source waits, runs (a spinner) and is done (a tick). */
+  .step {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    transition: border-color 0.3s;
+  }
+  .step .state > i,
+  .step .state :global(.ok) {
+    display: none;
+  }
+  .step[data-state="wait"] .wait,
+  .step[data-state="run"] .spin {
+    display: block;
+  }
+  .step[data-state="done"] :global(.ok) {
+    display: block;
+    animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  .step[data-state="run"] {
+    border-color: var(--signal);
+  }
+  .wait {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .spin {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    border: 2px solid var(--line-strong);
+    border-top-color: var(--signal);
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+  }
+  [data-script][data-running] :global(.refresh) {
+    animation: spin 1.1s linear infinite;
+  }
+
+  /* A new row lands at the bottom of the sheet and settles. */
+  .row[data-fresh] {
+    animation: row-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes row-in {
+    0% {
+      opacity: 0;
+      transform: translateY(0.6rem);
+      background: color-mix(in srgb, var(--signal) 32%, transparent);
+    }
+    40% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      background: transparent;
+    }
+  }
+
+  /* The dashboard flashes as the signal reaches it, and the week label ticks over. */
+  [data-dash][data-hit] {
+    animation: hit 0.9s ease-out;
+  }
+  @keyframes hit {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 16px transparent;
+    }
+  }
+  .week-now[data-tick] {
+    animation: tick 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  @keyframes tick {
+    0% {
+      transform: translateY(-0.5rem) scale(0.8);
+      opacity: 0;
+    }
+  }
+
+  /* The change against the four-week average: green-ish (live) up, quiet down. */
+  .kpi {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+  .delta {
+    color: var(--live);
+    background: color-mix(in srgb, var(--live) 14%, transparent);
+  }
+  .delta[data-dir="down"] {
+    color: var(--muted);
+    background: var(--line);
+  }
+  .delta :global(.d-down),
+  .delta[data-dir="down"] :global(.d-up) {
+    display: none;
+  }
+  .delta[data-dir="down"] :global(.d-down) {
+    display: inline;
+  }
+  [data-kpi][data-bump] {
+    animation: bump 0.6s ease-out;
+  }
+  @keyframes bump {
+    40% {
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+  }
+
+  /* The chart: twelve columns show and a thirteenth waits off the right edge. Each step the track slides one column
+     along, and the column that left is moved to the back to wait again. Fixed heights, so nothing moves the page. */
+  .plot {
+    position: relative;
+    overflow: hidden;
+  }
+  .plot::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: var(--plot);
+    background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 25%);
+    opacity: 0.8;
+  }
+  .track {
+    position: relative;
+    display: flex;
+    width: calc(100% * 13 / 12);
+  }
+  .col {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .cell {
+    position: relative;
+    height: var(--plot);
+  }
+  .stack {
+    position: absolute;
+    inset-inline: 17%;
+    bottom: 0;
+    height: calc(var(--t) * 1%);
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+    border-radius: 4px 4px 0 0;
+    transform-origin: bottom;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .stack i {
+    flex: var(--v) 1 0;
+    min-height: 0;
+    background: var(--c);
+    box-shadow: 0 -1px 0 var(--surface);
+  }
+  .tot {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 18%;
+    bottom: calc(var(--t) * 1% + 2px);
+    border-radius: 4px;
+    line-height: 1.25;
+    text-align: center;
+    color: var(--muted);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    transition: opacity 0.4s ease 0.3s;
+  }
+  .pending .stack {
+    transform: scaleY(0);
+    transition: none;
+  }
+  .pending .tot {
+    opacity: 0;
+    transition: none;
+  }
+  /* On a phone the columns are too narrow for every label, so every other week shows its label. */
+  @media (max-width: 40rem) {
+    .col[data-odd] .wk {
+      visibility: hidden;
+    }
+  }
+  .wk {
+    display: block;
+    margin-top: 0.3rem;
+    text-align: center;
+    color: var(--muted);
+  }
+  /* The average of the four weeks before the newest one: a dashed line that settles at its new level. */
+  .avg {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--plot) * (1 - var(--avg)));
+    border-top: 2px dashed var(--accent);
+    opacity: 0.85;
+    transition: top 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+  .dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 3px;
+    background: var(--c);
+  }
+  .dash {
+    width: 1rem;
+    border-top: 2px dashed var(--accent);
+  }
+</style>
+
+<script>
+  import { countTo, flip, later, liveLoop } from "../scripts/live";
+  import { against, pick, total, weekLabel } from "../lib/weekly";
+
+  const root = document.querySelector<HTMLElement>('[data-live-mock="weekly"]');
+
+  if (root) {
+    const dash = root.querySelector<HTMLElement>("[data-dash]")!;
+    const script = root.querySelector<HTMLElement>("[data-script]")!;
+    const { firstWeek, series, reach, clicks, axis } = JSON.parse(dash.dataset.cfg!) as {
+      firstWeek: number;
+      series: number[][];
+      reach: number[];
+      clicks: number[];
+      axis: number;
+    };
+    const get = {
+      signups: (i: number) => total(series, i),
+      reach: (i: number) => pick(reach, i),
+      clicks: (i: number) => pick(clicks, i),
+    };
+    let newest = Number(root.dataset.current);
+
+    const steps = root.querySelectorAll<HTMLElement>("[data-step]");
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const weekNow = root.querySelector<HTMLElement>("[data-week-now]")!;
+    const avg = root.querySelector<HTMLElement>("[data-avg]")!;
+    const legend = root.querySelectorAll<HTMLElement>("[data-leg]");
+    const rows = root.querySelector<HTMLElement>(".rows")!;
+
+    // Gives a column of the chart the figures of week `i`.
+    const fill = (col: HTMLElement, i: number) => {
+      const t = (get.signups(i) / axis) * 100;
+      (col.querySelector(".cell") as HTMLElement).style.setProperty("--t", String(t));
+      col.querySelector(".wk")!.textContent = weekLabel(firstWeek, i);
+      col.toggleAttribute("data-odd", i % 2 !== 0);
+      const tot = col.querySelector<HTMLElement>(".tot")!;
+      tot.dataset.v = "0";
+      tot.textContent = "0";
+      col.querySelectorAll<HTMLElement>(".stack i").forEach((seg, j) => seg.style.setProperty("--v", String(pick(series[j], i))));
+    };
+
+    // The sheet gets a row for the new week; the oldest row leaves.
+    const addRow = (i: number) => {
+      const row = rows.lastElementChild!.cloneNode(true) as HTMLElement;
+      const cells = row.children;
+      cells[0].textContent = weekLabel(firstWeek, i);
+      cells[1].textContent = String(get.signups(i));
+      cells[2].textContent = get.reach(i).toLocaleString("en");
+      cells[3].textContent = String(get.clicks(i));
+      [...rows.children].forEach((r) => r.removeAttribute("data-fresh"));
+      row.setAttribute("data-fresh", "");
+      flip(rows.children as unknown as Iterable<HTMLElement>, () => {
+        rows.append(row);
+        rows.firstElementChild!.remove();
+      });
+    };
+
+    // The dashboard moves one week on.
+    const advance = (week: number) => {
+      const waiting = track.lastElementChild as HTMLElement;
+      fill(waiting, week);
+
+      weekNow.textContent = weekLabel(firstWeek, week);
+      weekNow.removeAttribute("data-tick");
+      void weekNow.offsetWidth;
+      weekNow.setAttribute("data-tick", "");
+
+      (Object.keys(get) as (keyof typeof get)[]).forEach((key) => {
+        const value = root.querySelector<HTMLElement>(`[data-kpi="${key}"]`)!;
+        const delta = root.querySelector<HTMLElement>(`[data-delta="${key}"]`)!;
+        const { percent } = against(get[key], week);
+        countTo(value, get[key](week), 900);
+        value.removeAttribute("data-bump");
+        void value.offsetWidth;
+        value.setAttribute("data-bump", "");
+        delta.dataset.dir = percent >= 0 ? "up" : "down";
+        delta.querySelector("[data-pct]")!.textContent = `${Math.abs(percent)}%`;
+      });
+      legend.forEach((el, j) => countTo(el, pick(series[j], week), 700));
+      avg.style.setProperty("--avg", String(against(get.signups, week).average / axis));
+
+      // The chart slides one column along; then the column that left goes to the back, and the new bar grows.
+      const slide = track.animate([{ transform: "translateX(0)" }, { transform: "translateX(calc(-100% / 13))" }], {
+        duration: 700,
+        easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      });
+      slide.onfinish = () => {
+        const left = track.firstElementChild as HTMLElement;
+        left.classList.add("pending");
+        track.append(left);
+        waiting.classList.remove("pending");
+        countTo(waiting.querySelector<HTMLElement>(".tot")!, get.signups(week), 800);
+      };
+    };
+
+    liveLoop(
+      root,
+      () => {
+        const next = newest + 1;
+
+        // 1. The script reads its three sources one after another.
+        script.toggleAttribute("data-running", true);
+        steps.forEach((s) => (s.dataset.state = "wait"));
+        steps.forEach((s, i) => {
+          later(200 + i * 750, () => (s.dataset.state = "run"));
+          later(850 + i * 750, () => (s.dataset.state = "done"));
+        });
+
+        // 2. The new week's row lands in the sheet.
+        later(2500, () => {
+          script.toggleAttribute("data-running", false);
+          addRow(next);
+        });
+
+        // 3. A signal runs from the sheet to the dashboard.
+        later(3200, () => root.toggleAttribute("data-flow", true));
+
+        // 4. It lands: the dashboard flashes and moves one week on.
+        later(4050, () => {
+          root.toggleAttribute("data-flow", false);
+          dash.toggleAttribute("data-hit", false);
+          void dash.offsetWidth;
+          dash.toggleAttribute("data-hit", true);
+          newest = next;
+          advance(next);
+        });
+      },
+      7600,
+    );
+  }
+</script>
