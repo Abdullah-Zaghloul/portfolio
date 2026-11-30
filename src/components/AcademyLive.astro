@@ -12,10 +12,9 @@ import Icon from "./Icon.astro";
 interface Props {
   locale: Locale;
   id: string;
-  caption: string;
 }
 
-const { locale, id, caption } = Astro.props;
+const { locale, id } = Astro.props;
 const mock = (await getEntry("mockups", id))!.data;
 if (mock.kind !== "academy") throw new Error(`Mockup "${id}" is not an academy mockup`);
 const { labels, students, events } = mock;
@@ -26,7 +25,7 @@ const countAt = (stage: number) => events[rest].stages.filter((s) => s === stage
 const burst = [0, 60, 120, 180, 240, 300];
 ---
 
-<FlowStage kind="academy" caption={caption} count={n} current={rest}>
+<FlowStage kind="academy" count={n} current={rest}>
   <!-- The team's enrollment board -->
   <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40">
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">

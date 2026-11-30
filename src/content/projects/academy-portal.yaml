@@ -1,8 +1,8 @@
 order: 1
 featured: true
 title:
-  ar: منصة تشغيل متكاملة لأكاديمية قلائد
-  en: An operations platform for Qalaid Academy
+  ar: منصة تشغيل متكاملة لأكاديمية قرآن عبر الإنترنت
+  en: An operations platform for an online Quran academy
 summary:
   ar: منصة واحدة تدير عليها الأكاديمية عملها كله، من أول تواصل مع ولي الأمر حتى تقرير الشهر في بريده.
   en: One platform the academy runs its whole operation on, from the first contact with a parent to the monthly report in their inbox.
@@ -18,7 +18,7 @@ built:
     en: Sessions, study plans, homework, exams and payments in one place.
   - ar: بوابة لأولياء الأمور والطلاب يدخلونها بحساب Google.
     en: A portal for parents and students, with Google sign-in.
-  - ar: مربوطة بـ Google Meet وCalendar، مع إيميلات تلقائية للدعوات والتقارير الشهرية والإلغاء.
+  - ar: مربوطة بـ Google Meet وCalendar، مع رسائل بريد إلكتروني تلقائية للدعوات والتقارير الشهرية والإلغاء.
     en: Connected to Google Meet and Calendar, with automatic emails for invitations, monthly reports and cancellations.
 result:
   ar: يعمل عليها فريق الأكاديمية كل يوم، وتتطور باستمرار بناءً على ملاحظاتهم.
@@ -31,5 +31,5 @@ testimonial:
     ar: "[نص مؤقت] حوّل عبدالله متطلباتنا إلى نظام يعمل عليه فريقنا كله، وكان واضحًا معنا في كل خطوة."
     en: "[Placeholder] Abdullah turned our requirements into a system our whole team works in, and he was clear with us at every step."
   credit:
-    ar: مؤسس أكاديمية قلائد
-    en: Founder, Qalaid Academy
+    ar: مؤسس أكاديمية دولية لتحفيظ القرآن الكريم
+    en: Founder, an international Quran academy

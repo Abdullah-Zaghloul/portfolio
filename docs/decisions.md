@@ -157,12 +157,12 @@ Choices made while building Phase 3, within D1 to D8:
 
 **Reconsider if** the blue reads as generic tech next to the other portfolios Abdullah is compared with; try another hue first (the contrast is designed to hold).
 
-## D15 — The hero shows what a system does
+## D15 — The hero shows systems connected to each other
 
 **Date:** 2026-11-30. **Status:** Accepted.
 
-**Context.** The first hero was a circular orbit of tool icons around a core. Abdullah did not like the circle (it resembled the academy's own site) and found it too abstract: it said nothing about what his systems are for.
+**Context.** The first hero was a circular orbit of tool icons around a core. Abdullah did not like the circle (it resembled the academy's own site) and found it too abstract. The second try was a working screen with sample numbers; he found it tied to specific projects (reports, sessions, uploads) and did not want a "sample data" caption.
 
-**Decision.** A working screen instead: a board that counts the day's work and grows a chart, a card of tasks that run by themselves with the time each one saves (the two time savings are real: 1 hour a week for the weekly report, 1 hour per video), and notifications arriving from the system. All text and numbers are in `scene` in `src/content/home/home.yaml`. The numbers are sample data and a caption under the picture says so. It stays CSS-only, with a pointer tilt, and shows a finished still frame under reduced motion.
+**Decision.** A picture of integration, as in the old drawing but clearer and not circular: a management portal and a website at the top, an automation layer in the middle, and a dashboard, a calendar and an inbox at the bottom, joined by wires with packets running along them. Each arrival reacts (bars grow, a slot fills, a tick lands). It names only kinds of systems, so it fits any client, and it shows no numbers, so there is nothing to caption as fictional. Labels are in `scene` in `src/content/home/home.yaml`. It stays CSS-only on one 9s loop, with a pointer tilt, paused off screen, and a finished still frame under reduced motion.
 
-**Reconsider if** the picture crowds the headline on phones, or if real numbers become available to replace the sample ones.
+**Reconsider if** the picture crowds the headline on phones.

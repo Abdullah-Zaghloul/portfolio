@@ -1,13 +1,13 @@
 order: 2
 featured: true
 title:
-  ar: نظام بيع وطلبات لمكتبة الصفا ومخزنها
-  en: Sales and order system for Al-Safa Bookshop and its warehouse
+  ar: نظام بيع وطلبات لمكتبة كتب ومخزنها
+  en: Sales and order system for a bookshop and its warehouse
 summary:
-  ar: يسجّل موظف المكتبة البيع، فيظهر الطلب فورًا على شاشة المخزن ليُجهَّز ويصل إلى الزبون.
+  ar: يسجّل موظف المكتبة البيع، فيظهر الطلب فورًا على شاشة المخزن ليُجهَّز ويصل إلى العميل.
   en: Staff record a sale in the shop, and the order appears instantly on the warehouse screen to be prepared and handed to the customer.
 problem:
-  ar: المكتبة في مكان والمخزن في مكان آخر، والأنظمة الجاهزة لم تتابع الطلب من لحظة البيع حتى يستلمه الزبون.
+  ar: المكتبة في مكان والمخزن في مكان آخر، والأنظمة الجاهزة لم تتابع الطلب من لحظة البيع حتى يستلمه العميل.
   en: The shop and the warehouse are in different places, and ready-made systems couldn't follow an order from the sale until the customer collects it.
 built:
   - ar: الطلب يظهر على شاشة المخزن لحظة البيع، مع تنبيه صوتي.
@@ -16,13 +16,10 @@ built:
   - ar: مخزون يتحدّث مع كل بيع، ومرتجعات، وتنبيه حين يقل كتاب.
     en: Stock that updates with every sale, returns, and an alert when a book runs low.
     icon: boxes
-  - ar: تقفيلة يومية للدرج، وتقارير مبيعات وأرباح بالأيام والشهور.
-    en: A daily cash closing, and sales and profit reports by day and month.
+  - ar: إقفال يومي للمبيعات، وتقارير مبيعات وأرباح بالأيام والشهور.
+    en: A daily sales closing, and sales and profit reports by day and month.
     icon: calculator
-  - ar: يعمل على أجهزة المكتبة دون اشتراكات شهرية، ويُحدَّث عن بُعد.
-    en: Runs on the shop's own computers with no monthly subscription, and updates remotely.
+  - ar: يعمل على أجهزة المكتبة نفسها، ويُحدَّث عن بُعد.
+    en: Runs on the shop's own computers, and updates remotely.
     icon: monitor
-  - ar: واجهة عربية بخط كبير وخطوات قليلة.
-    en: An Arabic interface with large type and few steps.
-    icon: languages
 stack: [TypeScript, Node.js, Express, SQLite, Socket.IO, React, Tailwind CSS, Cloudflare]

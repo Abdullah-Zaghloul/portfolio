@@ -3,8 +3,8 @@ role:
   ar: مطوّر أنظمة
   en: Systems Developer
 org:
-  ar: أكاديمية قلائد، أكاديمية دولية لتحفيظ القرآن الكريم عبر الإنترنت
-  en: Qalaid Academy, an international online Quran academy
+  ar: أكاديمية دولية لتحفيظ القرآن الكريم عبر الإنترنت
+  en: An international online Quran academy
 type: project
 summary:
   ar: أبني وأطوّر المنصة التي تدير عليها الأكاديمية عملها، وموقعها العام.

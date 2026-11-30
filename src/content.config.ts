@@ -41,17 +41,17 @@ const home = defineCollection({
     subline: localized,
     about: localized,
     // Education: the university and the department each have a logo in src/assets/logos/ (see About.astro).
-    education: z.object({ university: localized, faculty: localized, major: localized, majorNote: localized }),
+    education: z.object({ university: localized, faculty: localized, major: localized }),
     // The graduation year, shown as "Class of 2027".
     graduation: z.number().int(),
-    // The hero's picture of a working system (HeroScene.astro). Icons are Lucide names.
+    // The hero's picture of connected systems (HeroScene.astro): only the name of each kind of system.
     scene: z.object({
-      board: localized,
-      live: localized,
-      stats: z.array(z.object({ icon: z.string(), label: localized, value: z.number().int() })).length(3),
-      auto: localized,
-      tasks: z.array(z.object({ icon: z.string(), label: localized, result: localized })).length(3),
-      toasts: z.array(z.object({ icon: z.string(), title: localized, text: localized })).length(2),
+      portal: localized,
+      website: localized,
+      core: localized,
+      dashboard: localized,
+      calendar: localized,
+      email: localized,
     }),
     principles: z.array(z.object({ icon: z.string(), title: localized, text: localized })),
   }),

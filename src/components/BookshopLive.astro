@@ -14,10 +14,9 @@ import Icon from "./Icon.astro";
 interface Props {
   locale: Locale;
   id: string;
-  caption: string;
 }
 
-const { locale, id, caption } = Astro.props;
+const { locale, id } = Astro.props;
 const mock = (await getEntry("mockups", id))!.data;
 if (mock.kind !== "bookshop") throw new Error(`Mockup "${id}" is not a bookshop mockup`);
 const { labels, orders, lowStock, todayBase } = mock;
@@ -31,7 +30,7 @@ const todayAt = (upTo: number) => todayBase + orders.slice(0, upTo + 1).reduce((
 const fmt = (v: number) => v.toLocaleString("en");
 ---
 
-<FlowStage kind="bookshop" caption={caption} count={n} current={rest}>
+<FlowStage kind="bookshop" count={n} current={rest}>
   <!-- The shop's register -->
   <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40">
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">

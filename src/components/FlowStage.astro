@@ -3,12 +3,11 @@
 // Put the panels in the `from` and `to` slots. The script of each mockup sets `data-flow` on the figure to send the signal.
 interface Props {
   kind: string;
-  caption: string;
   count: number;
   current: number;
 }
 
-const { kind, caption, count, current } = Astro.props;
+const { kind, count, current } = Astro.props;
 ---
 
 <figure data-live-mock={kind} data-count={count} data-current={current} class="m-0">
@@ -24,7 +23,6 @@ const { kind, caption, count, current } = Astro.props;
       <slot name="to" />
     </div>
   </div>
-  <figcaption class="mt-3 text-center text-sm text-muted">{caption}</figcaption>
 </figure>
 
 <style>

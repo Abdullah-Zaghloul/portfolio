@@ -73,14 +73,26 @@ Content revision before design (2026-11-30), from Abdullah's notes on the live s
 
 Revision after Abdullah's review (2026-11-30), on `rebuild`:
 - **Colors:** the green and yellow are gone (they felt tied to the academy). The palette is now ink blue with a cyan "live" accent, generated from two hue numbers in `global.css` (D14, rewritten).
-- **Hero:** the circular orbit is replaced by a working screen with sample data and real time savings (D15). The WhatsApp button's gloss stays (he liked it).
-- **Logo:** the yellow dot is replaced by a mark, a Z drawn as a route with two nodes (`Logo.astro`), also the favicon (`public/favicon.svg`). Four options were drawn and the route one is in place; Abdullah picks the final one. The OG image was redrawn in the new palette, in both languages.
+- **Hero:** the circular orbit was replaced by a picture of connected systems (D15, rewritten in the second revision below). The WhatsApp button's gloss stays (he liked it).
+- **Logo:** the yellow dot is replaced by a mark (`Logo.astro`), also the favicon (`public/favicon.svg`). Abdullah chose option B, the Z drawn as a route; the second revision below makes it an A as well. The OG image was redrawn in the new palette, in both languages.
 - **Projects:** the "Visit the live site" link is a primary button with the domain; the related-project link sits under it in plain text.
-- **Experience:** points describe how I work (detail, automation, the user's daily flow) instead of one project; the real time savings are badges that say what they refer to. Company names are shown: Tarteeb, Qalaid Academy, and Al-Safa Bookshop in the projects.
-- **About:** education shows the university, then "My department" inside the Faculty of Science, joined by a line. Graduation reads "Class of 2027".
+- **Experience:** points describe how I work (detail, automation, the user's daily flow) instead of one project; the real time savings are badges that say what they refer to.
+- **About:** graduation reads "Class of 2027".
 - **Contact wording:** "Start a chat on WhatsApp" and "Send an email".
 - Waiting for Abdullah's photo for About (the placeholder is still there).
-- After the site is done: update his profiles on LinkedIn, Khamsat, Baaeed, Bayt, Tanqeeb, Abu Work and Mostaql, working through the browser together.
+
+Second revision after Abdullah's review (2026-11-30), on `rebuild`:
+- **Logo:** the Z's diagonal is also the left leg of an A, and seven dots complete the A (the right leg, then the crossbar). They light up one after another when the page opens and end with a ring from the last node. Same drawing in the favicon and the OG image.
+- **Logo, back to the plain Z (2026-11-30):** Abdullah did not like the A-with-dots versions, so the mark is the plain Z with two nodes again (the start node, and the end node that sends out a ring twice when the page opens). Same drawing in the favicon and the OG image. The "Illustration with fictional data" caption under the two mockups is removed.
+- **Education:** the rail now runs exactly from the first pin to the last (each row draws its own piece), the logo column has one width so the three texts line up, and the last pin sends out a ring continuously.
+- **Hero:** no more circle (the soft circular glow behind the scene went too). The picture now shows separate systems working as one: a management portal and a website send what happens in them into an automation layer, and it reaches a dashboard, a calendar and an inbox, with packets running along the wires. It names only kinds of systems, never a project, and shows no numbers and no "sample data" caption. Text is in `scene` in `home.yaml` (D15).
+- **Names:** no company or client names anywhere on the site again, as the ground rules in [content.md](content.md) say (the names that had crept in after the first review are gone). The "Visit the live site" button still shows the domain.
+- **Experience:** the consulting role has its real achievements back (the self-updating dashboard, the Drive-to-YouTube automation, the scheduled reports), with time-saved badges that say what they save. The strengths line (detail) stays as its last point.
+- **Education:** one path from the university down to the department inside the faculty, with a line that draws itself and a ring on the last step. No "University" or "My department" labels.
+- **Bookshop project:** removed the claims about no monthly subscription and the large-type Arabic interface; "daily cash closing" became "daily sales closing".
+- **Arabic copy:** Modern Standard Arabic only. The audience is across the Arab world, not Egyptian, so no dialect words (for example "إيميل" became "بريد إلكتروني").
+
+After the site is done, profiles to update with Abdullah, working through the browser (mouse and keyboard): LinkedIn, Khamsat, Baaeed, Bayt.com, Tanqeeb.com, Abu Work and Mostaql. Use the final site wording and the same rules as the site (no client names, no invented numbers).
 
 Design decisions (2026-11-30), first pass (the palette and the hero circle below are superseded by the revision above):
 - **Fonts:** Familjen Grotesk + Noto Kufi Arabic (D13). Noto Kufi is a local, cut-down file in `src/assets/fonts/`.

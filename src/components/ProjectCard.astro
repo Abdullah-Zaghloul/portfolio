@@ -34,9 +34,9 @@ const wide = data.featured;
     wide && (
       <div class="mb-8">
         {mockup?.data.kind === "bookshop" ? (
-          <BookshopLive locale={locale} id={project.id} caption={t("project.mockup")} />
+          <BookshopLive locale={locale} id={project.id} />
         ) : mockup?.data.kind === "academy" ? (
-          <AcademyLive locale={locale} id={project.id} caption={t("project.mockup")} />
+          <AcademyLive locale={locale} id={project.id} />
         ) : (
           <div class="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-line text-sm text-muted">
             {t("project.visual")}

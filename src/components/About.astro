@@ -23,10 +23,11 @@ const initials = name
   .split(" ")
   .map((w) => w[0])
   .join(locale === "ar" ? " " : "");
-const schools = [
-  { logo: universityLogo, tag: t("about.university"), title: education.university, text: education.faculty, bare: false, mine: false },
-  // The department mark is already a rounded square of its own, so it needs no white tile.
-  { logo: simLogo, tag: t("about.department"), title: education.major, text: education.majorNote, bare: true, mine: true },
+// University, faculty, then the department inside it. The department is the last step and carries the emphasis.
+const path = [
+  { text: education.university, logo: universityLogo, bare: false },
+  { text: education.faculty },
+  { text: education.major, logo: simLogo, bare: true, mine: true },
 ];
 ---
 
@@ -56,30 +57,24 @@ const schools = [
   </ul>
 
   <h3 class="mt-20 mb-6 text-2xl">{t("about.education")}</h3>
-  <!-- University, then the department inside its faculty. The department card is marked as mine and joined to the university. -->
-  <div class="grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr] md:gap-0">
+  <!-- A path from the university down to my department: the line draws itself between the pins and each step shows up after the one above. The logo column has one width, so the three texts line up. -->
+  <ol class="edu glass w-fit max-w-full bg-surface/50 md:min-w-[26rem]" data-reveal>
     {
-      schools.map((s, i) => (
-        <>
-          {i === 1 && (
-            <span class="join hidden md:flex" aria-hidden="true" data-reveal style="--d:1">
-              <span class="join-line"></span>
+      path.map((step, i) => (
+        <li class:list={["step", step.mine && "mine"]} style={`--i:${i}`}>
+          <span class="pin" aria-hidden="true"></span>
+          {step.logo ? (
+            <span class:list={["grid place-items-center justify-self-center rounded-2xl", step.mine ? "size-16 sm:size-20" : "size-14 sm:size-16", !step.bare && "bg-white p-2"]}>
+              <img src={step.logo.src} width={step.logo.width} height={step.logo.height} alt="" loading="lazy" decoding="async" class="max-h-full w-auto max-w-full" />
             </span>
+          ) : (
+            <span aria-hidden="true"></span>
           )}
-          <div class:list={["glass flex items-center gap-5 bg-surface/50 p-5", s.mine && "mine"]} data-reveal style={`--d:${i}`}>
-            <span class:list={["grid size-24 shrink-0 place-items-center rounded-2xl", !s.bare && "bg-white p-3"]}>
-              <img src={s.logo.src} width={s.logo.width} height={s.logo.height} alt="" loading="lazy" decoding="async" class="max-h-full w-auto max-w-full" />
-            </span>
-            <div>
-              <p class:list={["mb-2 inline-block rounded-full px-3 py-0.5 text-sm font-bold", s.mine ? "bg-signal text-on-signal" : "bg-line text-muted"]}>{s.tag}</p>
-              <p class="text-lg leading-snug font-bold">{s.title[locale]}</p>
-              <p class="mt-1 text-muted">{s.text[locale]}</p>
-            </div>
-          </div>
-        </>
+          <span class:list={["leading-snug", step.mine ? "text-xl font-bold md:text-2xl" : i === 0 ? "text-lg font-bold" : "text-lg text-muted"]}>{step.text[locale]}</span>
+        </li>
       ))
     }
-  </div>
+  </ol>
   <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
     <p class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 font-bold">
       <Icon name="lucide:graduation-cap" size={20} class="text-accent" />
@@ -106,43 +101,125 @@ const schools = [
     transform: translateY(-5px);
   }
 
-  /* The department card carries a signal edge, and a line with a node runs to it from the university. */
-  .mine {
-    box-shadow:
-      0 0 0 1.5px var(--signal),
-      0 0 36px -14px var(--signal);
-  }
-  .join {
-    align-items: center;
-    width: 3rem;
-  }
-  .join-line {
+  /* The education path: a rail down the start edge with a pin on each step, and the last step ringed in the signal color.
+     Each row owns the piece of rail that reaches its pin from the row above (::before) and from it to the row below
+     (::after), so the rail always runs from the first pin to the last, whatever height the rows take. */
+  .edu {
+    --col: 4rem;
+    --gap: 1.75rem;
+    --rail: calc(-2rem - 1px);
     position: relative;
-    display: block;
-    width: 100%;
-    height: 2px;
-    background: var(--signal);
-    transform-origin: left;
+    display: grid;
+    gap: var(--gap);
+    padding-block: 1.75rem;
+    padding-inline: 3.5rem 1.5rem;
   }
-  :global(:root:lang(ar)) .join-line {
-    transform-origin: right;
+  @media (min-width: 640px) {
+    .edu {
+      --col: 5rem;
+    }
   }
-  .join-line::after {
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--col) 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 3rem;
+  }
+  .step::before,
+  .step::after {
     content: "";
     position: absolute;
-    inset-inline-end: -1px;
+    inset-inline-start: var(--rail);
+    width: 2px;
+    background: var(--line-strong);
+    transform-origin: top;
+  }
+  .step:first-child::before,
+  .step:last-child::after {
+    display: none;
+  }
+  .step::before {
+    top: calc(var(--gap) * -1);
+    height: calc(50% + var(--gap));
+  }
+  .step::after {
     top: 50%;
-    width: 0.6rem;
-    height: 0.6rem;
-    margin-top: -0.3rem;
+    bottom: 0;
+  }
+  .mine::before {
+    background: linear-gradient(to bottom, var(--line-strong), var(--signal));
+  }
+  .pin {
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: calc(-2rem - 0.55rem);
+    top: 50%;
+    margin-top: -0.55rem;
+    width: 1.1rem;
+    height: 1.1rem;
     border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--line-strong);
+  }
+  .mine .pin {
+    border-color: var(--signal);
     background: var(--signal);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--signal) 22%, transparent);
   }
-  :global(:root.js-reveal) .join:not([data-in]) .join-line {
-    transform: scaleX(0);
+  /* The last pin keeps breathing: a ring leaves it and fades, over and over. */
+  .mine .pin::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--signal);
+    animation: pin-ring 2.6s ease-out infinite;
   }
-  .join-line {
-    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
+  @keyframes pin-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(3.2);
+      opacity: 0;
+    }
+  }
+  .mine :global(img) {
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--signal) 55%, transparent));
+  }
+
+  /* Reveal: the rail draws down piece by piece while each row's content rises in after the one above. */
+  .step > * {
+    transition:
+      opacity 0.7s ease calc(0.3s + var(--i) * 0.35s),
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.35s);
+  }
+  .step::before,
+  .step::after {
+    transition: transform 0.35s ease-out;
+  }
+  .step::before {
+    transition-delay: calc(0.05s + var(--i) * 0.35s);
+  }
+  .step::after {
+    transition-delay: calc(0.3s + var(--i) * 0.35s);
+  }
+  :global(:root.js-reveal) .edu:not([data-in]) .step::before,
+  :global(:root.js-reveal) .edu:not([data-in]) .step::after {
+    transform: scaleY(0);
+  }
+  :global(:root.js-reveal) .edu:not([data-in]) .step > * {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mine .pin::after {
+      animation: none;
+      opacity: 0;
+    }
   }
 
   /* A slowly turning ring of signal and live colors around the initials. */

@@ -16,6 +16,8 @@ All text is a working draft. Abdullah reviews the final wording on the built sit
 ## 0. Ground rules from Abdullah
 
 - **No client names.** Don't name the consulting firm, its founder, the academy or the bookshop anywhere on the site. Describe them generically. A link to a live project is fine, so a visitor can open it. This repo is public, so the names stay out of these docs too.
+- **Modern Standard Arabic only, nothing Egyptian.** The audience is across the Arab world, not Egyptian: no dialect words, and no colloquial terms for things (say "بريد إلكتروني", not "إيميل"). (2026-11-30)
+- **Keep the hero general.** It never mentions a project, a client's tools or a number; it shows kinds of systems. Project details belong in the projects. Avoid claims that read as digs at other products (such as "no monthly subscription") and small interface details that mean little to a client (such as large type). (2026-11-30)
 - **Don't mention AI** as part of how the work is done.
 - **Education only in About.** The university, the department and the graduation year (2027, shown as "Class of 2027") appear in the About section and on the CV, nowhere else. The city is not stated. (The year was added on 2026-11-30.)
 - **No dates on experience or projects.** This is a portfolio, not a CV: durations don't help the reader. (2026-11-30)

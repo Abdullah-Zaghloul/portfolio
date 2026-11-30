@@ -37,7 +37,6 @@ project.stack: { ar: التقنيات, en: Stack }
 project.link: { ar: زيارة الموقع المباشر, en: Visit the live site }
 project.related: { ar: مشروع مرتبط, en: Related project }
 project.visual: { ar: صورة المشروع قريبًا, en: Project visual coming soon }
-project.mockup: { ar: رسم توضيحي ببيانات وهمية, en: Illustration with fictional data }
 
 # Tools strip above the projects: picking a tool lights up the projects built with it.
 # {n} is replaced with the number of projects.
@@ -54,8 +53,6 @@ experience.project: { ar: بالمشروع, en: Project-based }
 about.title: { ar: عني, en: About }
 about.principles: { ar: طريقة عملي, en: How I work }
 about.education: { ar: الدراسة, en: Education }
-about.university: { ar: الجامعة, en: University }
-about.department: { ar: قسمي, en: My department }
 about.graduation: { ar: دفعة, en: Class of }
 
 # Contact
@@ -63,7 +60,7 @@ contact.title: { ar: لنبدأ مشروعك, en: Let's start your project }
 contact.text:
   ar: أخبرني عن عملك، وعن المهمة التي تأخذ وقت فريقك.
   en: Tell me about your business and the task that takes up your team's time.
-contact.email: { ar: أرسل إيميل, en: Send an email }
+contact.email: { ar: أرسل بريدًا إلكترونيًا, en: Send an email }
 cv: { ar: تحميل السيرة الذاتية, en: Download CV }
 
 # Footer and the 404 page
