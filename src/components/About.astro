@@ -82,8 +82,8 @@ const path = [
     </p>
     {
       cv && (
-        <a href={asset(cv)} download class="inline-flex items-center gap-2 font-bold text-accent hover:underline">
-          <Icon name="lucide:download" size={18} />
+        <a href={asset(cv)} target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-bold text-accent hover:underline">
+          <Icon name="lucide:file-text" size={18} />
           {t("cv")}
         </a>
       )

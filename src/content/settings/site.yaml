@@ -17,7 +17,8 @@ contact:
   linkedin: https://www.linkedin.com/in/abdullah-zaghloul
   # github: https://github.com/Abdullah-Zaghloul
 
-# The CV buttons stay hidden until the new CVs are written (see docs/roadmap.md).
-cv: {}
-#   ar: CV_Abdullah_Zaghloul_AR.pdf
-#   en: CV_Abdullah_Zaghloul_EN.pdf
+# One English CV, shown on both language pages. The button opens the PDF in a new tab (no direct download).
+# Leave a language out to hide its CV button.
+cv:
+  ar: CV_Abdullah_Zaghloul_EN.pdf
+  en: CV_Abdullah_Zaghloul_EN.pdf

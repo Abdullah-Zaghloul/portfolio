@@ -43,8 +43,8 @@ const links = [
           </a>
           {
             cv && (
-              <a href={asset(cv)} download class="btn btn-ghost px-6 py-4">
-                <Icon name="lucide:download" />
+              <a href={asset(cv)} target="_blank" rel="noopener" class="btn btn-ghost px-6 py-4">
+                <Icon name="lucide:file-text" />
                 {t("cv")}
               </a>
             )

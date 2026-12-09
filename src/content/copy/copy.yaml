@@ -63,7 +63,7 @@ contact.text:
   ar: أخبرني عن عملك، وعن المهمة التي تأخذ وقت فريقك.
   en: Tell me about your business and the task that takes up your team's time.
 contact.email: { ar: أرسل بريدًا إلكترونيًا, en: Send an email }
-cv: { ar: تحميل السيرة الذاتية, en: Download CV }
+cv: { ar: عرض السيرة الذاتية (بالإنجليزية), en: View CV }
 
 # Footer and the 404 page
 footer.top: { ar: إلى الأعلى, en: Back to top }
