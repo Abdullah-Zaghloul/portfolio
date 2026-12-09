@@ -21,14 +21,12 @@ const testimonial = data.testimonial && !(data.testimonial.placeholder && import
 // A project has an illustrated mockup when src/content/mockups/ has an entry with its id.
 const mockup = (await getCollection("mockups")).find((m) => m.id === project.id);
 const stack = data.stack.map(toolFor);
-const toolIds = [...new Set(stack.map((s) => s.id))].join(" ");
 const wide = data.featured;
 ---
 
 <article
   id={`project-${project.id}`}
   data-project
-  data-tools={toolIds}
   class:list={["glass bg-surface/50 p-6 md:p-8", wide && "md:col-span-2"]}
 >
   <h3 class="fold-head font-bold text-balance">
@@ -43,24 +41,6 @@ const wide = data.featured;
   </h3>
 
   <div id={`body-${project.id}`} class="fold-body">
-  {
-    wide && (
-      <div class="mb-8">
-        {mockup?.data.kind === "bookshop" ? (
-          <BookshopLive locale={locale} id={project.id} />
-        ) : mockup?.data.kind === "academy" ? (
-          <AcademyLive locale={locale} id={project.id} />
-        ) : mockup?.data.kind === "weekly" ? (
-          <WeeklyLive locale={locale} id={project.id} />
-        ) : (
-          <div class="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-line text-sm text-muted">
-            {t("project.visual")}
-          </div>
-        )}
-      </div>
-    )
-  }
-
   <div class:list={[wide && "grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12"]}>
     <div>
       <div class="orig-head">
@@ -113,7 +93,7 @@ const wide = data.featured;
     <ul class="flex flex-wrap gap-2" dir="ltr">
       {
         stack.map((s) => (
-          <li class="chip text-muted data-hit:border-signal data-hit:bg-signal data-hit:text-on-signal" data-tool={s.id}>
+          <li class="chip text-muted">
             <Icon name={s.icon} size={16} />
             {s.label}
           </li>
@@ -151,30 +131,33 @@ const wide = data.featured;
       }
     </div>
   </div>
+
+  {
+    wide && (
+      <div class="mt-10">
+        {mockup?.data.kind === "bookshop" ? (
+          <BookshopLive locale={locale} id={project.id} />
+        ) : mockup?.data.kind === "academy" ? (
+          <AcademyLive locale={locale} id={project.id} />
+        ) : mockup?.data.kind === "weekly" ? (
+          <WeeklyLive locale={locale} id={project.id} />
+        ) : (
+          <div class="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-line text-sm text-muted">
+            {t("project.visual")}
+          </div>
+        )}
+      </div>
+    )
+  }
   </div>
 </article>
 
 <style is:global>
-  /* The tools strip lights up the projects built with the picked tool and dims the rest. */
-  [data-project] {
-    scroll-margin-top: 5rem;
-    transition:
-      opacity 0.35s,
-      box-shadow 0.35s;
-  }
-  [data-project][data-dim] {
-    opacity: 0.35;
-  }
-  [data-project][data-lit] {
-    box-shadow:
-      0 0 0 1px var(--signal),
-      0 0 48px -12px var(--signal);
-  }
-</style>
-
-<style is:global>
   /* On a phone the projects fold: a head with the title, the summary and a clear "tap" button, and the rest opens on tap.
      Only a script turns this on (html.js-fold), so without JavaScript, and from the tablet size up, everything is shown. */
+  [data-project] {
+    scroll-margin-top: 5rem;
+  }
   .fold-head {
     display: none;
   }
@@ -267,7 +250,7 @@ const wide = data.featured;
       button.querySelector("[data-fold-label]")!.textContent = (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "";
     };
 
-    // Opening a project brings it to the top of the screen, so its picture is in full view and starts moving.
+    // Opening a project brings it to the top of the screen, so its text is the first thing the visitor reads.
     // Closing one keeps the part of the page the visitor is looking at where it was.
     const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const show = (card: HTMLElement, open: boolean) => {

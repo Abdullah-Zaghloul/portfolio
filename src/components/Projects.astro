@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import { getTranslations, type Locale } from "../i18n/ui";
 import ProjectCard from "./ProjectCard.astro";
 import Section from "./Section.astro";
-import ToolsStrip from "./ToolsStrip.astro";
 
 interface Props {
   locale: Locale;
@@ -15,7 +14,6 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
 ---
 
 <Section id="work" title={t("work.title")}>
-  <ToolsStrip locale={locale} projects={projects} />
   <div class="grid gap-6 md:grid-cols-2">
     {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
   </div>

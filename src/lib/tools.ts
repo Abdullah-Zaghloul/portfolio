@@ -1,5 +1,5 @@
 // Maps the tool names written in a project's `stack` to an icon and a group.
-// Two names can share one `id` (Cloudflare and Cloudflare Workers), so the tools strip counts them as one tool.
+// Two names can share one `id` (Cloudflare and Cloudflare Workers), so they count as one tool.
 // A name that isn't listed still works: it gets a generic icon and its own group.
 export interface Tool {
   id: string;

@@ -40,12 +40,6 @@ project.visual: { ar: صورة المشروع قريبًا, en: Project visual c
 project.open: { ar: اضغط لاستعراض المشروع, en: Tap to explore the project }
 project.close: { ar: إخفاء المشروع, en: Hide the project }
 
-# Tools strip above the projects: picking a tool lights up the projects built with it.
-# {n} is replaced with the number of projects.
-tools.title: { ar: بالأدوات التي أعمل بها, en: Built with these tools }
-tools.hint: { ar: اختر أداة لتعرف أي المشاريع بُنيت بها, en: Pick a tool to see which projects were built with it }
-tools.status: { ar: "المشاريع المضاءة: {n}", en: "Projects lit up: {n}" }
-
 # Experience
 experience.title: { ar: الخبرة, en: Experience }
 experience.remote: { ar: عن بُعد, en: Remote }

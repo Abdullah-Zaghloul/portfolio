@@ -104,7 +104,7 @@ Design decisions (2026-11-30), first pass (the palette and the hero circle below
 - **Palette:** was emerald and lemon yellow; replaced by ink blue (D14).
 - **Identity idea "signal":** the dot in the logo, the section titles, the timeline nodes and the cursor after the contact title are the same signal. Glass cards carried over from the Veracode reference. Every color is written once with `light-dark()` in `src/styles/global.css`.
 - **Motion:** only CSS and SVG, nothing continuous runs off screen, and reduced motion shows one still frame. The hero is a living scene that never stops (`HeroScene.astro`: a system core with tools orbiting it, three modules for what I build, signals running to the core, a tilt that follows the pointer), the headline rises in word by word, and the two mockups loop without stopping (`BookshopLive`, `AcademyLive`, sharing `FlowStage.astro` and `src/scripts/live.ts`; data in `src/content/mockups/`). Sections rise in as they scroll into view, icons draw themselves, and the experience timeline fills as you scroll. The weekly dashboard mockup is done (third pass below).
-- **Sections designed:** services (icon tiles and point chips), projects (tools strip, icon tiles for what was built, tool icons), experience (a timeline without dates, metric badges), about (statement, portrait placeholder with a turning ring, four principles with icons, education with the two logos), contact (a closing banner), footer. Every list is points, tiles or chips.
+- **Sections designed:** services (icon tiles and point chips), projects (icon tiles for what was built, tool icons), experience (a timeline without dates, metric badges), about (statement, portrait placeholder with a turning ring, four principles with icons, education with the two logos), contact (a closing banner), footer. Every list is points, tiles or chips.
 - **Logos:** the university's shield is drawn in code (`src/assets/logos/alexandria-university.svg`), the department mark is a trace of the supplied image (`sim.svg`). Both are plain SVG files loaded lazily.
 - **CV:** the old PDF was deleted from `public/`. A "Download CV" button is built in Contact and About and stays hidden until `cv` in `site.yaml` has files.
 - WhatsApp number changed to +201041737390 (`src/content/settings/site.yaml`).
@@ -116,7 +116,7 @@ Design:
 - [x] Define design tokens and component styles
 - [x] Prototype the hero and one featured project, with its illustrated mockup, for approval before the rest. The aim: calm and clear overall, with a few striking moments.
 - [x] Illustrated mockups drawn in code with fictional data: academy platform, warehouse screen receiving orders, weekly dashboard
-- [x] Tool icons on project cards, and the interactive tools strip ([content.md](content.md#4-services-srccontentservices))
+- [x] Tool icons on project cards. The interactive tools strip was removed on 2026-12-09 (see Phase 5 below).
 - [x] Every list designed as points or cards, never a plain paragraph (experience, education, projects)
 - [x] Design each section with the real content
 - [x] Review on mobile and desktop, in both languages and both themes (desktop, a 390 px emulated phone, and Abdullah's own review on 2026-11-30)
@@ -132,6 +132,11 @@ Design:
 - [x] Reduced-motion fallbacks (one still frame, nothing broken) and a performance check on Abdullah's real phone (2026-11-30: smooth)
 
 **Exit:** met on 2026-11-30. Animations are smooth on a real phone, and the only JavaScript added in this phase is the small script that folds the projects on a phone.
+
+After launch review (2026-12-09), on `add-cv`:
+- [x] English CV (`public/CV_Abdullah_Zaghloul_EN.pdf`), linked from About and Contact on both language pages. The button opens it in a new tab; the Arabic page labels it "(بالإنجليزية)". The Arabic CV is still to do.
+- [x] Each project card now reads content first (title, problem, result, what was built, stack, link) and the animated mockup comes last.
+- [x] The tools strip above the projects (pick a tool, the projects built with it light up) is removed, with its copy keys and styles. The tool icons on each card stay.
 
 ## Phase 6 — Launch on Cloudflare
 

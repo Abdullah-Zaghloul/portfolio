@@ -52,7 +52,7 @@ Each role has a one-line summary and a list of achievements in the past tense, s
 
 In this order: management systems and portals; dashboards, reporting and automation; websites for organizations.
 
-- **Tools:** a logo marquee was considered and rejected as generic. Instead: real icons on each project card, and an interactive tools strip where picking a tool highlights the projects built with it. Designed in phase 4.
+- **Tools:** a logo marquee was considered and rejected as generic. Instead: real icons on each project card. (An interactive tools strip, where picking a tool highlighted the projects built with it, was built and then removed on 2026-12-09: it added clutter and no value.)
 
 ## 5. Projects (`src/content/projects/`)
 
