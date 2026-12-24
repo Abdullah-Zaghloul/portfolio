@@ -54,11 +54,11 @@ Temporary in this phase: the font, the colors, the OG image (`public/og.png`, En
 One review session with Abdullah after the build and right before the site is shared publicly: final wording, then the real assets in place of the placeholders.
 
 - [ ] Review the wording of every section and the site copy, in both languages, on the built site
-- [ ] Rewrite the CV in English and Arabic from the final wording (with the graduation year, 2027, written as "Class of 2027")
+- [x] CV: English only. No Arabic version (Abdullah, 2026-12-24)
 - [ ] Bookshop system: confirm it has been delivered, and whether a result line can say it's in use
 
 - [x] Profile photo for About (2026-11-30, see phase 4). Its background was cut out automatically, so check the edges at the review.
-- [ ] Founder's testimonial text for project 1. No placeholder text until it arrives (2026-12-24)
+- [x] Founder's testimonial: dropped, not needed (Abdullah, 2026-12-24)
 - [x] Portal screenshots, redrawn as a mockup with fictional data (the academy, bookshop and weekly dashboard mockups, phase 4)
 
 ## Phase 4 — Identity and design ✅
@@ -134,7 +134,7 @@ Design:
 **Exit:** met on 2026-11-30. Animations are smooth on a real phone, and the only JavaScript added in this phase is the small script that folds the projects on a phone.
 
 After launch review (2026-12-09), on `add-cv`:
-- [x] English CV (`public/CV_Abdullah_Zaghloul_EN.pdf`), linked from About and Contact on both language pages. The button opens it in a new tab; the Arabic page labels it "(بالإنجليزية)". The Arabic CV is still to do.
+- [x] English CV (`public/CV_Abdullah_Zaghloul_EN.pdf`), linked from About and Contact on both language pages. The button opens it in a new tab; the Arabic page labels it "(بالإنجليزية)".
 - [x] Each project card now reads content first (title, problem, result, what was built, stack, link) and the animated mockup comes last.
 - [x] The tools strip above the projects (pick a tool, the projects built with it light up) is removed, with its copy keys and styles. The tool icons on each card stay.
 

@@ -69,7 +69,7 @@ For each project: a one-line summary, the problem, what was built (as short poin
 ## 6. Proof
 
 - **Real figures:** about an hour saved on every weekly report and every video upload; the academy platform in use about four weeks after the first requirements meeting. No other numbers exist yet; don't add any.
-- **Testimonials belong to projects,** credited by role. The founder's quote for project 1 is deferred until before launch. Until the real quote arrives nothing is shown and no placeholder text is written (Abdullah, 2026-12-24).
+- **Testimonials belong to projects,** credited by role. There is no founder's quote on the academy project, and none is planned (Abdullah, 2026-12-24).
 - **Certificates:** none listed.
 
 ## 7. Contact and links
@@ -84,8 +84,8 @@ For each project: a one-line summary, the problem, what was built (as short poin
 
 - **Employer names are allowed in the CV** (Abdullah, 2026-12-24). The rule in section 0 still holds for the site's own text.
 - **The button opens `/cv/`**, a page that shows the CV, with a download button on it.
-- **Where it goes:** a "Download CV" button next to the WhatsApp button in Contact, and a quiet link under the education block in About. Both are built and hidden until `cv` in `site.yaml` has files. Not in the hero or the header: the hero's one action is WhatsApp, for clients. One PDF per language, chosen by the page's language.
-- The old `public/CV_Abdullah_Zaghloul.pdf` was deleted on 2026-11-30 (it was out of date and still reachable by its URL). Write the new CV in English and Arabic in the pre-launch session, after the final wording review. Education and the graduation year stay on the CV.
+- **Where it is:** a button in Contact and one under the text in About, not in the hero, whose one action is WhatsApp. One English CV serves both language pages; there is no Arabic CV, and none is planned (Abdullah, 2026-12-24).
+- The old `public/CV_Abdullah_Zaghloul.pdf` was deleted on 2026-11-30 (it was out of date and still reachable by its URL). Education and the graduation year stay on the CV.
 
 ## 9. Site copy
 
