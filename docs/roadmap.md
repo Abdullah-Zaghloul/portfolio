@@ -150,7 +150,7 @@ On branch `redesign-v2`, started 2026-12-24 at Abdullah's request: a stronger de
 - [x] Reviewed and approved by Abdullah (2026-12-24)
 - [x] The CV button opens a page of the site (`/cv/`, `CvPage.astro`) instead of the PDF, which some browsers download. The placeholder testimonial is gone
 - [x] Merged into `main` (2026-12-24)
-- [ ] A check on a real phone
+- [x] Checked by Abdullah on his real phone (2026-12-24)
 
 ## Phase 6 — Launch on Cloudflare
 

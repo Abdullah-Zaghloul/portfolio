@@ -82,6 +82,8 @@ For each project: a one-line summary, the problem, what was built (as short poin
 
 ## 8. CV
 
+- **Employer names are allowed in the CV** (Abdullah, 2026-12-24). The rule in section 0 still holds for the site's own text.
+- **The button opens `/cv/`**, a page that shows the CV, with a download button on it.
 - **Where it goes:** a "Download CV" button next to the WhatsApp button in Contact, and a quiet link under the education block in About. Both are built and hidden until `cv` in `site.yaml` has files. Not in the hero or the header: the hero's one action is WhatsApp, for clients. One PDF per language, chosen by the page's language.
 - The old `public/CV_Abdullah_Zaghloul.pdf` was deleted on 2026-11-30 (it was out of date and still reachable by its URL). Write the new CV in English and Arabic in the pre-launch session, after the final wording review. Education and the graduation year stay on the CV.
 
