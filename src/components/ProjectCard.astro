@@ -16,8 +16,7 @@ const { locale, project } = Astro.props;
 const { data } = project;
 const t = await getTranslations(locale);
 const related = data.related ? await getEntry(data.related) : undefined;
-// Placeholder quotes help with layout in development and never ship (docs/content.md, section 6).
-const testimonial = data.testimonial && !(data.testimonial.placeholder && import.meta.env.PROD) ? data.testimonial : undefined;
+const { testimonial } = data;
 // A project has an illustrated mockup when src/content/mockups/ has an entry with its id.
 const mockup = (await getCollection("mockups")).find((m) => m.id === project.id);
 const stack = data.stack.map(toolFor);

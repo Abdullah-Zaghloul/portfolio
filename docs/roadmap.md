@@ -58,7 +58,7 @@ One review session with Abdullah after the build and right before the site is sh
 - [ ] Bookshop system: confirm it has been delivered, and whether a result line can say it's in use
 
 - [x] Profile photo for About (2026-11-30, see phase 4). Its background was cut out automatically, so check the edges at the review.
-- [ ] Founder's testimonial text for project 1 (remove `placeholder: true`)
+- [ ] Founder's testimonial text for project 1. No placeholder text until it arrives (2026-12-24)
 - [x] Portal screenshots, redrawn as a mockup with fictional data (the academy, bookshop and weekly dashboard mockups, phase 4)
 
 ## Phase 4 — Identity and design ✅
@@ -138,7 +138,7 @@ After launch review (2026-12-09), on `add-cv`:
 - [x] Each project card now reads content first (title, problem, result, what was built, stack, link) and the animated mockup comes last.
 - [x] The tools strip above the projects (pick a tool, the projects built with it light up) is removed, with its copy keys and styles. The tool icons on each card stay.
 
-## Redesign v2 (in review)
+## Redesign v2 ✅
 
 On branch `redesign-v2`, started 2026-12-24 at Abdullah's request: a stronger design, motion, color and user experience. The wording is unchanged except for one new label (`nav.whatsapp`), and the fonts are the ones Abdullah chose (D13).
 
@@ -147,8 +147,10 @@ On branch `redesign-v2`, started 2026-12-24 at Abdullah's request: a stronger de
 - [x] A WhatsApp button always within reach: in the header on a wide screen, floating on a phone and tablet, hidden while another one is on screen
 - [x] A full-screen phone menu, and a theme switch that opens from its button
 - [x] Checked in both languages and themes, from 320 to 1920 px, with reduced motion and without JavaScript. Lighthouse mobile: Arabic 96, English 100 in Performance; 100 in Best Practices and SEO; CLS 0. Contrast is checked with axe in both languages and both themes, with motion at rest, because Lighthouse can catch a mockup message halfway through fading in
-- [ ] Abdullah's review, and a check on his real phone
-- [ ] Merge into `main` after his approval
+- [x] Reviewed and approved by Abdullah (2026-12-24)
+- [x] The CV button opens a page of the site (`/cv/`, `CvPage.astro`) instead of the PDF, which some browsers download. The placeholder testimonial is gone
+- [x] Merged into `main` (2026-12-24)
+- [ ] A check on a real phone
 
 ## Phase 6 — Launch on Cloudflare
 

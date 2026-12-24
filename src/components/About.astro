@@ -4,8 +4,8 @@ import type { CollectionEntry } from "astro:content";
 import photo from "../assets/photo/abdullah.webp";
 import simLogo from "../assets/logos/sim.svg";
 import universityLogo from "../assets/logos/alexandria-university.svg";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import { getTranslations, type Locale } from "../i18n/ui";
-import { asset } from "../lib/url";
 import Icon from "./Icon.astro";
 import Section from "./Section.astro";
 
@@ -34,7 +34,7 @@ const path = [
       <p class="text-xl leading-relaxed md:text-[1.7rem] md:leading-[1.6] rtl:leading-[1.9]">{home.about[locale]}</p>
       {
         cv && (
-          <a href={asset(cv)} target="_blank" rel="noopener" class="btn btn-ghost mt-8 self-start">
+          <a href={getRelativeLocaleUrl(locale, "cv/")} target="_blank" rel="noopener" class="btn btn-ghost mt-8 self-start">
             <Icon name="lucide:file-text" size={20} />
             {t("cv")}
           </a>

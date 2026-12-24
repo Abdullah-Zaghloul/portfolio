@@ -39,6 +39,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // The CV page is for people who follow the button, not for search results.
+      filter: (page) => !page.endsWith("/cv/"),
       i18n: { defaultLocale: "ar", locales: { ar: "ar", en: "en" } },
     }),
   ],

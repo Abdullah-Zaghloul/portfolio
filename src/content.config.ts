@@ -103,7 +103,6 @@ const projects = defineCollection({
         quote: localized,
         credit: localized,
         // Placeholder quotes are for layout only and never reach a production build.
-        placeholder: z.boolean().default(false),
       })
       .optional(),
   }),

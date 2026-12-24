@@ -169,7 +169,7 @@ Choices made while building Phase 3, within D1 to D8:
 
 ## D16 — Palette: cobalt areas and one moving color
 
-**Date:** 2026-12-24. **Status:** Proposed on `redesign-v2`, waiting for Abdullah's review.
+**Date:** 2026-12-24. **Status:** Accepted.
 
 **Context.** With D14 every section was the same dark navy card on a navy ground, so nothing stood out and the live mockups, the strongest proof on the site, looked dim. Abdullah asked for the best result possible in design, motion and color.
 
@@ -185,7 +185,7 @@ Choices made while building Phase 3, within D1 to D8:
 
 ## D17 — The route: the logo's Z is the hero and the page
 
-**Date:** 2026-12-24. **Status:** Proposed on `redesign-v2`, waiting for Abdullah's review.
+**Date:** 2026-12-24. **Status:** Accepted.
 
 **Context.** The logo is a Z drawn as a route between two points. The site did not use that idea anywhere else.
 

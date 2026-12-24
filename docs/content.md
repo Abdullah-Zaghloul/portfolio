@@ -69,7 +69,7 @@ For each project: a one-line summary, the problem, what was built (as short poin
 ## 6. Proof
 
 - **Real figures:** about an hour saved on every weekly report and every video upload; the academy platform in use about four weeks after the first requirements meeting. No other numbers exist yet; don't add any.
-- **Testimonials belong to projects,** credited by role. The founder's quote for project 1 is deferred until before launch. Until then a placeholder marked `placeholder: true` shows in development only and never in a production build.
+- **Testimonials belong to projects,** credited by role. The founder's quote for project 1 is deferred until before launch. Until the real quote arrives nothing is shown and no placeholder text is written (Abdullah, 2026-12-24).
 - **Certificates:** none listed.
 
 ## 7. Contact and links

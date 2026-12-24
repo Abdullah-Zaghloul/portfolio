@@ -1,0 +1,60 @@
+---
+// The CV as a page of the site. A link to the PDF itself is downloaded instead of opened by some browsers (Chrome on
+// Android always does), so the pages are shown as images and the PDF is one button away.
+// The images come from the PDF: run scripts/cv-pages.py after replacing it.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Base from "../layouts/Base.astro";
+import { getTranslations, type Locale } from "../i18n/ui";
+import { asset } from "../lib/url";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = await getTranslations(locale);
+const { name, cv } = (await getEntry("settings", "site"))!.data;
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/cv/*.webp", { eager: true });
+const pages = Object.keys(files)
+  .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+  .map((key) => files[key].default);
+---
+
+<Base locale={locale} title={`${t("cv.title")} | ${name[locale]}`} description={t("cv.title")} path="cv/" noindex>
+  <header class="field sticky top-0 z-10">
+    <div class="wrap flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
+      <a href={getRelativeLocaleUrl(locale)} class="inline-flex items-center gap-2.5 font-bold">
+        <Logo size={32} />
+        <span class="max-[379px]:sr-only">{name[locale]}</span>
+      </a>
+      {
+        cv[locale] && (
+          <a href={asset(cv[locale])} download class="btn btn-ghost px-4 py-1.5 text-sm">
+            <Icon name="lucide:download" size={18} />
+            {t("cv.download")}
+          </a>
+        )
+      }
+    </div>
+  </header>
+  <main id="main" class="mx-auto grid max-w-4xl gap-6 px-3 py-6 md:py-12">
+    <h1 class="sr-only">{t("cv.title")}</h1>
+    {
+      pages.map((page, i) => (
+        <Image src={page} alt={`${t("cv.title")} ${pages.length > 1 ? i + 1 : ""}`.trim()} widths={[800, 1200, page.width]} sizes="(min-width: 56rem) 872px, 100vw" loading={i ? "lazy" : "eager"} class="h-auto w-full rounded-lg bg-white shadow-xl" />
+      ))
+    }
+  </main>
+</Base>
+
+<style>
+  header {
+    --mark-bg: #fff;
+    --mark-fg: var(--field);
+  }
+</style>

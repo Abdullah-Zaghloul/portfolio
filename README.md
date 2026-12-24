@@ -28,7 +28,7 @@ All the text on the site is in `src/content/`, one YAML file per item. Every tex
 
 To add a new line of site copy, add its key to `src/i18n/keys.ts` and its text to `copy.yaml`.
 
-A project testimonial marked `placeholder: true` shows in development only and never in a production build.
+The CV button opens a page of the site (`/cv/`) that shows the PDF as images, because some browsers download a PDF instead of opening it. After replacing the PDF in `public/`, run `python scripts/cv-pages.py`.
 
 ## Deploy
 

@@ -39,6 +39,8 @@ export const copyKeys = [
   "contact.text",
   "contact.email",
   "cv",
+  "cv.title",
+  "cv.download",
   "footer.top",
   "404.title",
   "404.home",

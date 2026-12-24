@@ -25,11 +25,3 @@ result:
   en: The academy's team works in it every day, and it keeps growing from their feedback.
 stack: [Next.js, TypeScript, Supabase, PostgreSQL, Tailwind CSS, Cloudflare Workers, Google Workspace]
 related: academy-website
-testimonial:
-  placeholder: true
-  quote:
-    ar: "[نص مؤقت] حوّل عبدالله متطلباتنا إلى نظام يعمل عليه فريقنا كله، وكان واضحًا معنا في كل خطوة."
-    en: "[Placeholder] Abdullah turned our requirements into a system our whole team works in, and he was clear with us at every step."
-  credit:
-    ar: مؤسس أكاديمية دولية لتحفيظ القرآن الكريم
-    en: Founder, an international Quran academy

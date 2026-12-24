@@ -59,6 +59,8 @@ contact.text:
   en: Tell me about your business and the task that takes up your team's time.
 contact.email: { ar: أرسل بريدًا إلكترونيًا, en: Send an email }
 cv: { ar: عرض السيرة الذاتية (بالإنجليزية), en: View CV }
+cv.title: { ar: السيرة الذاتية, en: CV }
+cv.download: { ar: تحميل PDF, en: Download PDF }
 
 # Footer and the 404 page
 footer.top: { ar: إلى الأعلى, en: Back to top }
