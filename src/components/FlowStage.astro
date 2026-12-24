@@ -12,8 +12,8 @@ interface Props {
 const { kind, count, current, cols } = Astro.props;
 ---
 
-<figure data-live-mock={kind} data-count={count} data-current={current} class="m-0" style={cols ? `--cols:${cols}` : undefined}>
-  <div class="stage rounded-3xl border border-line p-4 md:p-8" aria-hidden="true">
+<figure data-live-mock={kind} data-count={count} data-current={current} class="flow m-0" style={cols ? `--cols:${cols}` : undefined}>
+  <div class="stage field p-4 md:p-10 lg:p-14" aria-hidden="true">
     <div class="stage-grid grid items-stretch gap-0">
       <slot name="from" />
       <div class="link">
@@ -28,24 +28,12 @@ const { kind, count, current, cols } = Astro.props;
 </figure>
 
 <style>
+  /* The bottom half of a project's sheet: a cobalt area edge to edge, with the two screens on it. */
   .stage {
-    background: var(--stage);
     position: relative;
   }
-  /* A faint dot grid, so the glass panels sit on something. */
-  .stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
-    background-size: 22px 22px;
-    opacity: 0.35;
-    mask-image: radial-gradient(70% 80% at 50% 40%, #000, transparent);
-    pointer-events: none;
-  }
-  .stage > * {
-    position: relative;
+  .stage :global(.panel) {
+    box-shadow: 0 2rem 3.5rem -2rem oklch(0.2 0.15 var(--hue) / 0.8);
   }
 
   /* The link between the two panels: vertical on a phone, horizontal from md up. */
@@ -57,21 +45,19 @@ const { kind, count, current, cols } = Astro.props;
     position: absolute;
     inset-block: 0;
     inset-inline-start: 50%;
-    width: 2px;
+    width: 6px;
     transform: translateX(-50%);
-    background: var(--line-strong);
-    opacity: 0.7;
+    background: rgb(255 255 255 / 0.25);
   }
   .link-dot {
     position: absolute;
     inset-inline-start: 50%;
     inset-block-start: 0;
-    width: 0.8rem;
-    height: 0.8rem;
-    margin-inline-start: -0.4rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-inline-start: -0.55rem;
     border-radius: 999px;
-    background: var(--signal);
-    box-shadow: 0 0 14px 2px color-mix(in srgb, var(--signal) 65%, transparent);
+    background: var(--move);
     opacity: 0;
   }
   /* Two fainter dots follow the first, so the signal leaves a short trail. */
@@ -97,7 +83,7 @@ const { kind, count, current, cols } = Astro.props;
     }
     100% {
       opacity: 0;
-      inset-block-start: calc(100% - 0.8rem);
+      inset-block-start: calc(100% - 1.1rem);
     }
   }
   @keyframes travel-x {
@@ -111,7 +97,7 @@ const { kind, count, current, cols } = Astro.props;
     }
     100% {
       opacity: 0;
-      inset-inline-start: calc(100% - 0.8rem);
+      inset-inline-start: calc(100% - 1.1rem);
     }
   }
   @media (min-width: 48rem) {
@@ -126,14 +112,14 @@ const { kind, count, current, cols } = Astro.props;
       inset-inline: 0;
       inset-block-start: 50%;
       width: auto;
-      height: 2px;
+      height: 6px;
       transform: translateY(-50%);
     }
     .link-dot {
       inset-inline-start: 0;
       inset-block-start: 50%;
       margin-inline-start: 0;
-      margin-top: -0.4rem;
+      margin-top: -0.55rem;
     }
     :global([data-live-mock][data-flow]) .link-dot {
       animation-name: travel-x;

@@ -21,142 +21,198 @@ const testimonial = data.testimonial && !(data.testimonial.placeholder && import
 // A project has an illustrated mockup when src/content/mockups/ has an entry with its id.
 const mockup = (await getCollection("mockups")).find((m) => m.id === project.id);
 const stack = data.stack.map(toolFor);
+// A featured project takes the full width and ends in its live mockup.
 const wide = data.featured;
 ---
 
-<article
-  id={`project-${project.id}`}
-  data-project
-  class:list={["glass bg-surface/50 p-6 md:p-8", wide && "md:col-span-2"]}
->
-  <h3 class="fold-head font-bold text-balance">
-    <button type="button" aria-expanded="false" aria-controls={`body-${project.id}`} data-fold-toggle data-open-label={t("project.open")} data-close-label={t("project.close")}>
-      <span class="text-xl">{data.title[locale]}</span>
-      <span class="mt-2 block text-base font-normal text-muted">{data.summary[locale]}</span>
-      <span class="fold-cta mt-4" aria-hidden="true">
-        <span data-fold-label>{t("project.open")}</span>
-        <Icon name="lucide:chevron-down" size={20} class="fold-chevron" />
-      </span>
-    </button>
-  </h3>
+<article id={`project-${project.id}`} data-project class:list={["relative min-w-0", wide && "md:col-span-2"]}>
+  {wide && <span class="stop at-end top-9 md:top-14" data-stop="node" aria-hidden="true"></span>}
+  <div class:list={["project sheet h-full overflow-hidden", wide && "wide"]}>
+    <h3 class="fold-head p-6 text-balance">
+      <button type="button" aria-expanded="false" aria-controls={`body-${project.id}`} data-fold-toggle data-open-label={t("project.open")} data-close-label={t("project.close")}>
+        <span class="block text-2xl leading-snug">{data.title[locale]}</span>
+        <span class="mt-3 block text-base font-normal text-muted">{data.summary[locale]}</span>
+        <span class="fold-cta mt-5" aria-hidden="true">
+          <span data-fold-label>{t("project.open")}</span>
+          <Icon name="lucide:chevron-down" size={20} class="fold-chevron" />
+        </span>
+      </button>
+    </h3>
 
-  <div id={`body-${project.id}`} class="fold-body">
-  <div class:list={[wide && "grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12"]}>
-    <div>
-      <div class="orig-head">
-        <h3 class:list={["font-bold text-balance", wide ? "text-2xl md:text-3xl" : "text-xl"]}>{data.title[locale]}</h3>
-        <p class="mt-3 text-lg text-muted">{data.summary[locale]}</p>
+    <div id={`body-${project.id}`} class="fold-body">
+      <div class:list={["body px-6 pb-8 md:p-10", wide && "lg:p-14"]}>
+        <div class:list={["orig-head", wide && "lg:grid lg:grid-cols-2 lg:items-end lg:gap-16"]}>
+          <h3 class:list={["text-balance", wide ? "text-3xl leading-tight md:text-[2.75rem] md:leading-[1.12] rtl:md:text-[2.4rem] rtl:md:leading-[1.4]" : "text-2xl leading-snug"]}>{data.title[locale]}</h3>
+          <p class="mt-4 text-lg text-muted lg:mt-0">{data.summary[locale]}</p>
+        </div>
+
+        {/* From the problem to the result: two ends of one short route. */}
+        {(data.problem || data.result) && (
+          <dl class:list={["change", wide && "wide", data.problem && data.result && "both"]}>
+            {data.problem && (
+              <div>
+                <dt>{t("project.problem")}</dt>
+                <dd class="text-muted">{data.problem[locale]}</dd>
+              </div>
+            )}
+            {data.result && (
+              <div class="result">
+                <dt>{t("project.result")}</dt>
+                <dd class="font-bold">{data.result[locale]}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+
+        <div class:list={["mt-10", wide && "lg:grid lg:grid-cols-[11rem_1fr] lg:gap-10"]}>
+          <h4 class="text-lg font-bold">{t("project.built")}</h4>
+          <ul class:list={["mt-4 grid gap-x-12 gap-y-4", wide && "md:grid-cols-2 lg:mt-0"]}>
+            {data.built.map((b) => (
+              <li class="flex items-start gap-3.5">
+                <Icon name={`lucide:${b.icon ?? "check"}`} size={22} class="mt-0.5 shrink-0 text-accent" />
+                <span>{b[locale]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-10">
+          <h4 class="sr-only">{t("project.stack")}</h4>
+          <ul class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted rtl:justify-end" dir="ltr">
+            {stack.map((s) => (
+              <li class="inline-flex items-center gap-2">
+                <Icon name={s.icon} size={18} />
+                {s.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {testimonial && (
+          <figure class="mt-10 max-w-3xl">
+            <blockquote class="text-xl font-bold">{testimonial.quote[locale]}</blockquote>
+            <figcaption class="mt-2 text-muted">{testimonial.credit[locale]}</figcaption>
+          </figure>
+        )}
+
+        <div class="mt-8 grid justify-items-start gap-5 empty:hidden">
+          {data.link && (
+            <a href={data.link} target="_blank" rel="noopener" class="btn btn-primary max-w-full flex-wrap gap-y-0">
+              {t("project.link")}
+              <span class="font-normal" dir="ltr">{new URL(data.link).host}</span>
+              <Icon name="lucide:arrow-up-right" size={18} class="rtl:-scale-x-100" />
+            </a>
+          )}
+          {related && (
+            <a href={`#project-${related.id}`} class="text-muted hover:text-text">
+              {t("project.related")}: <span class="font-bold underline decoration-line-strong decoration-2 underline-offset-4">{related.data.title[locale]}</span>
+            </a>
+          )}
+        </div>
       </div>
 
-      {
-        data.problem && (
-          <div class="mt-6 border-s-2 border-line-strong ps-4">
-            <p class="text-sm font-bold">{t("project.problem")}</p>
-            <p class="mt-1 text-muted">{data.problem[locale]}</p>
-          </div>
-        )
-      }
-      {
-        data.result && (
-          <div class="mt-6 border-s-2 border-live ps-4">
-            <p class="text-sm font-bold">{t("project.result")}</p>
-            <p class="mt-1">{data.result[locale]}</p>
-          </div>
-        )
-      }
-    </div>
-
-    <div class:list={[!wide && "mt-6"]}>
-      <p class="mb-3 text-sm font-bold">{t("project.built")}</p>
-      <ul class:list={["grid gap-3", wide && "sm:grid-cols-2"]}>
-        {
-          data.built.map((b) => (
-            <li
-              class:list={[
-                "flex items-start gap-3",
-                wide && "rounded-xl border border-line bg-bg/40 p-4 [&:last-child:nth-child(odd)]:sm:col-span-2",
-              ]}
-            >
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-accent/12 text-accent">
-                <Icon name={`lucide:${b.icon ?? "check"}`} size={18} />
-              </span>
-              <span class="pt-1">{b[locale]}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
-
-  <div class="mt-8 border-t border-line pt-6">
-    <p class="sr-only">{t("project.stack")}</p>
-    <ul class="flex flex-wrap gap-2" dir="ltr">
-      {
-        stack.map((s) => (
-          <li class="chip text-muted">
-            <Icon name={s.icon} size={16} />
-            {s.label}
-          </li>
-        ))
-      }
-    </ul>
-
-    {
-      testimonial && (
-        <figure class="mt-6 border-s-2 border-accent ps-4">
-          <blockquote class="text-lg">{testimonial.quote[locale]}</blockquote>
-          <figcaption class="mt-2 text-sm text-muted">{testimonial.credit[locale]}</figcaption>
-        </figure>
-      )
-    }
-
-    <div class="mt-6 grid justify-items-start gap-4 empty:hidden">
-      {
-        data.link && (
-          <a href={data.link} target="_blank" rel="noopener" class="btn btn-primary shine px-6 py-3.5 text-lg">
-            <Icon name="lucide:globe" size={20} />
-            {t("project.link")}
-            <span class="font-normal opacity-75" dir="ltr">{new URL(data.link).host}</span>
-            <Icon name="lucide:arrow-up-right" size={18} class="rtl:-scale-x-100" />
-          </a>
-        )
-      }
-      {
-        related && (
-          <a href={`#project-${related.id}`} class="inline-flex items-center gap-2 text-sm text-muted hover:text-text">
-            <Icon name="lucide:link-2" size={16} />
-            {t("project.related")}: <span class="font-bold underline-offset-4 hover:underline">{related.data.title[locale]}</span>
-          </a>
-        )
-      }
-    </div>
-  </div>
-
-  {
-    wide && (
-      <div class="mt-10">
-        {mockup?.data.kind === "bookshop" ? (
+      {wide && (
+        mockup?.data.kind === "bookshop" ? (
           <BookshopLive locale={locale} id={project.id} />
         ) : mockup?.data.kind === "academy" ? (
           <AcademyLive locale={locale} id={project.id} />
         ) : mockup?.data.kind === "weekly" ? (
           <WeeklyLive locale={locale} id={project.id} />
-        ) : (
-          <div class="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-line text-sm text-muted">
-            {t("project.visual")}
-          </div>
-        )}
-      </div>
-    )
-  }
+        ) : null
+      )}
+    </div>
   </div>
 </article>
+
+<style>
+  .project {
+    border-radius: 1.75rem;
+  }
+  .wide {
+    border-radius: 2rem;
+  }
+
+  /* Problem and result. When a project has both, a line runs from the one to the other and ends in the moving color. */
+  .change {
+    --dot: 0.85rem;
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2.25rem;
+  }
+  .both > div {
+    position: relative;
+    padding-inline-start: 1.75rem;
+  }
+  .both > div::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.45em;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    border: 3px solid var(--line-strong);
+  }
+  .both > .result::before {
+    border-color: var(--move);
+    background: var(--move);
+  }
+  .both > div:first-child::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--dot) / 2 - 1.5px);
+    top: calc(0.45em + var(--dot));
+    bottom: calc(-1.75rem - 0.45em);
+    width: 3px;
+    background: linear-gradient(to bottom, var(--line-strong), var(--move));
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin-top: 0.35rem;
+  }
+  @media (min-width: 64rem) {
+    .change.wide {
+      margin-top: 3rem;
+      border-radius: 0;
+    }
+    .change.wide.both {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .change.wide > div {
+      max-width: 40rem;
+    }
+    .change.wide.both > div {
+      padding: 2rem 0 0;
+    }
+    .change.wide.both > div::before {
+      top: 0;
+    }
+    .change.wide.both > div:first-child {
+      max-width: none;
+      padding-inline-end: 2rem;
+    }
+    .change.wide.both > div:first-child::after {
+      inset-inline: var(--dot) -4rem;
+      top: calc(var(--dot) / 2 - 1.5px);
+      bottom: auto;
+      width: auto;
+      height: 3px;
+      background: linear-gradient(to right, var(--line-strong), var(--move));
+    }
+    :global([dir="rtl"]) .change.wide.both > div:first-child::after {
+      background: linear-gradient(to left, var(--line-strong), var(--move));
+    }
+  }
+</style>
 
 <style is:global>
   /* On a phone the projects fold: a head with the title, the summary and a clear "tap" button, and the rest opens on tap.
      Only a script turns this on (html.js-fold), so without JavaScript, and from the tablet size up, everything is shown. */
   [data-project] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 1.5rem;
   }
   .fold-head {
     display: none;
@@ -172,8 +228,10 @@ const wide = data.featured;
       display: none;
     }
     :root.js-fold [data-project][data-open] .fold-body {
-      margin-top: 1.5rem;
       animation: unfold 0.7s var(--ease-out) both;
+    }
+    :root:not(.js-fold) .body {
+      padding-top: 1.5rem;
     }
     .fold-head button {
       display: block;
@@ -187,8 +245,8 @@ const wide = data.featured;
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.8rem 1.1rem;
-      border-radius: 0.9rem;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
       font-size: 1rem;
       font-weight: 700;
       color: var(--on-signal);
@@ -202,7 +260,7 @@ const wide = data.featured;
     [data-project][data-open] .fold-cta {
       color: var(--text);
       background: transparent;
-      border: 1.5px solid var(--line-strong);
+      box-shadow: inset 0 0 0 2px var(--line-strong);
       animation: none;
     }
     [data-project][data-open] .fold-chevron {

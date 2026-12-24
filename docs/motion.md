@@ -7,12 +7,12 @@ The aim, from [brief.md](brief.md): a few memorable, orchestrated moments, not e
 ## 1. Rules that always hold
 
 1. **Content comes first.** Without JavaScript, or with reduced motion, every word and picture is visible and in its final state. Scripts only switch the effects on (the `js-reveal` class in `Section.astro` is the pattern).
-2. **Reduced motion shows one still frame.** The global rule in `global.css` shortens every animation to one frame in its end state. Any new animation must look right in that frame, and scroll-linked effects must not run at all.
+2. **Reduced motion shows one still frame.** The global rule in `global.css` shortens every animation to one frame in its end state. Any new animation must look right in that frame, and scroll-linked effects must not run at all (the route is simply there, finished).
 3. **Only `transform` and `opacity`** move on screen (plus SVG stroke offsets and `box-shadow` for the ring pulses). Never animate width, height, top or left.
 4. **Nothing runs off screen.** Looping scenes pause when they leave the viewport (`live.ts`, `HeroScene.astro`).
 5. **Motion means something.** The signal idea ([D14](decisions.md)): a ring or a packet means "something is live or just arrived". Do not use it as decoration on static things.
 6. **Logical directions.** In Arabic, slides and fills start from the right. Use logical properties and the `dir` of the page, never a fixed left or right.
-7. **Budget.** Total JavaScript on the home page stays under 50 KB gzipped (today about 2.8 KB). A library is added only with its reason in decisions.md ([D8](decisions.md)).
+7. **Budget.** Total JavaScript on the home page stays under 50 KB gzipped (today about 5 KB). A library is added only with its reason in decisions.md ([D8](decisions.md)).
 
 ## 2. Timing and easing (what the code already uses)
 
@@ -31,20 +31,16 @@ Stagger is always 90 ms per item, and no group staggers longer than about 0.7 s 
 
 ## 3. The moments
 
-Existing, kept as they are:
+Rewritten on 2026-12-24 for the `redesign-v2` branch (D17). The route is the one big moment; everything else stays quiet.
 
-- **Opening:** the logo draws its route and the ring goes out; the headline rises word by word; the hero scene starts its loop.
-- **Hero scene:** one 9 s loop of systems working as one, with a small pointer tilt on devices that hover.
-- **Three live mockups** (bookshop, academy, weekly dashboard): loops that start when visible.
-- **Section arrival:** the title dot sends a ring, the content rises, icons draw.
-- **Experience and education:** the line fills as you scroll (CSS `animation-timeline: view()`), nodes ring.
+1. **Opening.** The headline rises word by word while the Z draws itself and each system pops up as the line reaches it. Then a packet leaves every 4 s and each system answers as it passes.
+2. **The route.** The scroll draws one line from the hero to the WhatsApp button. It sweeps across between sections and lights each station it reaches. At the end it fills the button (`Route.astro`, `Contact.astro`).
+3. **Service pictures.** A small loop for each service (`ServiceScene.astro`): pages of a portal, a dashboard refreshing, a website changing language.
+4. **Three live mockups** (bookshop, academy, weekly dashboard): loops that start when visible, on a cobalt stage.
+5. **Photo and education.** The Z draws behind the photo, and the education line runs from the university to the department.
+6. **Theme switch.** The new theme opens as a circle from the button (View Transitions; without support it simply switches).
 
-Proposed for phase 5 (agreed by Abdullah on 2026-11-30; all four are built):
-
-1. **Hero to services hand-off (built 2026-11-30, simplified).** A thread of signal comes down out of the hero's empty space and is drawn by the scroll into the dot of the first section title, which then rings as it arrives (`thread` prop of `Section.astro`, used by Services). It is anchored to the dot, so it lands exactly in both languages and every width. The first idea, the scene's own packets continuing down, was dropped: the scene sits in the end column on desktop and above the text on phones, so there is no single place for the packets to land. Browsers without scroll-driven animation, and reduced motion, show the finished thread.
-2. **Projects fold on a phone (built 2026-11-30).** Each project is a compact head (title, summary and a filled "Tap to explore the project" button whose ring breathes and arrow nudges). Tapping opens it with a rise, brings it to the top of the screen, and closes the others, so its mockup is in full view and starts its loop. The first project starts open. From the tablet size up, and without JavaScript, everything is shown as before. Implemented with plain CSS and a small script in `ProjectCard.astro`.
-3. **Section title scrub (built 2026-11-30).** The rule after each section title is drawn by the scroll as the title comes up the screen (`animation-timeline: view()`, from the start side in both directions). Browsers without scroll-driven animation, and reduced motion, show the full line.
-4. **Contact close (built 2026-11-30).** The banner's lights and cursor now run only once the banner has been reached (they used to run from page load), and the WhatsApp button sends out the signal ring twice on arrival.
+Projects still fold on a phone. `data-reveal` is kept for a few items only, and loops marked `data-loop` stop off screen.
 
 Not planned: smooth-scroll libraries (D3), parallax on photos, page transitions between languages, cursor followers, animated counters outside the dashboard mockup.
 

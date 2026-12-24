@@ -143,7 +143,7 @@ Choices made while building Phase 3, within D1 to D8:
 
 ## D14 — Palette: ink blue, one hue number
 
-**Date:** 2026-11-30 (revised the same day). **Status:** Accepted. Replaces the first D14 (emerald-teal and lemon yellow).
+**Date:** 2026-11-30 (revised the same day). **Status:** Superseded by D16. Replaces the first D14 (emerald-teal and lemon yellow).
 
 **Context.** The first palette was emerald-teal with lemon yellow. Abdullah reviewed it and asked for the green and yellow to go: they felt tied to one project (the academy), and he wants an identity of his own. He likes blue.
 
@@ -159,10 +159,40 @@ Choices made while building Phase 3, within D1 to D8:
 
 ## D15 — The hero shows systems connected to each other
 
-**Date:** 2026-11-30. **Status:** Accepted.
+**Date:** 2026-11-30. **Status:** Superseded by D17.
 
 **Context.** The first hero was a circular orbit of tool icons around a core. Abdullah did not like the circle (it resembled the academy's own site) and found it too abstract. The second try was a working screen with sample numbers; he found it tied to specific projects (reports, sessions, uploads) and did not want a "sample data" caption.
 
 **Decision.** A picture of integration, as in the old drawing but clearer and not circular: a management portal and a website at the top, an automation layer in the middle, and a dashboard, a calendar and an inbox at the bottom, joined by wires with packets running along them. Each arrival reacts (bars grow, a slot fills, a tick lands). It names only kinds of systems, so it fits any client, and it shows no numbers, so there is nothing to caption as fictional. Labels are in `scene` in `src/content/home/home.yaml`. It stays CSS-only on one 9s loop, with a pointer tilt, paused off screen, and a finished still frame under reduced motion.
 
 **Reconsider if** the picture crowds the headline on phones.
+
+## D16 — Palette: cobalt areas and one moving color
+
+**Date:** 2026-12-24. **Status:** Proposed on `redesign-v2`, waiting for Abdullah's review.
+
+**Context.** With D14 every section was the same dark navy card on a navy ground, so nothing stood out and the live mockups, the strongest proof on the site, looked dim. Abdullah asked for the best result possible in design, motion and color.
+
+**Decision.**
+- The blue stays, but as a saturated cobalt that fills whole areas (`.field`): the hero, the stage of each mockup, the photo and the closing section. The rest of the page is a quiet ground, light or dark.
+- One warm orange, `--move`, only ever means "work is moving": the route, its packets and the station it has just reached. It is not used for ordinary buttons or text.
+- Cyan (`--live`) stays inside the mockups only, for "done" and "live".
+- The palette comes from three hue numbers in `global.css` (`--hue`, `--hue-move`, `--hue-live`). Components use the tokens, and `.field` and `.ground` change the tokens for everything inside them.
+
+**Why.** Blue is still Abdullah's choice and has no tie to a client. A full cobalt area is recognizable at a glance where a dark navy page is not, and a warm color kept for one meaning makes the route easy to follow.
+
+**Reconsider if** the cobalt feels too strong to Abdullah: lower the chroma of `--field` before changing the hue.
+
+## D17 — The route: the logo's Z is the hero and the page
+
+**Date:** 2026-12-24. **Status:** Proposed on `redesign-v2`, waiting for Abdullah's review.
+
+**Context.** The logo is a Z drawn as a route between two points. The site did not use that idea anywhere else.
+
+**Decision.**
+- The hero scene is that Z at full size, with a kind of system at each stop. It keeps the rules of D15: only kinds of systems, no project, no numbers.
+- One line leaves the last system, runs down the page from section to section, and ends in the WhatsApp button, which takes the line's color on arrival. Scrolling draws it. The line replaces the section dividers and the dot-and-rule titles.
+- `Route.astro` builds the line from the elements marked `data-stop`, so it follows the content in both languages and at any width. It is about 1.5 KB of our own script, with no library.
+- The rounded glass cards are gone, except for projects, which are the only thing presented as a sheet.
+
+**Reconsider if** the line distracts from reading on a real phone.

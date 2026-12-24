@@ -1,6 +1,6 @@
 ---
-// The mark: a Z drawn as a path with a node at each end, a signal travelling a route. It is the same drawing as
-// public/favicon.svg, colored with the site's tokens (--mark-bg, --mark-fg, --live in src/styles/global.css).
+// The mark: a Z drawn as a path with a node at each end: work travelling a route. The hero scene is this same Z at full size (D17). Same drawing
+// as public/favicon.svg, colored with the site's tokens (--mark-bg, --mark-fg, --move in src/styles/global.css).
 interface Props {
   size?: number;
 }
@@ -18,8 +18,6 @@ const { size = 32 } = Astro.props;
 <style>
   .bg {
     fill: var(--mark-bg);
-    stroke: var(--line-strong);
-    stroke-width: 1;
   }
   .route {
     fill: none;
@@ -33,7 +31,7 @@ const { size = 32 } = Astro.props;
   }
   .to,
   .ping {
-    fill: var(--live);
+    fill: var(--move);
   }
   /* The end node sends out a ring when the page opens, twice, like a signal arriving. */
   .ping {

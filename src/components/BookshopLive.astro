@@ -32,7 +32,7 @@ const fmt = (v: number) => v.toLocaleString("en");
 
 <FlowStage kind="bookshop" count={n} current={rest}>
   <!-- The shop's register -->
-  <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40">
+  <div slot="from" class="panel sheet ground flex flex-col overflow-hidden">
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
       <Icon name="lucide:store" size={18} class="text-accent" />
       {l("shop")}
@@ -73,7 +73,7 @@ const fmt = (v: number) => v.toLocaleString("en");
   </div>
 
   <!-- The warehouse screen -->
-  <div slot="to" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-warehouse>
+  <div slot="to" class="panel sheet ground flex flex-col overflow-hidden" data-warehouse>
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
       <Icon name="lucide:warehouse" size={18} class="text-accent" />
       {l("warehouse")}

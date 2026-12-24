@@ -9,6 +9,7 @@ import Footer from "./Footer.astro";
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
 import Projects from "./Projects.astro";
+import Route from "./Route.astro";
 import Services from "./Services.astro";
 
 interface Props {
@@ -23,8 +24,9 @@ const name = settings.name[locale];
 ---
 
 <Base locale={locale} title={t("meta.title")} description={home.subline[locale]} path="">
-  <Header locale={locale} name={name} />
-  <main id="main">
+  <Header locale={locale} name={name} whatsapp={settings.contact.whatsapp} />
+  <main id="main" class="relative">
+    <Route />
     <Hero locale={locale} home={home} settings={settings} />
     <Services locale={locale} />
     <Projects locale={locale} />

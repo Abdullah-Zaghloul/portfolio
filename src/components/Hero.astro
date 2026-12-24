@@ -17,31 +17,28 @@ const { available, note } = settings.availability;
 const words = home.headline[locale].split(" ");
 ---
 
-<section id="top" class="hero relative overflow-hidden">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pt-16 pb-24 md:pt-24 md:pb-32 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-12">
+<section id="top" class="field" data-field>
+  <div class="wrap relative z-1 grid items-center gap-14 pt-10 pb-20 md:pt-16 lg:min-h-[min(54rem,calc(100svh-4rem))] lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:gap-12 lg:pt-6 lg:pb-16">
     <div>
-      <p class="avail mb-10 inline-flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-full px-5 py-3 text-base font-bold md:text-lg" style={`--tone:var(${available ? "--live" : "--muted"})`}>
-        <span class="avail-dot" aria-hidden="true"></span>
+      <p class="mb-7 inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-bold md:text-lg">
+        <span class:list={["avail-dot", available && "on"]} aria-hidden="true"></span>
         {t(available ? "availability.on" : "availability.off")}
         {note?.[locale] && <span class="font-normal text-muted">{note[locale]}</span>}
       </p>
-      <h1 class="max-w-4xl text-[clamp(2.3rem,6.4vw,4.75rem)] leading-[1.08] text-balance rtl:text-[clamp(2.1rem,4.6vw,3.5rem)] rtl:leading-[1.4]">
+      <h1 class="text-[clamp(2.6rem,4.9vw,4.5rem)] leading-[1.06] text-balance rtl:text-[clamp(2.35rem,4.5vw,3.9rem)] rtl:leading-[1.4]">
         {words.map((word, i) => <><span class="w" style={`--i:${i}`}>{word}</span>{i < words.length - 1 && " "}</>)}
       </h1>
-      <p class="rise mt-8 max-w-2xl text-lg text-muted md:text-xl" style="--i:5">{home.subline[locale]}</p>
-      <div class="rise mt-10 flex flex-wrap gap-3" style="--i:7">
-        <a href={`https://wa.me/${settings.contact.whatsapp}`} target="_blank" rel="noopener" class="btn btn-primary shine">
-          <Icon name="brand:whatsapp" />
+      <p class="rise mt-7 max-w-xl text-lg text-muted md:text-xl md:leading-relaxed" style="--i:5">{home.subline[locale]}</p>
+      <div class="rise mt-9 flex flex-wrap gap-3" style="--i:7">
+        <a href={`https://wa.me/${settings.contact.whatsapp}`} target="_blank" rel="noopener" data-main-cta class="btn btn-primary shine px-7 py-3.5 text-lg max-[379px]:px-5 max-[379px]:text-base">
+          <Icon name="brand:whatsapp" size={22} />
           {t("hero.cta")}
         </a>
-        <a href="#work" class="btn btn-ghost">{t("hero.secondary")}</a>
+        <a href="#work" class="btn btn-ghost px-7 py-3.5 text-lg">{t("hero.secondary")}</a>
       </div>
     </div>
 
-    <div class="lg:-me-12">
-      <HeroScene locale={locale} scene={home.scene} />
-    </div>
+    <HeroScene locale={locale} scene={home.scene} />
   </div>
 </section>
 
@@ -62,48 +59,27 @@ const words = home.headline[locale].split(" ");
     }
   }
 
-
-  /* One quiet wash of color behind the headline, drifting slowly. */
-  .hero-glow {
-    animation: drift 18s ease-in-out infinite alternate;
-    position: absolute;
-    inset-block-start: -40%;
-    inset-inline-end: -10%;
-    width: 70rem;
-    max-width: 100%;
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, var(--glow), transparent);
-    pointer-events: none;
-  }
-  @keyframes drift {
-    to {
-      transform: translate(-6%, 8%) scale(1.08);
-    }
-  }
-
-  /* The availability badge: tinted with its own tone (the live color when available, muted when not), with a dot that sends out rings. */
-  .avail {
-    background: color-mix(in srgb, var(--tone) 12%, transparent);
-    border: 1.5px solid color-mix(in srgb, var(--tone) 55%, transparent);
-    box-shadow: 0 0 36px -10px color-mix(in srgb, var(--tone) 60%, transparent);
-  }
+  /* The availability dot: in the moving color with rings when I take work, quiet when I don't. */
   .avail-dot {
     position: relative;
     width: 0.8rem;
     height: 0.8rem;
     border-radius: 999px;
-    background: var(--tone);
+    background: var(--line-strong);
   }
-  .avail-dot::before,
-  .avail-dot::after {
+  .avail-dot.on {
+    background: var(--move);
+  }
+  .avail-dot.on::before,
+  .avail-dot.on::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--tone);
+    background: var(--move);
     animation: ring 2.6s ease-out infinite;
   }
-  .avail-dot::after {
+  .avail-dot.on::after {
     animation-delay: 1.3s;
   }
   @keyframes ring {
@@ -112,7 +88,7 @@ const words = home.headline[locale].split(" ");
       opacity: 0.55;
     }
     100% {
-      transform: scale(3.2);
+      transform: scale(3);
       opacity: 0;
     }
   }

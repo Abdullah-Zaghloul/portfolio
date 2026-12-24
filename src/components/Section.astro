@@ -2,117 +2,43 @@
 interface Props {
   id: string;
   title: string;
-  // Draws a line of signal rising out of the title's dot into the section above (used by the first section, to
-  // continue the hero's connected systems into the page).
-  thread?: boolean;
+  // Which side of the page the route runs down in this section. Alternating sides makes it sweep across between sections.
+  side?: "start" | "end";
 }
 
-const { id, title, thread = false } = Astro.props;
+const { id, title, side = "start" } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class="border-t border-line py-20 md:py-28">
-  <div class="mx-auto max-w-6xl px-4">
-    <div class="relative mb-12 md:mb-16">
-      {thread && <span class="thread" aria-hidden="true"></span>}
-      <header class="flex items-center gap-4" data-reveal>
-        <span class="mark size-3.5 shrink-0 rounded-full bg-signal" aria-hidden="true"></span>
-        <h2 id={`${id}-title`} class="text-3xl md:text-4xl">{title}</h2>
-        <span class="rule h-px flex-1 bg-line-strong" aria-hidden="true"></span>
-      </header>
+<section id={id} aria-labelledby={`${id}-title`} class="pb-20 md:pb-28">
+  <div class="wrap">
+    <div class="relative z-1 pt-28 md:pt-44">
+      <!-- The route crosses to this section's side here, in the space above the title. It is what divides the sections. -->
+      <span class:list={["via top-10 md:top-20", side === "end" && "at-end"]} data-stop="via" aria-hidden="true"></span>
+      <h2 id={`${id}-title`} class="title mb-12 text-[clamp(2.4rem,6vw,4.5rem)] leading-[1.1] text-balance md:mb-16 rtl:text-[clamp(2.1rem,5vw,3.75rem)] rtl:leading-[1.35]">{title}</h2>
+      <slot />
     </div>
-    <slot />
   </div>
 </section>
 
-<style>
-  /* The line after the title fades out towards the end of the row, in either direction. */
-  .rule {
-    mask-image: linear-gradient(to right, #000, transparent);
-  }
-  :global([dir="rtl"]) .rule {
-    mask-image: linear-gradient(to left, #000, transparent);
-  }
-  /* Where the browser can link animation to scrolling, the line is drawn by the scroll as the title comes up the screen. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .rule {
-        transform-origin: left center;
-        animation: draw-rule linear both;
-        animation-timeline: view();
-        animation-range: entry 10% entry 90%;
-      }
-      :global([dir="rtl"]) .rule {
-        transform-origin: right center;
-      }
-    }
-  }
-  /* The thread: from the middle of the dot (half the row up from the bottom of this wrapper) it rises into the space between
-     the hero and this section, brightest at the dot and fading out above. It stops short of the hero's buttons. */
-  .thread {
-    --up: 9rem;
-    position: absolute;
-    inset-inline-start: calc(0.4375rem - 1px);
-    bottom: 50%;
-    width: 2px;
-    height: var(--up);
-    border-radius: 1px;
-    background: linear-gradient(to top, var(--signal), transparent);
-    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--signal) 70%, transparent));
-    pointer-events: none;
-  }
-  @media (min-width: 768px) {
-    .thread {
-      --up: 12rem;
-    }
-  }
-  /* Where the browser can link animation to scrolling, the thread is drawn downward into the dot as the page scrolls down to it. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .thread {
-        transform-origin: top;
-        animation: draw-thread linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 40%;
-      }
-    }
-  }
-  @keyframes draw-thread {
-    from {
-      transform: scaleY(0);
-    }
-  }
-  @keyframes draw-rule {
-    from {
-      transform: scaleX(0);
-    }
-  }
-  /* The dot sends out a ring when its section arrives, like the logo in the header. */
-  :global(:root.js-reveal) [data-in] .mark {
-    animation: mark-ring 1.4s ease-out 0.3s 2;
-  }
-  @keyframes mark-ring {
-    0% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 70%, transparent);
-    }
-    100% {
-      box-shadow: 0 0 0 14px transparent;
-    }
-  }
-</style>
-
 <script>
-  // Turns on the reveal: elements marked data-reveal rise in as they scroll into view.
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.documentElement.classList.add("js-reveal");
-    const seen = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.setAttribute("data-in", "");
-          seen.unobserve(entry.target);
-        }),
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((el) => seen.observe(el));
+  if ("IntersectionObserver" in window) {
+    // Turns on the reveal: elements marked data-reveal rise in as they scroll into view.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-reveal");
+      const seen = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.setAttribute("data-in", "");
+            seen.unobserve(entry.target);
+          }),
+        { rootMargin: "0px 0px -8% 0px" },
+      );
+      document.querySelectorAll("[data-reveal]").forEach((el) => seen.observe(el));
+    }
+
+    // CSS loops (the hero, the service pictures) stop while they are off screen.
+    const loops = new IntersectionObserver((entries) => entries.forEach((e) => e.target.toggleAttribute("data-paused", !e.isIntersecting)));
+    document.querySelectorAll("[data-loop]").forEach((el) => loops.observe(el));
   }
 </script>

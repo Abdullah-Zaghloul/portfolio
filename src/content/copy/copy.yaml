@@ -17,6 +17,7 @@ nav.contact: { ar: تواصل, en: Contact }
 lang.switch: { ar: English, en: العربية }
 lang.switchLabel: { ar: Read this page in English, en: اقرأ هذه الصفحة بالعربية }
 theme.toggle: { ar: تبديل المظهر, en: Switch theme }
+nav.whatsapp: { ar: واتساب, en: WhatsApp }
 skip: { ar: تخطَّ إلى المحتوى, en: Skip to content }
 
 # Hero

@@ -12,6 +12,7 @@ export const copyKeys = [
   "lang.switchLabel",
   "theme.toggle",
   "skip",
+  "nav.whatsapp",
   "hero.cta",
   "hero.secondary",
   "availability.on",

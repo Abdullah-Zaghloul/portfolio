@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { getTranslations, type Locale } from "../i18n/ui";
 import Icon from "./Icon.astro";
 import Section from "./Section.astro";
+import ServiceScene from "./ServiceScene.astro";
 
 interface Props {
   locale: Locale;
@@ -13,26 +14,28 @@ const t = await getTranslations(locale);
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Section id="services" title={t("services.title")} thread>
-  <ul class="grid gap-5 md:grid-cols-3">
+<Section id="services" title={t("services.title")}>
+  <!-- Each service is a stop on the route: what it is, what is in it, and a small picture of it working. -->
+  <ul class="grid gap-16 md:gap-24">
     {
-      services.map(({ data }, i) => (
-        <li class="service glass flex flex-col bg-surface/50 p-7" data-reveal style={`--d:${i}`}>
-          <span class="tile grid size-14 place-items-center rounded-2xl text-accent">
-            <Icon name={`lucide:${data.icon}`} size={28} draw />
+      services.map(({ id, data }) => (
+        <li class="relative grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-20">
+          <span class="stop station" data-stop="node" aria-hidden="true">
+            <Icon name={`lucide:${data.icon}`} size={24} />
           </span>
-          <h3 class="mt-6 text-xl leading-snug text-balance">{data.title[locale]}</h3>
-          <p class="mt-3 text-muted">{data.text[locale]}</p>
-          <ul class="mt-6 flex flex-wrap gap-2 border-t border-line pt-6">
-            {
-              data.points.map((p) => (
-                <li class="chip text-muted">
-                  <Icon name="lucide:check" size={14} class="text-live" />
+          <div>
+            <h3 class="text-[1.75rem] leading-tight text-balance md:text-4xl md:leading-tight rtl:leading-snug">{data.title[locale]}</h3>
+            <p class="mt-4 max-w-xl text-lg text-muted">{data.text[locale]}</p>
+            <ul class="mt-6 grid max-w-xl gap-x-8 gap-y-2.5 sm:grid-cols-2">
+              {data.points.map((p) => (
+                <li class="flex items-start gap-2.5 font-bold">
+                  <Icon name="lucide:check" size={20} class="mt-1 shrink-0 text-accent" />
                   {p[locale]}
                 </li>
-              ))
-            }
-          </ul>
+              ))}
+            </ul>
+          </div>
+          <ServiceScene kind={id} />
         </li>
       ))
     }
@@ -40,25 +43,22 @@ const services = (await getCollection("services")).sort((a, b) => a.data.order -
 </Section>
 
 <style>
-  .service {
-    transition:
-      transform 0.35s var(--ease-out),
-      box-shadow 0.35s,
-      opacity 0.8s var(--ease-out);
+  .station {
+    top: 0.5rem;
   }
-  .service:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--signal) 35%, transparent);
+  .station :global(svg) {
+    display: none;
   }
-  .tile {
-    background: color-mix(in srgb, var(--signal) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--signal) 30%, transparent);
-    transition:
-      background-color 0.3s,
-      color 0.3s;
-  }
-  .service:hover .tile {
-    background: var(--signal);
-    color: var(--on-signal);
+  /* From the tablet up the gutter has room for the service's own icon in the stop. */
+  @media (min-width: 48rem) {
+    .station {
+      --size: 3.25rem;
+      top: 50%;
+      margin-top: -1.625rem;
+      color: var(--muted);
+    }
+    .station :global(svg) {
+      display: block;
+    }
   }
 </style>

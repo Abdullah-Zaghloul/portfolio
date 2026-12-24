@@ -28,231 +28,207 @@ const path = [
 ];
 ---
 
-<Section id="about" title={t("about.title")}>
-  <div class="grid items-center gap-12 lg:grid-cols-[1fr_19rem] lg:gap-16">
-    <p class="text-xl leading-relaxed text-balance md:text-2xl md:leading-relaxed" data-reveal>{home.about[locale]}</p>
+<Section id="about" title={t("about.title")} side="end">
+  <div class="grid items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-16">
+    <div class="flex flex-col justify-center">
+      <p class="text-xl leading-relaxed md:text-[1.7rem] md:leading-[1.6] rtl:leading-[1.9]">{home.about[locale]}</p>
+      {
+        cv && (
+          <a href={asset(cv)} target="_blank" rel="noopener" class="btn btn-ghost mt-8 self-start">
+            <Icon name="lucide:file-text" size={20} />
+            {t("cv")}
+          </a>
+        )
+      }
+    </div>
 
-    <!-- The photo has its background removed (src/assets/photo/), so it sits on a tinted disc inside a turning ring. -->
-    <div class="portrait relative mx-auto aspect-square w-full max-w-72 lg:order-last" data-reveal style="--d:1">
-      <span class="halo" aria-hidden="true"></span>
-      <span class="disc">
-        <Image src={photo} alt={name} widths={[288, 576, 864]} sizes="288px" loading="lazy" decoding="async" class="size-full object-cover" />
-      </span>
+    <!-- The photo has its background removed (src/assets/photo/), so it stands on the cobalt, in front of the logo's route. -->
+    <div class="portrait field relative mx-auto w-full max-w-[25rem]" data-reveal data-photo>
+      <svg viewBox="0 0 400 440" class="z" aria-hidden="true" fill="none">
+        <path d="M52 78H348L52 330H400" pathLength="1"></path>
+      </svg>
+      <Image src={photo} alt={name} widths={[400, 600, 880]} sizes="(min-width: 27rem) 400px, 90vw" loading="lazy" decoding="async" class="me" />
     </div>
   </div>
 
-  <h3 class="mt-20 mb-6 text-2xl">{t("about.principles")}</h3>
-  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <h3 class="mt-24 text-3xl md:mt-32 md:text-4xl">{t("about.principles")}</h3>
+  <ul class="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2 md:gap-y-14">
     {
-      home.principles.map((p, i) => (
-        <li class="principle glass bg-surface/50 p-6" data-reveal style={`--d:${i}`}>
-          <span class="grid size-11 place-items-center rounded-xl bg-signal/15 text-accent">
-            <Icon name={`lucide:${p.icon}`} size={22} draw />
-          </span>
-          <p class="mt-5 text-lg font-bold">{p.title[locale]}</p>
-          <p class="mt-2 text-muted">{p.text[locale]}</p>
+      home.principles.map((p) => (
+        <li class="grid grid-cols-[2.25rem_1fr] gap-x-4" data-reveal>
+          <Icon name={`lucide:${p.icon}`} size={30} class="mt-1 text-accent" draw />
+          <div>
+            <h4 class="text-xl font-bold md:text-2xl">{p.title[locale]}</h4>
+            <p class="mt-2 max-w-md text-lg text-muted">{p.text[locale]}</p>
+          </div>
         </li>
       ))
     }
   </ul>
 
-  <h3 class="mt-20 mb-6 text-2xl">{t("about.education")}</h3>
-  <!-- A path from the university down to my department: the line draws itself between the pins and each step shows up after the one above. The logo column has one width, so the three texts line up. -->
-  <ol class="edu glass w-fit max-w-full bg-surface/50 md:min-w-[26rem]" data-reveal>
+  <h3 class="mt-24 text-3xl md:mt-32 md:text-4xl">{t("about.education")}</h3>
+  <!-- A short route of its own: the university, the faculty, then my department, where it arrives. -->
+  <ol class="edu mt-10" data-reveal>
     {
       path.map((step, i) => (
         <li class:list={["step", step.mine && "mine"]} style={`--i:${i}`}>
           <span class="pin" aria-hidden="true"></span>
-          {step.logo ? (
-            <span class:list={["grid place-items-center justify-self-center rounded-2xl", step.mine ? "size-16 sm:size-20" : "size-14 sm:size-16", !step.bare && "bg-white p-2"]}>
-              <img src={step.logo.src} width={step.logo.width} height={step.logo.height} alt="" loading="lazy" decoding="async" class="max-h-full w-auto max-w-full" />
-            </span>
-          ) : (
-            <span aria-hidden="true"></span>
-          )}
-          <span class:list={["leading-snug", step.mine ? "text-xl font-bold md:text-2xl" : i === 0 ? "text-lg font-bold" : "text-lg text-muted"]}>{step.text[locale]}</span>
+          <span class="mark" aria-hidden="true">
+            {step.logo && (
+              <img src={step.logo.src} width={step.logo.width} height={step.logo.height} alt="" loading="lazy" decoding="async" class:list={[!step.bare && "rounded-2xl bg-white p-2"]} />
+            )}
+          </span>
+          <span class="leading-snug">
+            <span class="block text-xl font-bold text-balance">{step.text[locale]}</span>
+            {step.mine && <span class="mt-1 block text-lg text-muted">{t("about.graduation")} {home.graduation}</span>}
+          </span>
         </li>
       ))
     }
   </ol>
-  <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
-    <p class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 font-bold">
-      <Icon name="lucide:graduation-cap" size={20} class="text-accent" />
-      {t("about.graduation")} {home.graduation}
-    </p>
-    {
-      cv && (
-        <a href={asset(cv)} target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-bold text-accent hover:underline">
-          <Icon name="lucide:file-text" size={18} />
-          {t("cv")}
-        </a>
-      )
-    }
-  </div>
 </Section>
 
 <style>
-  .principle {
-    transition:
-      transform 0.35s var(--ease-out),
-      opacity 0.8s var(--ease-out);
+  .portrait {
+    aspect-ratio: 400 / 440;
+    border-radius: 2rem;
+    overflow: hidden;
   }
-  .principle:hover {
-    transform: translateY(-5px);
+  .z {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .z path {
+    stroke: var(--move);
+    stroke-width: 26;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    transition: stroke-dashoffset 1.6s var(--ease-travel) 0.35s;
+  }
+  :global(:root.js-reveal) .portrait:not([data-in]) .z path {
+    stroke-dashoffset: 1;
+  }
+  .portrait :global(.me) {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 100%;
+    transition: transform 0.9s var(--ease-out);
+  }
+  .portrait:hover :global(.me) {
+    transform: scale(1.03);
   }
 
-  /* The education path: a rail down the start edge with a pin on each step, and the last step ringed in the signal color.
-     Each row owns the piece of rail that reaches its pin from the row above (::before) and from it to the row below
-     (::after), so the rail always runs from the first pin to the last, whatever height the rows take. */
+  /* The education route: down the start side on a phone, across the page from the tablet up. Each step draws the piece of
+     line that reaches it from the one before, so the line always runs from the first pin to the last. */
   .edu {
-    --col: 4rem;
-    --gap: 1.75rem;
-    --rail: calc(-2rem - 1px);
-    position: relative;
+    --pin: 1.4rem;
+    --line: 5px;
     display: grid;
-    gap: var(--gap);
-    padding-block: 1.75rem;
-    padding-inline: 3.5rem 1.5rem;
-  }
-  @media (min-width: 640px) {
-    .edu {
-      --col: 5rem;
-    }
+    gap: 2.25rem;
   }
   .step {
     position: relative;
     display: grid;
-    grid-template-columns: var(--col) 1fr;
+    grid-template-columns: 4rem 1fr;
     align-items: center;
     gap: 1.25rem;
-    min-height: 3rem;
-  }
-  .step::before,
-  .step::after {
-    content: "";
-    position: absolute;
-    inset-inline-start: var(--rail);
-    width: 2px;
-    background: var(--line-strong);
-    transform-origin: top;
-  }
-  .step:first-child::before,
-  .step:last-child::after {
-    display: none;
-  }
-  .step::before {
-    top: calc(var(--gap) * -1);
-    height: calc(50% + var(--gap));
-  }
-  .step::after {
-    top: 50%;
-    bottom: 0;
-  }
-  .mine::before {
-    background: linear-gradient(to bottom, var(--line-strong), var(--signal));
+    min-height: 4rem;
+    padding-inline-start: 2.75rem;
   }
   .pin {
     position: absolute;
     z-index: 1;
-    inset-inline-start: calc(-2rem - 0.55rem);
-    top: 50%;
-    margin-top: -0.55rem;
-    width: 1.1rem;
-    height: 1.1rem;
+    inset-inline-start: 0;
+    top: calc(50% - var(--pin) / 2);
+    width: var(--pin);
+    height: var(--pin);
     border-radius: 50%;
     background: var(--bg);
-    border: 3px solid var(--line-strong);
+    border: 4px solid var(--move);
   }
   .mine .pin {
-    border-color: var(--signal);
-    background: var(--signal);
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--signal) 22%, transparent);
+    background: var(--move);
   }
-  /* The last pin keeps breathing: a ring leaves it and fades, over and over. */
-  .mine .pin::after {
+  .step:not(:first-child)::before {
     content: "";
     position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    border: 2px solid var(--signal);
-    animation: pin-ring 2.6s ease-out infinite;
+    inset-inline-start: calc(var(--pin) / 2 - 2.5px);
+    top: calc(-50% - 2.25rem);
+    height: calc(100% + 2.25rem);
+    width: 5px;
+    background: var(--move);
+    transform-origin: top;
+    transition: transform 0.6s var(--ease-travel) calc(0.2s + (var(--i) - 1) * 0.55s);
   }
-  @keyframes pin-ring {
-    0% {
-      transform: scale(1);
-      opacity: 0.8;
+  .mark {
+    display: grid;
+    place-items: center;
+  }
+  .step:nth-child(2) .mark {
+    display: none;
+  }
+  .step:nth-child(2) {
+    grid-template-columns: 1fr;
+  }
+  .mark img {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+  }
+  @media (min-width: 48rem) {
+    .edu {
+      grid-template-columns: 1fr 1fr 1.3fr;
+      gap: 0;
     }
-    100% {
-      transform: scale(3.2);
-      opacity: 0;
+    .step,
+    .step:nth-child(2) {
+      grid-template-columns: 1fr;
+      align-items: start;
+      align-content: start;
+      padding-inline: 0 2rem;
+      padding-top: 3.25rem;
+    }
+    .step:nth-child(2) .mark {
+      display: grid;
+    }
+    .pin {
+      top: 0;
+    }
+    .mark {
+      width: 5rem;
+      height: 5rem;
+    }
+    .mark img {
+      width: 5rem;
+      height: 5rem;
+    }
+    .step:not(:first-child)::before {
+      inset-inline: -100% auto;
+      top: calc(var(--pin) / 2 - 2.5px);
+      width: 100%;
+      height: 5px;
+      transform-origin: left;
+    }
+    :global([dir="rtl"]) .step:not(:first-child)::before {
+      transform-origin: right;
+    }
+    .mine:not(:first-child)::before {
+      inset-inline-start: -76.923%;
+      width: 76.923%;
     }
   }
-  .mine :global(img) {
-    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--signal) 55%, transparent));
+  :global(:root.js-reveal) .edu:not([data-in]) .step::before {
+    transform: scale(0, 1);
   }
-
-  /* Reveal: the rail draws down piece by piece while each row's content rises in after the one above. */
-  .step > * {
-    transition:
-      opacity 0.7s ease calc(0.3s + var(--i) * 0.35s),
-      transform 0.7s var(--ease-out) calc(0.3s + var(--i) * 0.35s);
-  }
-  .step::before,
-  .step::after {
-    transition: transform 0.35s ease-out;
-  }
-  .step::before {
-    transition-delay: calc(0.05s + var(--i) * 0.35s);
-  }
-  .step::after {
-    transition-delay: calc(0.3s + var(--i) * 0.35s);
-  }
-  :global(:root.js-reveal) .edu:not([data-in]) .step::before,
-  :global(:root.js-reveal) .edu:not([data-in]) .step::after {
-    transform: scaleY(0);
-  }
-  :global(:root.js-reveal) .edu:not([data-in]) .step > * {
-    opacity: 0;
-    transform: translateY(0.6rem);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mine .pin::after {
-      animation: none;
-      opacity: 0;
+  @media (max-width: 47.99rem) {
+    :global(:root.js-reveal) .edu:not([data-in]) .step::before {
+      transform: scale(1, 0);
     }
-  }
-
-  /* A slowly turning ring of signal and live colors around the photo. */
-  .halo {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, var(--signal), transparent 35%, var(--live) 60%, transparent 85%, var(--signal));
-    mask-image: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-    animation: turn 14s linear infinite;
-  }
-  @keyframes turn {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  /* The disc behind the cut-out: a soft glow of the identity colors, so the photo belongs to the page. */
-  .disc {
-    position: absolute;
-    inset: 7%;
-    overflow: hidden;
-    border-radius: 50%;
-    background:
-      radial-gradient(70% 70% at 50% 28%, var(--glow), transparent 75%),
-      color-mix(in srgb, var(--surface) 85%, var(--signal) 15%);
-    box-shadow: 0 18px 50px -18px color-mix(in srgb, var(--signal) 55%, transparent);
-  }
-  .disc :global(img) {
-    transform: scale(1.14);
-    transform-origin: 50% 28%;
-    transition: transform 0.9s var(--ease-out);
-  }
-  .portrait:hover .disc :global(img) {
-    transform: scale(1.2);
   }
 </style>

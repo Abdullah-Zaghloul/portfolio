@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 /*
-  Identity tokens. Idea: "signal". A deep ink-blue ground, one bright blue for actions, and a cyan that only ever
-  means "something is live right now". Every color is written once as light-dark(light value, dark value), so there
-  is no second block for the dark theme. The theme is chosen by color-scheme (system by default, data-theme overrides).
+  Identity (D16, D17): "the route". The logo is a route between two points, and so is the page. Cobalt is the identity
+  and fills whole areas (.field); one warm color, --move, only ever marks work that is moving: the route, its packets
+  and the station it has just reached. Every color is written once as light-dark(light value, dark value).
 */
 
-@theme {
+/* "inline" makes the utilities read the token where they are used, so .field and .ground can change it for a subtree. */
+@theme inline {
   --font-sans: var(--font-body);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -15,10 +16,11 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --color-accent-text: var(--accent-text);
   --color-signal: var(--signal);
   --color-on-signal: var(--on-signal);
   --color-live: var(--live);
+  --color-move: var(--move);
+  --color-on-move: var(--on-move);
 }
 
 :root {
@@ -39,48 +41,75 @@
   --font-body: var(--f-kufi), var(--f-familjen), system-ui, sans-serif;
 }
 
-/* The palette (D14). The whole palette comes from two hue numbers, so changing the site's color means changing
-   --hue (the blue) and, if wanted, --hue-live (the "live" accent). Hue is the angle on the color wheel:
-   25 red, 70 amber, 145 green, 200 cyan, 258 blue, 300 purple. Nothing else in the code names a color. */
+/* The palette (D16) comes from three hue numbers (the angle on the color wheel: 25 red, 45 orange, 145 green, 200 cyan,
+   264 cobalt, 300 purple). Nothing else in the code names a color. */
 :root {
-  --hue: 258;
-  --hue-live: 205;
+  --hue: 264; /* the identity */
+  --hue-move: 45; /* work that is moving */
+  --hue-live: 215; /* "done" and "live" inside the mockups of the systems */
 
   /* Motion (docs/motion.md): one curve for things that arrive, one for things that travel. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-travel: cubic-bezier(0.5, 0, 0.3, 1);
 
-  --bg: light-dark(oklch(0.975 0.012 var(--hue)), oklch(0.165 0.05 var(--hue)));
-  --surface: light-dark(#fff, oklch(0.215 0.055 var(--hue)));
-  --text: light-dark(oklch(0.2 0.05 var(--hue)), oklch(0.96 0.012 var(--hue)));
-  --muted: light-dark(oklch(0.45 0.045 var(--hue)), oklch(0.76 0.04 var(--hue)));
-  --line: light-dark(oklch(0.91 0.02 var(--hue)), oklch(0.29 0.06 var(--hue)));
-  --line-strong: light-dark(oklch(0.8 0.035 var(--hue)), oklch(0.42 0.08 var(--hue)));
-  /* The action color: buttons, marks, highlights. Deep on white, bright on the dark ground. */
-  --signal: light-dark(oklch(0.55 0.2 var(--hue)), oklch(0.78 0.13 var(--hue)));
-  --on-signal: light-dark(#fff, oklch(0.18 0.05 var(--hue)));
-  /* Text-sized accent: on white a deeper blue than the button, so small text stays readable. */
-  --accent: light-dark(oklch(0.46 0.19 var(--hue)), var(--signal));
-  --accent-text: var(--on-signal);
-  --live: light-dark(oklch(0.58 0.12 var(--hue-live)), oklch(0.82 0.12 var(--hue-live)));
-  --glow: light-dark(oklch(0.55 0.2 var(--hue) / 0.12), oklch(0.7 0.15 var(--hue) / 0.2));
-  /* The logo mark is the same in both themes: an ink square with a bright route. */
-  --mark-bg: oklch(0.18 0.05 var(--hue));
-  --mark-fg: oklch(0.78 0.13 var(--hue));
-  --stage-base: light-dark(oklch(0.94 0.02 var(--hue)), oklch(0.2 0.055 var(--hue)));
+  /* Layout: the page gutter, and where the route's rail runs inside it (measured from the edge of the content). */
+  --gutter: 1.5rem;
+  --rail: 0.75rem;
+  --route: 4px;
+
+  --field: light-dark(oklch(0.47 0.25 var(--hue)), oklch(0.44 0.235 var(--hue)));
+  --move: oklch(0.75 0.17 var(--hue-move));
+  --on-move: oklch(0.2 0.05 var(--hue));
+  --mark-bg: oklch(0.47 0.25 var(--hue));
+  --mark-fg: #fff;
+}
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 4rem;
+    --rail: 2.25rem;
+    --route: 6px;
+  }
 }
 
-/* Gradients built from the colors above. */
-:root {
-  --glass-fill: linear-gradient(150deg, light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.07)) -10%, light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0)) 80%);
-  --glass-edge: linear-gradient(240deg, light-dark(rgb(8 18 20 / 0.28), rgb(255 255 255 / 0.4)) -20%, light-dark(rgb(8 18 20 / 0.06), rgb(255 255 255 / 0.03)) 70%);
-  --stage: radial-gradient(80% 90% at 50% 0%, var(--glow), transparent 70%), var(--stage-base);
+/* The page's own ground. .ground brings these back for a card that sits inside a .field. */
+:root,
+.ground {
+  --bg: light-dark(oklch(0.975 0.008 var(--hue)), oklch(0.165 0.035 var(--hue)));
+  --surface: light-dark(#fff, oklch(0.215 0.042 var(--hue)));
+  --text: light-dark(oklch(0.2 0.06 var(--hue)), oklch(0.97 0.008 var(--hue)));
+  --muted: light-dark(oklch(0.45 0.045 var(--hue)), oklch(0.77 0.03 var(--hue)));
+  --line: light-dark(oklch(0.91 0.018 var(--hue)), oklch(0.3 0.045 var(--hue)));
+  --line-strong: light-dark(oklch(0.8 0.035 var(--hue)), oklch(0.43 0.06 var(--hue)));
+  /* The action color: buttons and highlights. White text on it in both themes. */
+  --signal: light-dark(oklch(0.47 0.25 var(--hue)), oklch(0.53 0.23 var(--hue)));
+  --on-signal: #fff;
+  /* Text-sized accent: readable on the ground in each theme. */
+  --accent: light-dark(oklch(0.45 0.24 var(--hue)), oklch(0.79 0.11 var(--hue)));
+  --live: light-dark(oklch(0.47 0.1 var(--hue-live)), oklch(0.82 0.12 var(--hue-live)));
+}
+.ground {
+  color: var(--text);
+}
+
+/* A cobalt area. Everything inside it recolors itself, because components only use the tokens. */
+.field {
+  --bg: var(--field);
+  --surface: oklch(0.53 0.235 var(--hue));
+  --text: #fff;
+  --muted: oklch(0.92 0.035 var(--hue));
+  --line: rgb(255 255 255 / 0.22);
+  --line-strong: rgb(255 255 255 / 0.5);
+  --signal: #fff;
+  --on-signal: oklch(0.4 0.22 var(--hue));
+  --accent: #fff;
+  background-color: var(--field);
+  color: var(--text);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
   }
   body {
     @apply bg-bg text-text font-sans antialiased;
@@ -122,73 +151,63 @@
 }
 
 /* Reveal on scroll. A script (Section.astro) turns it on, so without JavaScript, or with reduced motion,
-   everything is simply visible. Elements rise a little and fade in when they come into view. */
+   everything is simply visible. Used on few things only: the route is what moves on this page. */
 :root.js-reveal [data-reveal]:not([data-in]) {
   opacity: 0;
-  transform: translateY(1.5rem);
+  transform: translateY(1.25rem);
 }
 [data-reveal] {
   transition:
-    opacity 0.8s var(--ease-out),
-    transform 0.8s var(--ease-out);
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
   transition-delay: calc(var(--d, 0) * 90ms);
 }
-/* Outline icons draw themselves once, right after their card appears. */
-:root.js-reveal .draw :is(path, circle, rect, line, polyline, ellipse) {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+/* A loop marked data-loop runs only while it is on screen. */
+[data-loop][data-paused] :is(*, *::before, *::after) {
+  animation-play-state: paused !important;
 }
-:root.js-reveal [data-in] .draw :is(path, circle, rect, line, polyline, ellipse) {
-  animation: draw-icon 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  animation-delay: calc(var(--d, 0) * 90ms + 0.35s);
-}
-@keyframes draw-icon {
-  to {
-    stroke-dashoffset: 0;
-  }
+
+/* Switching the theme opens the new one as a circle from the button (Header.astro). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-bold transition-[background-color,filter,transform] duration-200;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3 font-bold transition-[background-color,color,border-color,transform] duration-200;
+    border: 2px solid transparent;
+  }
+  .btn:active {
+    transform: scale(0.97);
   }
   .btn-primary {
-    background: var(--signal);
+    background-color: var(--signal);
     color: var(--on-signal);
   }
   .btn-primary:hover {
-    filter: brightness(1.08);
+    background-color: color-mix(in oklab, var(--signal) 88%, var(--on-signal));
   }
   .btn-ghost {
-    border: 1px solid var(--line-strong);
+    border-color: var(--line-strong);
   }
   .btn-ghost:hover {
-    background: var(--surface);
+    border-color: var(--text);
   }
 
-  /* Glass card with a 1px gradient edge (carried over from the Veracode reference). */
-  .glass {
-    position: relative;
-    isolation: isolate;
+  /* An opaque sheet: a project, or a screen of one of the systems. */
+  .sheet {
+    background-color: var(--surface);
     border-radius: 1.25rem;
-    background: var(--glass-fill);
   }
-  .glass::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--glass-edge);
-    pointer-events: none;
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-  }
-
 
   /* A slow gloss that sweeps across a main button, again and again. */
   .shine {
@@ -199,23 +218,20 @@
     content: "";
     position: absolute;
     inset-block: 0;
-    inset-inline-start: -60%;
+    left: 0;
     width: 40%;
-    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent);
-    transform: skewX(-20deg);
-    animation: gloss 5s ease-in-out 1.5s infinite;
+    background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--on-signal) 28%, transparent), transparent);
+    transform: translateX(-160%) skewX(-20deg);
+    animation: gloss 5s ease-in-out 2.5s infinite;
   }
   @keyframes gloss {
-    0%,
-    55% {
-      inset-inline-start: -60%;
-    }
+    55%,
     100% {
-      inset-inline-start: 130%;
+      transform: translateX(330%) skewX(-20deg);
     }
   }
 
-  /* The pulsing "live" dot, used wherever something is happening right now. */
+  /* The pulsing "live" dot inside the mockups. */
   .live-dot {
     animation: live 2s ease-out infinite;
   }
@@ -229,7 +245,49 @@
     }
   }
 
-  .chip {
-    @apply inline-flex items-center gap-2 rounded-lg border border-line px-2.5 py-1 text-sm;
+  /* A station on the route: a dot on the rail that fills when the route reaches it (Route.astro sets data-on). */
+  .stop {
+    --size: 0.95rem;
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    inset-inline-start: calc(var(--rail) * -1 - var(--size) / 2);
+    border-radius: 50%;
+    background-color: var(--bg);
+    border: 3px solid var(--line-strong);
+    transition:
+      background-color 0.25s,
+      border-color 0.25s,
+      color 0.25s;
+  }
+  .stop.at-end {
+    inset-inline: auto calc(var(--rail) * -1 - var(--size) / 2);
+  }
+  .stop[data-on] {
+    background-color: var(--move);
+    border-color: var(--move);
+    color: var(--on-move);
+    animation: arrive-stop 0.9s ease-out;
+  }
+  @keyframes arrive-stop {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--move) 75%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 1.4rem transparent;
+    }
+  }
+  /* A point the route turns at. It has no picture of its own. */
+  .via {
+    position: absolute;
+    width: 0;
+    height: 0;
+    inset-inline-start: calc(var(--rail) * -1);
+  }
+  .via.at-end {
+    inset-inline: auto calc(var(--rail) * -1);
   }
 }

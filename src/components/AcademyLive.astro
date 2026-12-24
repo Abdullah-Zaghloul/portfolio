@@ -27,7 +27,7 @@ const burst = [0, 60, 120, 180, 240, 300];
 
 <FlowStage kind="academy" count={n} current={rest}>
   <!-- The team's enrollment board -->
-  <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40">
+  <div slot="from" class="panel sheet ground flex flex-col overflow-hidden">
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
       <Icon name="lucide:layout-dashboard" size={18} class="text-accent" />
       {labels.team[locale]}
@@ -59,7 +59,7 @@ const burst = [0, 60, 120, 180, 240, 300];
   </div>
 
   <!-- What parents receive -->
-  <div slot="to" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-parents>
+  <div slot="to" class="panel sheet ground flex flex-col overflow-hidden" data-parents>
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
       <Icon name="lucide:users" size={18} class="text-accent" />
       {labels.parents[locale]}
@@ -194,11 +194,11 @@ const burst = [0, 60, 120, 180, 240, 300];
   }
   .event[data-status="prev"] {
     order: 1;
-    opacity: 0.8;
+    opacity: 0.92;
   }
   .event[data-status="older"] {
     order: 2;
-    opacity: 0.55;
+    opacity: 0.88;
   }
   .event[data-fresh] {
     animation: arrive 0.8s var(--ease-out);

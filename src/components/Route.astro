@@ -1,0 +1,215 @@
+---
+// The route (D17): one line that leaves the last system in the hero, runs down the page from section to section and ends
+// in the WhatsApp button. Scrolling draws it. The markup only says where it goes: every element with data-stop is a point,
+// in page order, and the script joins them with straight legs and round corners, so it fits both languages and any width.
+//   data-stop="start"  where the line begins (the hero)
+//   data-stop="via"    a point it turns at
+//   data-stop="node"   a station: gets data-on once the line has reached it
+//   data-stop="end"    where it arrives; its nearest [data-arrive] gets data-on too
+// Without JavaScript there is no line and nothing is missing. With reduced motion the finished line is simply there.
+---
+
+<svg class="route" data-route aria-hidden="true" focusable="false">
+  <path class="track" data-track></path>
+  <path class="line" data-line></path>
+  <circle class="halo" data-halo r="9"></circle>
+</svg>
+
+<style>
+  /* Above the section backgrounds, below everything in them (sections put their content on z-index 1). */
+  .route {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+  }
+  path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .track {
+    stroke: oklch(0.65 0.08 var(--hue) / 0.35);
+    stroke-width: 2;
+  }
+  .line {
+    stroke: var(--move);
+    stroke-width: var(--route);
+  }
+  /* The tip of the line breathes, so it reads as moving even when the page is still. */
+  .halo {
+    fill: var(--move);
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+  .halo[data-on] {
+    opacity: 1;
+    animation: tip 1.8s ease-in-out infinite;
+  }
+  @keyframes tip {
+    50% {
+      scale: 0.7;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .halo {
+      r: 6px;
+    }
+  }
+</style>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>("[data-route]");
+  const main = svg?.parentElement;
+
+  if (svg && main && "ResizeObserver" in window) {
+    const line = svg.querySelector<SVGPathElement>("[data-line]")!;
+    const track = svg.querySelector<SVGPathElement>("[data-track]")!;
+    const halo = svg.querySelector<SVGCircleElement>("[data-halo]")!;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // The line as a list of points with their distance along it. Working it out here, instead of asking the browser with
+    // getPointAtLength, keeps this script out of the way while the page loads on a slow phone.
+    type Point = { x: number; y: number; len: number };
+    let points: Point[] = [];
+    let stops: { el: HTMLElement; at: number }[] = [];
+    let total = 0;
+    let drawn = 0;
+    let top = 0;
+    let frame = 0;
+    let last = 0;
+
+    // Joins the stops: down first, then across, with round corners.
+    const build = () => {
+      const box = main.getBoundingClientRect();
+      top = box.top + scrollY;
+      const marks = [...main.querySelectorAll<HTMLElement>("[data-stop]")]
+        .filter((el) => el.getClientRects().length)
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { el, x: Math.round(r.left + r.width / 2 - box.left), y: Math.round(r.top + r.height / 2 - box.top) };
+        });
+      if (marks.length < 2) return;
+
+      const corners = [{ x: marks[0].x, y: marks[0].y }];
+      for (const m of marks.slice(1)) {
+        const from = corners[corners.length - 1];
+        if (Math.abs(from.x - m.x) > 2 && Math.abs(from.y - m.y) > 2) corners.push({ x: from.x, y: m.y });
+        corners.push({ x: m.x, y: m.y });
+      }
+
+      points = [{ ...corners[0], len: 0 }];
+      const add = (x: number, y: number) => {
+        const p = points[points.length - 1];
+        points.push({ x, y, len: p.len + Math.hypot(x - p.x, y - p.y) });
+      };
+      let d = `M${corners[0].x} ${corners[0].y}`;
+      for (let i = 1; i < corners.length; i++) {
+        const [a, b, c] = [corners[i - 1], corners[i], corners[i + 1]];
+        const before = Math.hypot(b.x - a.x, b.y - a.y);
+        const after = c ? Math.hypot(c.x - b.x, c.y - b.y) : 0;
+        const r = Math.min(innerWidth < 768 ? 14 : 44, before / 2, after / 2);
+        // A corner is only rounded where the line really turns.
+        if (!c || r < 1 || (a.x === b.x && b.x === c.x)) {
+          d += `L${b.x} ${b.y}`;
+          add(b.x, b.y);
+          continue;
+        }
+        const [px, py] = [b.x + ((a.x - b.x) / before) * r, b.y + ((a.y - b.y) / before) * r];
+        const [qx, qy] = [b.x + ((c.x - b.x) / after) * r, b.y + ((c.y - b.y) / after) * r];
+        d += `L${px} ${py}Q${b.x} ${b.y} ${qx} ${qy}`;
+        add(px, py);
+        for (let t = 0.125; t <= 1; t += 0.125) {
+          const u = 1 - t;
+          add(u * u * px + 2 * u * t * b.x + t * t * qx, u * u * py + 2 * u * t * b.y + t * t * qy);
+        }
+      }
+      total = points[points.length - 1].len;
+      for (const path of [line, track]) {
+        path.setAttribute("d", d);
+        path.setAttribute("pathLength", `${total}`);
+      }
+      stops = marks.filter((m) => m.el.dataset.stop !== "via").map((m) => ({ el: m.el, at: Math.min(lengthAt(m.y, m.x), total - 2) }));
+      line.style.strokeDasharray = `${total}`;
+      wake();
+    };
+
+    // The distance along the line at height y. On a level stretch every point has that height: the one nearest to x is
+    // taken, and without an x the far end, so the line runs right across.
+    const lengthAt = (y: number, x?: number) => {
+      if (!points.length || points[0].y > y) return 0;
+      for (let i = points.length - 1; i > 0; i--) {
+        const [a, b] = [points[i - 1], points[i]];
+        if (a.y > y) continue;
+        if (b.y > a.y) return a.len + (b.len - a.len) * Math.min(1, (y - a.y) / (b.y - a.y));
+        if (x === undefined) return b.len;
+        const [low, high] = [Math.min(a.x, b.x), Math.max(a.x, b.x)];
+        if (a.y === y && x >= low && x <= high) return a.len + Math.abs(x - a.x);
+        if (a.y < y) return b.len;
+      }
+      return 0;
+    };
+
+    // How long the line should be: as far as the point about two thirds down the screen, and all of it at the page's end.
+    const wanted = () => {
+      if (calm.matches) return total;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const end = Math.min(1, scrollY / Math.max(1, max)) ** 6;
+      return lengthAt(scrollY - top + innerHeight * (0.66 + 0.34 * end));
+    };
+
+    const pointAt = (len: number) => {
+      const i = Math.max(1, points.findIndex((p) => p.len >= len));
+      const [a, b] = [points[i - 1], points[i]];
+      const t = b.len > a.len ? Math.min(1, (len - a.len) / (b.len - a.len)) : 1;
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    };
+
+    const paint = () => {
+      line.style.strokeDashoffset = `${total - drawn}`;
+      line.style.visibility = drawn > 1 ? "visible" : "hidden";
+      const tip = pointAt(drawn);
+      halo.setAttribute("cx", `${tip.x}`);
+      halo.setAttribute("cy", `${tip.y}`);
+      halo.toggleAttribute("data-on", drawn > 1 && drawn < total - 1 && !calm.matches);
+      for (const { el, at } of stops) {
+        if (el.dataset.stop === "start") continue;
+        const on = drawn >= at;
+        if (el.hasAttribute("data-on") === on) continue;
+        el.toggleAttribute("data-on", on);
+        if (el.dataset.stop === "end") el.closest("[data-arrive]")?.toggleAttribute("data-on", on);
+      }
+    };
+
+    // The line follows the scroll with a little ease, so it sweeps across the wide legs instead of jumping.
+    const tick = (now: number) => {
+      if (points.length < 2) return void (frame = 0);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const goal = wanted();
+      drawn = calm.matches ? goal : drawn + (goal - drawn) * (1 - Math.exp(-dt * 7));
+      const settled = Math.abs(goal - drawn) < 0.5;
+      if (settled) drawn = goal;
+      paint();
+      frame = settled ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    };
+
+    addEventListener("scroll", wake, { passive: true });
+    calm.addEventListener("change", wake);
+    // Anything that changes the page's height (fonts, folding a project, a rotated phone) moves the stops.
+    // Several changes in one frame are one rebuild.
+    let queued = 0;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(build);
+    }).observe(main);
+  }
+</script>

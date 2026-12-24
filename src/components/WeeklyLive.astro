@@ -45,7 +45,7 @@ const sheetRows = [rest - 4, rest - 3, rest - 2, rest - 1, rest];
 
 <FlowStage kind="weekly" count={1} current={rest} cols="minmax(15rem,0.62fr) 4rem 1.38fr">
   <!-- The script and the sheet it fills -->
-  <div slot="from" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-script>
+  <div slot="from" class="panel sheet ground flex flex-col overflow-hidden" data-script>
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
       <Icon name="lucide:refresh-cw" size={18} class="refresh text-accent" />
       {l("script")}
@@ -92,7 +92,7 @@ const sheetRows = [rest - 4, rest - 3, rest - 2, rest - 1, rest];
   </div>
 
   <!-- The one-page dashboard -->
-  <div slot="to" class="panel glass flex flex-col overflow-hidden bg-surface/40" data-dash data-cfg={config}>
+  <div slot="to" class="panel sheet ground flex flex-col overflow-hidden" data-dash data-cfg={config}>
     <div class="flex items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold">
       <Icon name="lucide:layout-dashboard" size={18} class="text-accent" />
       {l("dashboard")}

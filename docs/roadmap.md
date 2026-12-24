@@ -138,6 +138,18 @@ After launch review (2026-12-09), on `add-cv`:
 - [x] Each project card now reads content first (title, problem, result, what was built, stack, link) and the animated mockup comes last.
 - [x] The tools strip above the projects (pick a tool, the projects built with it light up) is removed, with its copy keys and styles. The tool icons on each card stay.
 
+## Redesign v2 (in review)
+
+On branch `redesign-v2`, started 2026-12-24 at Abdullah's request: a stronger design, motion, color and user experience. The wording is unchanged except for one new label (`nav.whatsapp`), and the fonts are the ones Abdullah chose (D13).
+
+- [x] New palette (D16) and "the route" as the idea of the whole page (D17), including the logo, favicon and share image
+- [x] Every section rebuilt: service pictures, projects with problem to result and a full-width stage, experience with the role kept in view, the photo on cobalt, a closing section the route runs into
+- [x] A WhatsApp button always within reach: in the header on a wide screen, floating on a phone and tablet, hidden while another one is on screen
+- [x] A full-screen phone menu, and a theme switch that opens from its button
+- [x] Checked in both languages and themes, from 320 to 1920 px, with reduced motion and without JavaScript. Lighthouse mobile: Arabic 96, English 100 in Performance; 100 in Best Practices and SEO; CLS 0. Contrast is checked with axe in both languages and both themes, with motion at rest, because Lighthouse can catch a mockup message halfway through fading in
+- [ ] Abdullah's review, and a check on his real phone
+- [ ] Merge into `main` after his approval
+
 ## Phase 6 — Launch on Cloudflare
 
 Do this when Abdullah buys a domain. GitHub Pages stays until then (2026-11-30). Use a personal Cloudflare account, not a client's, and make the repo private after the move.
